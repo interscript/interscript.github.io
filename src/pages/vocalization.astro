@@ -7,6 +7,8 @@ import Base from "../layouts/Base.astro"
 // - index-v18 models-index.yaml (release asset + sha256 sidecar)
 // - models#488 (SOTA-2027 Persian poetry vocalization campaign, owner-approved)
 // - urdu-dev#17 + urdu-dev#23-#26 (Clause 16(e) calibrated matched-split instrument)
+// - release fas-vocalized-base-1.0 + models.yaml entry (models#512) + frozen vectors
+//   conformance/fas-vocalized-base-1.0-vectors.json (models#511), verified 2026-11-30
 const models = [
   {
     id: "fas-vocalized-base-1.0",
@@ -102,9 +104,10 @@ const models = [
     <div class="container">
       <header class="section-head">
         <p class="eyebrow">The released models</p>
-        <h2>Two languages shipped, each gated before release.</h2>
+        <h2>Three languages shipped, each gated before release.</h2>
         <p class="section-deck">
-          All ids resolve against the models.yaml index (index-v18), are mirrored on{" "}
+          All ids resolve against the models.yaml index (index-v18; the Persian entry publishes
+          with index-v19 in the joint round), are mirrored on{" "}
           <a href="https://huggingface.co/Interscript">the Hugging Face Interscript org</a>, and
           carry BSD-3-Clause code and weights. Numbers below are quoted from the release records
           and the index — decode protocol included.
@@ -229,31 +232,6 @@ const models = [
   </section>
 
   <!-- ════════════════════════════════════════════════════════════════
-       COMING — Persian
-       ════════════════════════════════════════════════════════════════ -->
-  <section class="section" id="coming">
-    <div class="container">
-      <header class="section-head">
-        <p class="eyebrow">Coming — announced</p>
-        <h2>Persian: the next member of the family.</h2>
-        <p class="section-deck">
-          Owner-approved public campaign (models<a
-            href="https://github.com/interscript/interscript-models/issues/488"
-            >#488</a
-          >, sources approved 2026-11-24): Persian poetry vocalization under the working name
-          fas-vocalized — the version number is stated at ship. The recipe is the Hebrew
-          curriculum mapped to Persian: weak-pretrain on OSCAR-fa, gold SFT on Ganjoor poetry from
-          license-clean sources (Ganjoor CC BY-SA 3.0, fa-Wikisource CC BY-SA 4.0). The measured
-          headroom is the largest in the org — news CER 0.603% against poetry 33.67%, a 56×
-          register gap (WO66) — and the register fine-tune precedent already halved poetry CER. It
-          ships with an index entry and a Hugging Face mirror when its gates pass, gated by the
-          same calibrated matched-split 16(e) methodology.
-        </p>
-      </header>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════════════════════════════════
        GETTING STARTED — vocalization quickstart
        ════════════════════════════════════════════════════════════════ -->
   <section class="section surface-deep" id="getting-started">
@@ -349,7 +327,7 @@ interscript.transliterate("urd-vocalized-2.0", "فاسد العقیدہ")
         </p>
       </div>
       <div class="cta-code">
-        <pre><code>github.com/interscript/interscript-models   # releases + index-v18
+        <pre><code>github.com/interscript/interscript-models   # releases + index-v18 → v19
 github.com/interscript/urdu-dev             # clause 16(e) instrument</code></pre>
       </div>
     </div>
