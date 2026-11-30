@@ -9,6 +9,21 @@ import Base from "../layouts/Base.astro"
 // - urdu-dev#17 + urdu-dev#23-#26 (Clause 16(e) calibrated matched-split instrument)
 const models = [
   {
+    id: "fas-vocalized-base-1.0",
+    language: "Persian",
+    pair: "Arab → Arab",
+    kind: "seq2seq (ByT5-base)",
+    result: "clean-docs CER 0.6527%",
+    gate: "strict validator gate passed · int8 parity cer_delta 0.0769pp on 600 samples · index entry publishes with index-v19 (joint round)",
+    method: "CC0 register-gold, WO66 crown via WO94 ship chain",
+    artifact: "int8 · 1.65 GiB",
+    release:
+      "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0",
+    hf: "https://huggingface.co/Interscript/fas-vocalized-base-1.0",
+    index:
+      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
+  },
+  {
     id: "heb-vocalized-plane-3.0",
     language: "Hebrew",
     pair: "Hebr → Hebr",
@@ -58,7 +73,7 @@ const models = [
 
 <Base
   title="The Interscript vocalization suite"
-  description="The Interscript vocalization suite: Hebrew and Urdu vocalization models with measured gates and clean-room lineage, and the announced Persian campaign. One artifact format, sha256-verified, three runtimes."
+  description="The Interscript vocalization suite: Hebrew, Urdu, and Persian vocalization models with measured gates and clean-room lineage. One artifact format, sha256-verified, three runtimes."
 >
   <!-- ════════════════════════════════════════════════════════════════
        HEADER
