@@ -528,11 +528,12 @@ await model.translate("فاسد العقیدہ")
         >, interscript-py<a
           href="https://github.com/interscript/interscript-py/pull/60"
           >#60</a
-        > — but the releases carrying those pins are still in flight. At the time of writing the
-        published npm package (6.0.3) and Ruby gem (3.8.3) still default to index-v18, which has
-        no <code>multi-vocalized-base-1.0</code> key. Until a pinning release lands (npm 6.0.4+,
-        Ruby 3.8.4+), point <code>INTERSCRIPT_ML_INDEX</code> at the index-v19{" "}
-        <code>models-index.yaml</code> URL — all three runtimes read the variable at call time. The
+        >. The pin is live in the published npm package (<code>interscript</code> 6.0.4) and
+        Ruby gem (<code>interscript</code> 3.8.4): both resolve <code>multi-vocalized-base-1.0</code>{" "}
+        and its <code>-ur</code> fold from index-v19 out of the box. The Python pin is on{" "}
+        <code>main</code> only — PyPI's latest release (0.1.0) predates it — so Python users
+        install from git or point <code>INTERSCRIPT_ML_INDEX</code> at the index-v19{" "}
+        <code>models-index.yaml</code> URL; all three runtimes read the variable at call time. The
         Rust runtime serves the map layer; neural inference ships in the TypeScript, Ruby, and
         Python runtimes.
       </p>
