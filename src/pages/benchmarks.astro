@@ -3,6 +3,14 @@ import Base from "../layouts/Base.astro"
 import data from "../data/benchmarks.json" with { type: "json" }
 import ivrbData from "../data/ivrb.json" with { type: "json" }
 
+interface MemoryBlock {
+  peakRssMb: number | null
+  rssColdMb: number | null
+  rssSteadyMb: number | null
+  rssPerMapFirstTouchMb?: number
+  mechanism?: string
+  note?: string
+}
 interface DriverLeg {
   runs: number[]
   medianMs: number
@@ -12,6 +20,7 @@ interface DriverLeg {
   perMapMeanMs?: number
   rowsPerSec?: number
   note?: string
+  memory?: MemoryBlock
 }
 interface CaptureLeg extends DriverLeg {
   rows: number
@@ -21,6 +30,7 @@ interface CaptureLeg extends DriverLeg {
 interface DerivedLeg {
   rowsPerSec: number
   derivedFrom: string
+  memory?: MemoryBlock
 }
 interface Head {
   repo: string
@@ -32,7 +42,17 @@ interface Head {
 
 interface BenchData {
   generatedAt: string
-  methodology: { runs: number; aggregation: string; serial: boolean; note: string }
+  methodology: {
+    runs: number
+    aggregation: string
+    serial: boolean
+    note: string
+    memory?: {
+      unit: string
+      definitions: Record<string, string>
+      mechanisms: Record<string, string>
+    }
+  }
   machine: {
     os: string
     arch: string
@@ -106,6 +126,8 @@ const secs = (v: number): string => `${(v / 1000).toFixed(v >= 10000 ? 1 : 2)} s
 const both = (v: number): string => `${ms(v)} (${secs(v)})`
 const shortSha = (sha: string | null): string => (sha ? sha.slice(0, 10) : "—")
 const headOf = (key: string): Head => d.runtimeHeads[key]!
+const mbFmt = (v: number | null | undefined): string =>
+  v === null || v === undefined ? "—" : `${v.toFixed(1)} MB`
 
 const parseOrder = ["ts", "ruby", "py", "rs"] as const
 const replayOrder = ["ts", "ruby", "py"] as const
@@ -216,10 +238,12 @@ const firstBaselines = [
       <p>
         Generated <strong>{d.generatedAt}</strong> by <code>scripts/benchmarks/generate.mjs</code>:
         {d.methodology.runs} runs per leg, median aggregation, strictly serial (one runtime at a
-        time, nothing else executing). The TS leg reads a built <code>dist</code>, the rs leg reads
-        the release <code>iscrs</code> binary, and the ruby/py legs run in-process against sibling
-        checkouts of the four runtime repos and the map corpus — every tree's exact commit is
-        recorded below.
+        time, nothing else executing). Every leg also carries memory instrumentation — peak RSS via
+        an external <code>/usr/bin/time</code> wrap, plus cold-load and steady-state RSS from
+        per-runtime samplers (see the memory footprint section below and the harness README). The
+        TS leg reads a built <code>dist</code>, the rs leg reads the release <code>iscrs</code>{" "}
+        binary, and the ruby/py legs run in-process against sibling checkouts of the four runtime
+        repos and the map corpus — every tree's exact commit is recorded below.
       </p>
 
       <table>
@@ -275,6 +299,7 @@ const firstBaselines = [
               <th>Median</th>
               <th>Per-map mean</th>
               <th>Parsed</th>
+              <th>Peak RSS</th>
               <th>Runs</th>
             </tr>
           </thead>
@@ -289,6 +314,7 @@ const firstBaselines = [
                   <td class="tnum">
                     {leg.matched}/{leg.total}
                   </td>
+                  <td class="tnum">{mbFmt(leg.memory?.peakRssMb)}</td>
                   <td class="tnum">{leg.runs.map((r) => Math.round(r)).toLocaleString("en-US")}</td>
                 </tr>
               )
@@ -318,6 +344,7 @@ const firstBaselines = [
               <th>Runtime</th>
               <th>Median</th>
               <th>Byte-exact</th>
+              <th>Peak RSS</th>
               <th>Note</th>
             </tr>
           </thead>
@@ -334,6 +361,7 @@ const firstBaselines = [
                       <span class="fine-print"> ({leg.divergent} diverge)</span>
                     ) : null}
                   </td>
+                  <td class="tnum">{mbFmt(leg.memory?.peakRssMb)}</td>
                   <td>in-process jsonl replay</td>
                 </tr>
               )
@@ -342,6 +370,7 @@ const firstBaselines = [
               <td>rs</td>
               <td class="tnum">{both(rsCapture.medianMs)}</td>
               <td class="tnum">{rsCapture.rows} rows captured</td>
+              <td class="tnum">{mbFmt(rsCapture.memory?.peakRssMb)}</td>
               <td>
                 <code>iscrs capture</code> wall; translit-only ≈ {both(rsTranslitOnly)} after
                 subtracting the parse median
@@ -368,6 +397,100 @@ const firstBaselines = [
 
     <section class="detail-card">
       <header>
+        <p class="eyebrow">Memory footprint</p>
+        <h2>RSS per runtime: cold load, steady state, peak</h2>
+      </header>
+      <div class="prose">
+        <p>
+          Three RSS measures per leg, in MB (2<sup>20</sup> bytes): cold load (after boot +
+          engine/registry load, before the first work pass), steady (after the final measured
+          pass), and peak (whole-process maximum resident set size). Peak is captured externally by
+          running every leg under <code>/usr/bin/time</code> (macOS <code>-l</code>, GNU{" "}
+          <code>-v</code>) — one exact mechanism for all four runtimes, matching the rs benchmark
+          protocol's convention. Cold and steady come from the driver scripts' in-process samplers
+          (node's <code>process.memoryUsage().rss</code> for ts, <code>ps -o rss=</code> for ruby
+          and py) and from <code>ps</code> polling of the child process for the rs CLI legs (a
+          compiled binary has no in-process sampler, so the rs cold/steady values are 500 ms
+          sampling approximations).
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Runtime</th>
+                <th>Parse cold load</th>
+                <th>Parse steady</th>
+                <th>Parse peak</th>
+                <th>Replay cold load</th>
+                <th>Replay steady</th>
+                <th>Replay peak</th>
+              </tr>
+            </thead>
+            <tbody>
+              {parseOrder.map((key) => {
+                const parseLeg = d.parse[key]!
+                const replayLeg = d.goldenReplay[key]!
+                return (
+                  <tr>
+                    <td>{key}</td>
+                    <td class="tnum">{mbFmt(parseLeg.memory?.rssColdMb)}</td>
+                    <td class="tnum">{mbFmt(parseLeg.memory?.rssSteadyMb)}</td>
+                    <td class="tnum">{mbFmt(parseLeg.memory?.peakRssMb)}</td>
+                    <td class="tnum">{mbFmt(replayLeg.memory?.rssColdMb)}</td>
+                    <td class="tnum">{mbFmt(replayLeg.memory?.rssSteadyMb)}</td>
+                    <td class="tnum">{mbFmt(replayLeg.memory?.peakRssMb)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Runtime</th>
+              <th>Per-map first touch (parse)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {parseOrder.map((key) => {
+              const leg = d.parse[key]!
+              const perMap = leg.memory?.rssPerMapFirstTouchMb
+              return (
+                <tr>
+                  <td>{key}</td>
+                  <td class="tnum">
+                    {perMap !== undefined && perMap !== null
+                      ? `${perMap.toFixed(3)} MB/map`
+                      : "—"}
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+        <p class="fine-print">
+          Per-map first touch = the RSS growth of the first corpus sweep (every map parsed exactly
+          once in a fresh process) divided by the {d.corpus.maps} maps — the corpus' first-touch
+          footprint per map. Peak RSS includes each interpreter's own baseline, so cross-runtime
+          deltas are indicative only; per-runtime trends over time are the primary signal. The full
+          mechanism table lives in <code>scripts/benchmarks/README.md</code>; every value comes out
+          of the generated data file (<code>src/data/benchmarks.json</code>, schema 2) — never
+          hand-edited.
+        </p>
+        {!parseOrder.some((key) => d.parse[key]?.memory?.peakRssMb != null) && (
+          <p class="fine-print">
+            No instrumented run has been published yet: the tables above carry the harness's memory
+            schema, and the dashes fill in on the next clean-serial regeneration (
+            <code>npm run generate:benchmarks</code>). Memory numbers are only ever published
+            measured on an otherwise idle machine, never under a loaded one.
+          </p>
+        )}
+      </div>
+    </section>
+
+    <section class="detail-card">
+      <header>
         <p class="eyebrow">Transliteration throughput</p>
         <h2>
           Fixed input set ({d.corpus.fixtureRows} rows), median of {d.methodology.runs}
@@ -385,6 +508,7 @@ const firstBaselines = [
               <th>Runtime</th>
               <th>rows/s</th>
               <th>ms/row</th>
+              <th>Peak RSS</th>
               <th>Source</th>
             </tr>
           </thead>
@@ -396,6 +520,7 @@ const firstBaselines = [
                   <td>{key}</td>
                   <td class="tnum">{Math.round(leg.rowsPerSec!).toLocaleString("en-US")}</td>
                   <td class="tnum">{(1000 / leg.rowsPerSec!).toFixed(2)}</td>
+                  <td class="tnum">{mbFmt(leg.memory?.peakRssMb)}</td>
                   <td>in-process, fixture replay</td>
                 </tr>
               )
@@ -410,6 +535,7 @@ const firstBaselines = [
               <td class="tnum">
                 {(1000 / (d.fixtureThroughput.rs as DerivedLeg).rowsPerSec).toFixed(2)}
               </td>
+              <td class="tnum">—</td>
               <td class="fine-print">derived from the capture leg — rs has no batch CLI</td>
             </tr>
           </tbody>
@@ -656,7 +782,11 @@ node scripts/benchmarks/generate.mjs
         <p class="fine-print">
           Methodology follows the parity audit's timing protocol (
           <code>maps/docs/parity/README.md</code> §A.8): median-of-3, in-process timing for the
-          interpreted runtimes, wall clock for the rs CLI legs, strictly serial.
+          interpreted runtimes, wall clock for the rs CLI legs, strictly serial. Memory
+          instrumentation per runtime is documented in{" "}
+          <code>scripts/benchmarks/README.md</code> (peak via the external{" "}
+          <code>/usr/bin/time</code> wrap for all four runtimes; cold/steady via in-process
+          samplers in the ruby/ts/py drivers and ps polling of the rs child).
         </p>
       </div>
     </section>

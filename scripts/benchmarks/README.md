@@ -63,6 +63,48 @@ Legs:
    frozen) through each runtime. rs has no batch transliteration CLI, so
    its throughput is derived from the capture leg and marked as such.
 
+## Memory instrumentation
+
+Every leg carries three RSS measures, published in MB (2^20 bytes, one
+decimal — same unit convention as the rs benchmark protocol,
+`interscript-rs docs/benchmarks/PROTOCOL.md` §Peak RSS):
+
+- **`peakRssMb`** — maximum resident set size of the whole leg process.
+  Captured **externally** by executing the leg under
+  `/usr/bin/time` (`-l` on macOS, `-v` on GNU/Linux) and parsing
+  `maximum resident set size` (bytes on macOS, kbytes on GNU time). This
+  is the exact, cross-runtime-comparable measure: it includes the
+  interpreter/engine baseline, so cross-runtime deltas are indicative
+  only and per-runtime trends over time are the primary signal.
+- **`rssColdMb`** — process RSS right after boot + engine/registry load,
+  **before** the first work pass (for the replay legs: after the corpus
+  preload; for the parse legs: after the engine import, before any map
+  is parsed).
+- **`rssSteadyMb`** — process RSS after the final measured pass.
+- **`rssPerMapFirstTouchMb`** (parse legs only) — the RSS growth of the
+  first corpus sweep (every map touched exactly once) divided by the map
+  count: the per-map first-touch footprint.
+
+Mechanism per runtime:
+
+| Runtime | Peak RSS | Cold/steady RSS |
+| ------- | -------- | --------------- |
+| rs      | `/usr/bin/time` wrap of the `iscrs` process (exact) | `ps -o rss=` sampling of the `iscrs` child from the orchestrator, every 500 ms; first sample ≈ cold, last sample before exit ≈ steady (approximate — a compiled binary has no in-process sampler; under the wrap the child pid is resolved via `pgrep -P`) |
+| ruby    | `/usr/bin/time` wrap (exact) | in-process `ps -o rss= -p $$` samples in the driver, emitted on stderr outside the timed sections |
+| ts      | `/usr/bin/time` wrap (exact) | in-process `process.memoryUsage().rss` (node-native) samples in the driver, emitted on stderr outside the timed sections |
+| py      | `/usr/bin/time` wrap (exact) | in-process `ps -o rss= -p <pid>` samples in the driver, emitted on stderr outside the timed sections |
+
+Notes on rejected mechanisms: `resource.getrusage(...).ru_maxrss`
+(python) and `process.resourceUsage().maxRSS` (node) are high-water
+marks — they never decrease, so they can report a peak but cannot sample
+the steady state; ruby core exposes no rusage API at all. Using the
+external `/usr/bin/time` wrap for the peak of **every** runtime keeps one
+comparable mechanism instead of four per-runtime units (macOS reports
+ru_maxrss in bytes, GNU time in kbytes — the orchestrator normalizes
+both). The replay drivers also emit an intermediate `rss firstpass`
+sample (after the warmup pass); it is used for the parse legs'
+first-touch derivation and recorded internally for the replay legs.
+
 ## Files
 
 - `config.mjs` — sibling-path resolution, machine profile, medians
