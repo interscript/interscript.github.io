@@ -1,22 +1,41 @@
 ---
 import Base from "../layouts/Base.astro"
 
-// Facts verified 2026-11-25 against the primary sources, not memory:
+// Facts verified 2026-12-02 against the primary sources, not memory:
 // - releases heb-vocalized-plane-3.0 + urd-vocalized-2.0 + urd-vocalized-2.1
 //   (github.com/interscript/interscript-models)
-// - index-v18 models-index.yaml (release asset + sha256 sidecar)
+// - index-v19 models-index.yaml (release asset + sha256 sidecar) — the index of
+//   record: 42 models, 74 resolvable keys (the extra 32 are alias_for renames)
 // - models#488 (SOTA-2027 Persian poetry vocalization campaign, owner-approved)
 // - urdu-dev#17 + urdu-dev#23-#26 (Clause 16(e) calibrated matched-split instrument)
 // - release fas-vocalized-base-1.0 + models.yaml entry (models#512) + frozen vectors
 //   conformance/fas-vocalized-base-1.0-vectors.json (models#511), verified 2026-11-30
+// - release multi-vocalized-base-1.0 (WO95) + ledger models#490/#495 + gate v2 of
+//   record (parity self-describing limit, models#515/#516/#517) + frozen vectors
+//   conformance/multi-vocalized-base-1.0-vectors.json (600 ur rows + 1,293 he windows)
 const models = [
+  {
+    id: "multi-vocalized-base-1.0",
+    language: "Hebrew + Urdu (joint)",
+    pair: "Hebr → Hebr · Arab → Arab",
+    kind: "seq2seq (ByT5-base, sentinel-conditioned) · ur fold resolves as multi-vocalized-base-1.0-ur",
+    result: "he DER 5.3075 · ur CER 3.604%",
+    gate: "gate v2 · teacher-forced agreement 0.995207 over 17,108 positions · int8 CER 6.7019pp ≤ 7.2398 · torch-relative 2.0pp/1% gates retired",
+    method: "joint cross-abjad SFT (run-098), zero interference",
+    artifact: "int8 · 1.65 GiB ×2 folds",
+    release:
+      "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0",
+    hf: "https://huggingface.co/Interscript/multi-vocalized-base-1.0",
+    index:
+      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
+  },
   {
     id: "fas-vocalized-base-1.0",
     language: "Persian",
     pair: "Arab → Arab",
     kind: "seq2seq (ByT5-base)",
     result: "clean-docs CER 0.6527%",
-    gate: "strict validator gate passed · int8 parity cer_delta 0.0769pp on 600 samples · index entry publishes with index-v19 (joint round)",
+    gate: "strict validator gate passed · int8 parity cer_delta 0.0769pp on 600 samples · published with index-v19",
     method: "CC0 register-gold, WO66 crown via WO94 ship chain",
     artifact: "int8 · 1.65 GiB",
     release:
@@ -38,7 +57,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/heb-vocalized-plane-3.0",
     hf: "https://huggingface.co/Interscript/heb-vocalized-plane-3.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v18",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
   },
   {
     id: "urd-vocalized-2.1",
@@ -53,7 +72,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.1",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.1",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v18",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
   },
   {
     id: "urd-vocalized-2.0",
@@ -68,7 +87,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.0",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v18",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
   },
 ]
 ---
@@ -104,10 +123,10 @@ const models = [
     <div class="container">
       <header class="section-head">
         <p class="eyebrow">The released models</p>
-        <h2>Three languages shipped, each gated before release.</h2>
+        <h2>Three languages shipped, five gated models.</h2>
         <p class="section-deck">
-          All ids resolve against the models.yaml index (index-v18; the Persian entry publishes
-          with index-v19 in the joint round), are mirrored on{" "}
+          All ids resolve against the models.yaml index — index-v19 is the index of record, and it
+          carries the Persian entry and both joint-model keys — are mirrored on{" "}
           <a href="https://huggingface.co/Interscript">the Hugging Face Interscript org</a>, and
           carry BSD-3-Clause code and weights. Numbers below are quoted from the release records
           and the index — decode protocol included.
@@ -171,6 +190,35 @@ const models = [
         finding of record: human-verified gold labels beat distilled labels on the same corpus.
         int8 parity cer_delta 0.0671pp on 600 samples.
       </p>
+      <p class="table-note">
+        Joint: multi-vocalized-base-1.0 (run-098, step-80010) is one ByT5-base trained on Hebrew
+        niqqud and Urdu haraqat gold together — heb hebrew-v4 gold 50,433 rows ×3 plus urd
+        data-diacrit gold 573,130 rows, init google/byt5-base — with the language chosen by
+        prefix sentinels folded into the exported encoder graphs. Measured under the crown protocol
+        it scores he DER 5.3075% against the Hebrew champion's 6.6078, and ur WO37 CER 3.604%
+        against the Urdu champion's 3.632%: parity-or-better on both per-language champions, zero
+        interference (models<a
+          href="https://github.com/interscript/interscript-models/pull/495"
+          >#495</a
+        >). Its export gate is gate v2, and the torch-relative 2.0pp/1% gates are RETIRED by
+        owner-delegated redesign — the diagnosis being that encoder graphs are exact to ~1e-7 and
+        per-step decoding stays inside fp32 tolerance, with divergence appearing only late in long
+        generations (median first-divergence step 86, never step 0-1). Gate v2 therefore splits the
+        question in two: a defect gate of teacher-forced single-step top-1 agreement torch vs ONNX
+        at 0.995207 over 17,108 positions, and a quality gate of artifact-anchored int8 CER vs gold
+        at 6.7019pp under a 7.2398 limit — the torch base 3.7398 plus a 3.5pp intrinsic-drift
+        allowance, a limit the parity block now records for itself
+        (models<a
+          href="https://github.com/interscript/interscript-models/pull/516"
+          >#516</a
+        >). The fp32 export sits at 6.6817pp; DER is informational on both arms at 23.4227. The
+        same trained weights ride the release twice: the he fold under{" "}
+        <code>multi-vocalized-base-1.0</code> — crown windows, per-window greedy,
+        original-separator stitch — and the ur fold under{" "}
+        <code>multi-vocalized-base-1.0-ur</code> — WO37 whole-row greedy, faithful at int8 delta
+        0.0348pp and 0.005 flips. Each fold is its own index key and its own 1.65&nbsp;GiB int8
+        zip.
+      </p>
     </div>
   </section>
 
@@ -181,11 +229,11 @@ const models = [
     <div class="container">
       <header class="section-head">
         <p class="eyebrow">The methods</p>
-        <h2>Two validated training methods.</h2>
+        <h2>Three validated training methods.</h2>
         <p class="section-deck">
-          Each shipped model of the family was produced by one of two training methods, each
-          validated by a gated measurement on its own language before release. Neither uses an
-          LLM as a label source — language-model teachers hallucinate diacritics.
+          Each shipped model of the family was produced by one of three training methods, each
+          validated by a gated measurement on its own language before release. None uses an LLM as
+          a label source — language-model teachers hallucinate diacritics.
         </p>
       </header>
 
@@ -206,6 +254,16 @@ const models = [
             or label — the corpus overlap discriminator measured zero shared shingles. Validated on
             Urdu: run-097 direct-gold, CER 3.632% under the 3.77% gate — beating the distilled
             run-096 (3.641%) on the same corpus, confirming the gold-labels hypothesis.
+          </p>
+        </div>
+        <div class="method-card">
+          <h3>Joint cross-abjad SFT</h3>
+          <p>
+            Train one generative model on two languages' gold at once and let a language prefix
+            sentinel pick the convention, instead of shipping two models that each relearn the
+            shared orthographic machinery. Validated on Hebrew and Urdu together: run-098 scored
+            he crown DER 5.3075% and ur WO37 CER 3.604% against per-language champions at 6.6078
+            and 3.632% — parity-or-better on both, zero interference.
           </p>
         </div>
       </div>
@@ -303,7 +361,8 @@ interscript.transliterate("urd-vocalized-2.0", "فاسد العقیدہ")
       </p>
       <p class="env-note">
         First use downloads the int8 artifact (397&nbsp;MiB for the Hebrew plane model,
-        249&nbsp;MiB for either Urdu model) and caches it — point the cache at{" "}
+        249&nbsp;MiB for either Urdu model, 1.65&nbsp;GiB for either joint-model fold) and caches
+        it — point the cache at{" "}
         <code>INTERSCRIPT_ML_CACHE</code>; every later load re-verifies the sha256. Install lines,
         mirrors, and the REST endpoint <code>POST https://api.interscript.org/v1/infer</code> are
         documented in <a href="/ml#getting-started">Use the models</a> on{" "}
@@ -327,7 +386,7 @@ interscript.transliterate("urd-vocalized-2.0", "فاسد العقیدہ")
         </p>
       </div>
       <div class="cta-code">
-        <pre><code>github.com/interscript/interscript-models   # releases + index-v18 → v19
+        <pre><code>github.com/interscript/interscript-models   # releases + index-v19
 github.com/interscript/urdu-dev             # clause 16(e) instrument</code></pre>
       </div>
     </div>

@@ -1014,26 +1014,30 @@
   },
   "fas-vocalized-base-1.0": {
     "id": "fas-vocalized-base-1.0",
-    "task": "diac",
+    "task": "diacritization",
     "scripts": [
       "Arab",
       "Arab"
     ],
-    "precision": "fp16",
-    "size": 711254463,
-    "sizeHuman": "678 MiB",
+    "precision": "int8",
+    "size": 1770153205,
+    "sizeHuman": "1.6 GiB",
     "splitParts": null,
-    "filename": "fas-diac-base-1.0-fp16.zip",
+    "filename": "fas-vocalized-base-1.0-int8.zip",
     "releaseTag": "fas-vocalized-base-1.0",
     "releaseUrl": "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0",
     "metrics": [
       {
-        "name": "cer",
+        "name": "docs_cer_row_mean_clean",
+        "value": 0.6527
+      },
+      {
+        "name": "docs_cer_row_mean_historical",
         "value": 0.603
       }
     ],
     "license": "BSD-3-Clause",
-    "paritySamples": 500
+    "paritySamples": 600
   },
   "urd-vocalized-int8static-1.0": {
     "id": "urd-vocalized-int8static-1.0",
@@ -1080,6 +1084,60 @@
       {
         "name": "der_beam4",
         "value": 16.43
+      }
+    ],
+    "license": "BSD-3-Clause",
+    "paritySamples": 600
+  },
+  "multi-vocalized-base-1.0-ur": {
+    "id": "multi-vocalized-base-1.0-ur",
+    "task": "diacritization",
+    "scripts": [
+      "Arab",
+      "Arab"
+    ],
+    "precision": "int8",
+    "size": 1770872457,
+    "sizeHuman": "1.6 GiB",
+    "splitParts": null,
+    "filename": "multi-vocalized-base-1.0-ur-int8.zip",
+    "releaseTag": "multi-vocalized-base-1.0-ur",
+    "releaseUrl": "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0-ur",
+    "metrics": [
+      {
+        "name": "ur_cer_row_mean",
+        "value": 0.03604
+      },
+      {
+        "name": "he_der_corpus",
+        "value": 5.3075
+      }
+    ],
+    "license": "BSD-3-Clause",
+    "paritySamples": 600
+  },
+  "multi-vocalized-base-1.0": {
+    "id": "multi-vocalized-base-1.0",
+    "task": "diacritization",
+    "scripts": [
+      "Hebr",
+      "Hebr"
+    ],
+    "precision": "int8",
+    "size": 1770872471,
+    "sizeHuman": "1.6 GiB",
+    "splitParts": null,
+    "filename": "multi-vocalized-base-1.0-int8.zip",
+    "releaseTag": "multi-vocalized-base-1.0",
+    "releaseUrl": "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0",
+    "metrics": [
+      {
+        "name": "ur_cer_row_mean",
+        "value": 0.03604
+      },
+      {
+        "name": "he_der_corpus",
+        "value": 5.3075
       }
     ],
     "license": "BSD-3-Clause",
