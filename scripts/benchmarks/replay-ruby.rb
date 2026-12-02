@@ -7,10 +7,21 @@
 # transliteration loop is timed. Reports rows/sec and the exact-match
 # count for verification.
 #
+# Memory sampling (see README "Memory instrumentation"): current RSS in
+# KB via `ps -o rss=` (macOS has no /proc), emitted on stderr outside the
+# timed sections — cold after the registry preload, steady after the
+# final pass. Peak RSS comes from the orchestrator's external
+# `/usr/bin/time` wrap (ruby core has no rusage API, and ru_maxrss is a
+# high-water mark that could not sample the steady state anyway).
+#
 # Usage: ruby -I<RUBY_LIB> replay-ruby.rb <maps_dir> <libs_dir> <rows.jsonl>
 
 maps_dir, libs_dir, rows_path = ARGV[0], ARGV[1], ARGV[2]
 RUNS = 3
+
+def rss_kb
+  `ps -o rss= -p #{$$}`.to_i
+end
 
 require "interscript"
 require "json"
@@ -31,6 +42,8 @@ rows.each do |row|
   interpreters[row["map"]] = Interscript::Interpreter.call(row["map"])
 end
 
+warn "rss cold #{rss_kb}"
+
 # Unmeasured warmup pass (lazy loads settle on the first full pass).
 rows.each do |row|
   begin
@@ -39,6 +52,8 @@ rows.each do |row|
     # unexecutable rows are simply non-matching
   end
 end
+
+warn "rss firstpass #{rss_kb}"
 
 RUNS.times do
   matched = 0
@@ -62,3 +77,5 @@ RUNS.times do
   divergent = rows.size - matched - errors
   warn "divergent #{divergent} exec_errors #{errors}" if divergent.positive? || errors.positive?
 end
+
+warn "rss steady #{rss_kb}"

@@ -4,6 +4,12 @@
 // Corpus preload is setup (unmeasured); only the transliteration loop
 // is timed. Reports rows/sec and the exact-match count.
 //
+// Memory sampling (see README "Memory instrumentation"): current RSS in
+// KB via process.memoryUsage().rss (node-native, bytes -> KB), emitted
+// on stderr outside the timed sections — cold after the corpus preload,
+// steady after the final pass. Peak RSS comes from the orchestrator's
+// external `/usr/bin/time` wrap.
+//
 // Usage: node replay-ts.mjs <ts_dist_dir> <maps_dir> <libs_dir> <rows.jsonl>
 
 import { readFileSync, readdirSync } from "node:fs"
@@ -11,6 +17,8 @@ import { resolve } from "node:path"
 
 const [distDir, mapsDir, libsDir, rowsPath] = process.argv.slice(2)
 const RUNS = 3
+
+const rssKb = () => Math.round(process.memoryUsage().rss / 1024)
 
 const { configure, transliterate } = await import(resolve(distDir, "index.js"))
 const { iscBundledStrategy } = await import(resolve(distDir, "isc", "loader.js"))
@@ -34,6 +42,8 @@ for (const dir of [libsDir, mapsDir]) {
 }
 configure({ strategies: [iscBundledStrategy(sources)] })
 
+console.error(`rss cold ${rssKb()}`)
+
 // Unmeasured warmup pass (per-map lazy compilation settles here).
 for (const row of rows) {
   try {
@@ -42,6 +52,8 @@ for (const row of rows) {
     // unexecutable rows are simply non-matching
   }
 }
+
+console.error(`rss firstpass ${rssKb()}`)
 
 for (let run = 0; run < RUNS; run++) {
   let matched = 0
@@ -67,3 +79,5 @@ for (let run = 0; run < RUNS; run++) {
     console.error(`divergent ${divergent} exec_errors ${errors}`)
   }
 }
+
+console.error(`rss steady ${rssKb()}`)
