@@ -140,6 +140,17 @@ decodes all four vectors byte-exactly, and the
 https://interscript.github.io/vocalization/[vocalization page]
 carries the full family table.
 
+== Data attribution
+
+Linguistic resources provided by the Center for Language Engineering
+(CLE), Al-Khawarizmi Institute of Computer Science (KICS), University of
+Engineering and Technology (UET), Lahore, Pakistan — CLE Urdu Digest
+Corpus 1M (International Package), Catalogue No. CLE12T003; CLE Urdu
+WordNet (International Package), Catalogue No. CLE12L001. The released
+Urdu models derive from no CLE content; the credit is carried under the
+license's attribution schedule, as on every Urdu release since the
+agreement.
+
 == The engine underneath
 
 Two engine changes landed alongside the models, both on
