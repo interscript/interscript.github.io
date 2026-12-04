@@ -1,13 +1,11 @@
 #!/usr/bin/env python
-"""Corpus parse timing (py leg): parse_isc over every corpus .isc with
-a dependency resolver over maps/ + libs/, in-process, RUNS runs.
-Methodology follows maps/docs/parity/README.md §A.8 (median-of-3,
-clean serial runs).
+"""Corpus parse timing (py leg): the wasm engine's load over every
+corpus .isc, with MapLoader walking each map's dependency closure over
+maps/ + libs/ (the engine the package ships by default since
+interscript-py#63), in-process, RUNS runs. Methodology follows
+maps/docs/parity/README.md §A.8 (median-of-3, clean serial runs).
 
 Usage: python3 parse-py.py <py_src_dir> <maps_dir> <libs_dir>
-
-(py's bare parse entry cannot take the corpus alone — see parity README
-G12 — so this measures the corpus-complete form, same as the audit.)
 
 Memory sampling (see README "Memory instrumentation"): current RSS in KB
 via `ps -o rss=` (macOS has no /proc; ps reports KB on macOS and Linux),
@@ -39,42 +37,32 @@ def rss_kb() -> int:
     return int(out.strip() or 0)
 
 
-from interscript import parse_isc  # noqa: E402
+from interscript.wasm import MapLoader, WasmEngine  # noqa: E402
 
 d = Path(maps_dir)
 libd = Path(libs_dir)
 files = sorted(d.glob("*.isc"))
 assert files, f"no .isc files under {maps_dir}"
 
-_cache: dict[str, object] = {}
-
-
-def resolve(target: str):
-    """Dependency resolver over the corpus + libs dirs (mirrors the
-    load-path resolution ruby/rs do natively)."""
-    if target in _cache:
-        return _cache[target]
-    for base in (d, libd):
-        p = base / f"{target}.isc"
-        if p.exists():
-            doc = parse_isc(p.read_text(encoding="utf-8"), p.name, resolve_dependency=resolve)
-            _cache[target] = doc
-            return doc
-    return None
-
-
 print(f"rss cold {rss_kb()}", file=sys.stderr)
 
 for run in range(RUNS):
-    _cache.clear()
     t0 = time.perf_counter()
     ok = 0
-    for f in files:
-        try:
-            parse_isc(f.read_text(encoding="utf-8"), f.name, resolve_dependency=resolve)
-            ok += 1
-        except Exception as e:  # noqa: BLE001 - report and continue
-            print(f"FAIL {f.name}: {str(e).splitlines()[0]}", file=sys.stderr)
+    with WasmEngine() as engine:
+        loader = MapLoader(engine, [d, libd])
+        for f in files:
+            try:
+                loader.load(f.stem)  # parses it and its closure
+                ok += 1
+            except Exception as e:  # noqa: BLE001 - report and continue
+                message = str(e)
+                if "unsupported" in message:
+                    # By construction of the wasm facade (ML funcall maps) —
+                    # recorded by the orchestrator, not a harness failure.
+                    print(f"UNSUPPORTED {f.stem}: {message.splitlines()[0]}", file=sys.stderr)
+                else:
+                    print(f"FAIL {f.name}: {message.splitlines()[0]}", file=sys.stderr)
     t1 = time.perf_counter()
     print(f"py parse {ok}/{len(files)} maps in {(t1 - t0) * 1000:.1f} ms")
     if run == 0:

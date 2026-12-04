@@ -1,11 +1,26 @@
 {
-  "schema": 1,
-  "generatedAt": "2026-11-16T15:00:31.525Z",
+  "schema": 2,
+  "generatedAt": "2026-12-04T09:38:57.978Z",
   "methodology": {
     "runs": 3,
     "aggregation": "median",
     "serial": true,
-    "note": "clean serial runs — one runtime at a time, nothing else executing (maps/docs/parity/README.md §A.8)"
+    "note": "clean serial runs — one runtime at a time, nothing else executing (maps/docs/parity/README.md §A.8)",
+    "memory": {
+      "unit": "MB (2^20 bytes), one decimal",
+      "definitions": {
+        "peakRssMb": "maximum resident set size of the whole leg process (exact: /usr/bin/time wrap)",
+        "rssColdMb": "RSS right after boot + engine/registry load, before the first work pass",
+        "rssSteadyMb": "RSS after the final measured pass",
+        "rssPerMapFirstTouchMb": "(parse legs) RSS growth of the first corpus sweep — every map touched exactly once — divided by the map count"
+      },
+      "mechanisms": {
+        "rs": "peak via the /usr/bin/time wrap; cold/steady via ps -o rss= sampling of the iscrs child (approximate)",
+        "ruby": "peak via the /usr/bin/time wrap; cold/steady via in-process ps -o rss= samples in the driver",
+        "ts": "peak via the /usr/bin/time wrap; cold/steady via in-process process.memoryUsage().rss samples in the driver",
+        "py": "peak via the /usr/bin/time wrap; cold/steady via in-process ps -o rss= samples in the driver"
+      }
+    }
   },
   "machine": {
     "os": "Darwin 23.1.0",
@@ -15,7 +30,7 @@
     "memoryGb": 64,
     "node": "v24.14.0",
     "toolchains": {
-      "ruby": "3.4.8",
+      "ruby": "4.0.7",
       "python": "3.10.5"
     }
   },
@@ -23,175 +38,256 @@
     "rs": {
       "repo": "interscript/interscript-rs",
       "ref": "main",
-      "sha": "74b4b8d071ff0e3c10159da2832b7fb76b92f8e2",
-      "version": "0.3.2",
-      "path": "/Users/mulgogi/src/interscript/wo20-bench/interscript-rs"
+      "sha": "b6811e6042196aa26106f30eb59377952b8dda27",
+      "version": "0.4.2",
+      "path": "/Users/mulgogi/.cache/bench/interscript-rs"
     },
     "ts": {
       "repo": "interscript/interscript-ts",
       "ref": "main",
-      "sha": "b74cfdaf56b4a726ad98abf40ccccbf3d486f418",
-      "version": "5.10.0",
-      "path": "/Users/mulgogi/src/interscript/wo20-bench/interscript-ts"
+      "sha": "302b712b96957541cd47f5422c2abfdfab085258",
+      "version": "6.0.0",
+      "path": "/Users/mulgogi/.cache/bench/interscript-ts"
     },
     "ruby": {
       "repo": "interscript/interscript-ruby",
       "ref": "main",
-      "sha": "4c47eb52db75ff459ecb599d3386748f31bd6c93",
-      "version": "3.7.2",
-      "path": "/Users/mulgogi/src/interscript/wo20-bench/interscript-ruby"
+      "sha": "e680d88282a3d3c54cbc3087fcafea96061c0c61",
+      "version": "3.8.5",
+      "path": "/Users/mulgogi/.cache/bench/interscript-ruby"
     },
     "py": {
       "repo": "interscript/interscript-ruby (py ISC engine tree)",
       "ref": "wo17/py-override-placement",
-      "sha": "5781a996fbb20450661ef44d5fbdf251da0bc0dc",
-      "version": "0.1.0",
-      "path": "/Users/mulgogi/src/interscript/wo20-bench/interscript-py-isc",
+      "sha": null,
+      "version": "0.2.1",
+      "path": "/Users/mulgogi/.cache/bench/py",
       "note": "the py ISC engine ships on this unmerged branch of the interscript-ruby repo; interscript-py main still carries the legacy .imp engine and cannot run the ISC corpus"
     }
   },
   "corpus": {
-    "maps": 428,
-    "goldenRows": 12839,
-    "fixtureRows": 514,
-    "sha": "c55bc5c2127f4796418391917a4dfaf75c7b4f88"
+    "maps": 457,
+    "goldenRows": 16322,
+    "fixtureRows": 653,
+    "sha": "4e28a607c83595536f71e9b3c3110c373480b00e"
   },
   "parse": {
     "rs": {
       "runs": [
-        35012,
-        26366,
-        25293
+        10033,
+        11228,
+        9876
       ],
-      "medianMs": 26366,
-      "matched": 428,
-      "total": 428,
-      "perMapMeanMs": 61.6,
-      "note": "wall clock of the iscrs process (includes ~20 ms startup)"
+      "medianMs": 10033,
+      "matched": 457,
+      "total": 457,
+      "perMapMeanMs": 21.95,
+      "note": "wall clock of the iscrs process (includes ~20 ms startup)",
+      "memory": {
+        "peakRssMb": 286.1,
+        "rssColdMb": 53.9,
+        "rssSteadyMb": 200.2,
+        "rssPerMapFirstTouchMb": 0.32,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: ps -o rss= sampling of the iscrs child process from the orchestrator (approximate; a compiled binary has no in-process sampler)"
+      }
     },
     "ruby": {
       "runs": [
-        167427.6,
-        178408.4,
-        149516.8
+        131936.9,
+        154650.9,
+        130438.3
       ],
-      "medianMs": 167427.6,
-      "matched": 428,
-      "total": 428,
-      "rowsPerSec": 2.6,
-      "perMapMeanMs": 391.19
+      "medianMs": 131936.9,
+      "matched": 457,
+      "total": 457,
+      "rowsPerSec": 3.5,
+      "memory": {
+        "peakRssMb": 1301,
+        "rssColdMb": 17.7,
+        "rssSteadyMb": 1210.8,
+        "rssPerMapFirstTouchMb": 1.813,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process ps -o rss= samples (KB) emitted by the driver outside the timed sections"
+      },
+      "perMapMeanMs": 288.7
     },
     "ts": {
       "runs": [
-        16106.3,
-        15026.8,
-        15267.8
+        17604.9,
+        15993,
+        15987.1
       ],
-      "medianMs": 15267.8,
-      "matched": 428,
-      "total": 428,
-      "rowsPerSec": 28,
-      "perMapMeanMs": 35.67
+      "medianMs": 15993,
+      "matched": 457,
+      "total": 457,
+      "rowsPerSec": 28.6,
+      "memory": {
+        "peakRssMb": 2616.5,
+        "rssColdMb": 45.8,
+        "rssSteadyMb": 2179.5,
+        "rssPerMapFirstTouchMb": 2.83,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process process.memoryUsage().rss (node-native) emitted by the driver outside the timed sections"
+      },
+      "perMapMeanMs": 35
     },
     "py": {
       "runs": [
-        5077.4,
-        4677.8,
-        4503.5
+        17552.1,
+        17128.7,
+        17764.2
       ],
-      "medianMs": 4677.8,
-      "matched": 428,
-      "total": 428,
-      "rowsPerSec": 91.5,
-      "perMapMeanMs": 10.93
+      "medianMs": 17552.1,
+      "matched": 456,
+      "total": 457,
+      "unsupported": [
+        "var-ara-Arab-Arab-rababa"
+      ],
+      "rowsPerSec": 26,
+      "memory": {
+        "peakRssMb": 877.7,
+        "rssColdMb": 17.9,
+        "rssSteadyMb": 877.7,
+        "rssPerMapFirstTouchMb": 0.88,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process ps -o rss= samples (KB) emitted by the driver outside the timed sections"
+      },
+      "perMapMeanMs": 38.41
     }
   },
   "goldenReplay": {
     "rs": {
       "runs": [
-        66592,
-        66448,
-        66568
+        11122,
+        10379,
+        10273
       ],
-      "medianMs": 66568,
-      "rows": 12839,
-      "maps": 428,
+      "medianMs": 10379,
+      "rows": 18977,
+      "maps": 457,
       "loadErrors": 1,
-      "rowsPerSec": 192.9,
-      "note": "iscrs capture wall clock: load + transliterate every corpus map's embedded tests in one process (includes corpus parse)"
+      "rowsPerSec": 1828.4,
+      "note": "iscrs capture wall clock: load + transliterate every corpus map's embedded tests in one process (includes corpus parse)",
+      "memory": {
+        "peakRssMb": 563.7,
+        "rssColdMb": 46.4,
+        "rssSteadyMb": 539,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: ps -o rss= sampling of the iscrs child process from the orchestrator (approximate; a compiled binary has no in-process sampler)"
+      }
     },
     "ruby": {
       "runs": [
-        7604.8,
-        7685.4,
-        7590.9
+        6645.1,
+        6625.1,
+        6631.1
       ],
-      "medianMs": 7604.8,
-      "matched": 12839,
-      "total": 12839,
-      "rowsPerSec": 1688.3
+      "medianMs": 6631.1,
+      "matched": 16322,
+      "total": 16322,
+      "rowsPerSec": 2461.4,
+      "memory": {
+        "peakRssMb": 1524.9,
+        "rssColdMb": 1220.3,
+        "rssSteadyMb": 1523,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process ps -o rss= samples (KB) emitted by the driver outside the timed sections"
+      }
     },
     "ts": {
       "runs": [
-        7843,
-        7105.1,
-        6796.9
+        7676.2,
+        6912.6,
+        10050.3
       ],
-      "medianMs": 7105.1,
-      "matched": 12839,
-      "total": 12839,
-      "rowsPerSec": 1807
+      "medianMs": 7676.2,
+      "matched": 16322,
+      "total": 16322,
+      "rowsPerSec": 2126.3,
+      "memory": {
+        "peakRssMb": 2228.2,
+        "rssColdMb": 90,
+        "rssSteadyMb": 1794,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process process.memoryUsage().rss (node-native) emitted by the driver outside the timed sections"
+      }
     },
     "py": {
       "runs": [
-        61664.2,
-        61842.7,
-        86985.9
+        3012.5,
+        3016.5,
+        3034.5
       ],
-      "medianMs": 61842.7,
-      "matched": 12836,
-      "total": 12839,
-      "divergent": 3,
-      "rowsPerSec": 207.6
+      "medianMs": 3016.5,
+      "matched": 16322,
+      "total": 16322,
+      "unsupported": [
+        "var-ara-Arab-Arab-rababa"
+      ],
+      "rowsPerSec": 5410.9,
+      "memory": {
+        "peakRssMb": 450.7,
+        "rssColdMb": 450.7,
+        "rssSteadyMb": 450.7,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process ps -o rss= samples (KB) emitted by the driver outside the timed sections"
+      }
     }
   },
   "fixtureThroughput": {
     "ruby": {
       "runs": [
-        218.5,
-        234.6,
-        240.3
+        222.5,
+        210.1,
+        248.9
       ],
-      "medianMs": 234.6,
-      "matched": 514,
-      "total": 514,
-      "rowsPerSec": 2191
+      "medianMs": 222.5,
+      "matched": 653,
+      "total": 653,
+      "rowsPerSec": 2934.8,
+      "memory": {
+        "peakRssMb": 719.3,
+        "rssColdMb": 650,
+        "rssSteadyMb": 719.3,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process ps -o rss= samples (KB) emitted by the driver outside the timed sections"
+      }
     },
     "ts": {
       "runs": [
-        751,
-        229.9,
-        228.9
+        225.2,
+        230.8,
+        231.9
       ],
-      "medianMs": 229.9,
-      "matched": 514,
-      "total": 514,
-      "rowsPerSec": 2235.8
+      "medianMs": 230.8,
+      "matched": 653,
+      "total": 653,
+      "rowsPerSec": 2829.3,
+      "memory": {
+        "peakRssMb": 1481.7,
+        "rssColdMb": 78.7,
+        "rssSteadyMb": 1480.1,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process process.memoryUsage().rss (node-native) emitted by the driver outside the timed sections"
+      }
     },
     "py": {
       "runs": [
-        7046.5,
-        6855.7,
-        6929.9
+        124.1,
+        121.1,
+        125.4
       ],
-      "medianMs": 6929.9,
-      "matched": 514,
-      "total": 514,
-      "rowsPerSec": 74.2
+      "medianMs": 124.1,
+      "matched": 653,
+      "total": 653,
+      "unsupported": [
+        "var-ara-Arab-Arab-rababa"
+      ],
+      "rowsPerSec": 5261.9,
+      "memory": {
+        "peakRssMb": 440.2,
+        "rssColdMb": 440.1,
+        "rssSteadyMb": 440.2,
+        "mechanism": "peak: whole-process maximum resident set size via /usr/bin/time -l (macOS reports bytes); cold/steady: in-process ps -o rss= samples (KB) emitted by the driver outside the timed sections"
+      }
     },
     "rs": {
-      "rowsPerSec": 192.9,
-      "derivedFrom": "goldenReplay.rs (iscrs capture); rs has no batch transliteration CLI"
+      "rowsPerSec": 1828.4,
+      "derivedFrom": "goldenReplay.rs (iscrs capture); rs has no batch transliteration CLI",
+      "memory": {
+        "note": "shared process with goldenReplay.rs — see that leg's memory entry"
+      }
     }
   }
 }

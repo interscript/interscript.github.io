@@ -222,24 +222,33 @@ function runDriverLegs(name, cmd, args, expected = RUNS) {
   const execErrors = errMatch ? Number(errMatch[1]) : 0
   const divMatch = stderr.match(/divergent (\d+)/)
   const divergent = divMatch ? Number(divMatch[1]) : 0
-  if (failed + execErrors + divergent !== parsed[0].total) {
+  // Maps the shipped engine cannot build by construction (the wasm facade's
+  // ML funcall maps go through the host's transliterateAsync instead): the
+  // driver names each on stderr and skips its rows; record it, never hide it.
+  const unsupported = [...new Set([...stderr.matchAll(/^UNSUPPORTED ([\w.-]+):/gm)].map((m) => m[1]))]
+  const urMatch = stderr.match(/unsupported_rows (\d+)/)
+  const unsupportedRows = urMatch ? Number(urMatch[1]) : 0
+  const kind = parsed[0].kind
+  // A parse leg accounts in maps (an unsupported map is one unit); a replay
+  // leg accounts in rows (the unsupported maps' rows are the skipped units).
+  const accounted = failed + execErrors + divergent + (kind === "parse" ? unsupported.length : unsupportedRows)
+  if (accounted !== parsed[0].total) {
     console.error(stderr)
     throw new Error(
-      `${name}: row accounting mismatch (${failed} matched + ${execErrors} exec errors + ${divergent} divergent != ${parsed[0].total})`,
+      `${name}: row accounting mismatch (${failed} matched + ${execErrors} exec errors + ${divergent} divergent + ${unsupportedRows} unsupported rows + ${unsupported.length} unsupported maps != ${parsed[0].total})`,
     )
   }
   if (execErrors > 0) {
     console.error(stderr)
     throw new Error(`${name}: ${execErrors} row execution error(s) — refusing to publish`)
   }
-  if (parsed[0].kind === "parse" && failed !== parsed[0].total) {
+  if (parsed[0].kind === "parse" && failed + unsupported.length !== parsed[0].total) {
     console.error(stderr)
     throw new Error(
-      `${name}: only ${failed}/${parsed[0].total} maps parsed — fix the leg before publishing numbers`,
+      `${name}: only ${failed}/${parsed[0].total} maps parsed (${unsupported.length} unsupported) — fix the leg before publishing numbers`,
     )
   }
   const rss = parseRssSamples(stderr)
-  const kind = parsed[0].kind
   const memory = memoryBlock({
     peakKb: parsePeakRssKb(stderr),
     coldKb: rss.cold,
@@ -251,6 +260,8 @@ function runDriverLegs(name, cmd, args, expected = RUNS) {
   log(
     `${name}: median ${med.toFixed(0)} ms (${parsed.map((p) => `${p.ok}/${p.total}`).join(", ")})${
       divergent > 0 ? ` [${divergent} divergent rows]` : ""
+    }${unsupported.length ? ` [${unsupported.length} unsupported: ${unsupported.join(", ")}]` : ""}${
+      unsupportedRows ? ` [${unsupportedRows} unsupported rows]` : ""
     } [${wallMs} ms total] rss peak ${memory.peakRssMb} MB, cold ${memory.rssColdMb} MB, steady ${memory.rssSteadyMb} MB`,
   )
   return {
@@ -259,6 +270,8 @@ function runDriverLegs(name, cmd, args, expected = RUNS) {
     matched: failed,
     total: parsed[0].total,
     ...(divergent > 0 ? { divergent } : {}),
+    ...(unsupported.length ? { unsupported } : {}),
+    ...(unsupportedRows ? { unsupportedRows } : {}),
     rowsPerSec: Math.round((parsed[0].total / (med / 1000)) * 10) / 10,
     memory,
   }
