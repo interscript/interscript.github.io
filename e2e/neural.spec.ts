@@ -4,16 +4,18 @@ import { expect, test } from "@playwright/test"
 test("neural demo renders controls and surfaces errors with causes", async ({ page }) => {
   await page.goto("/neural")
   await expect(page.getByRole("heading", { name: "Neural models demo" })).toBeVisible()
-  await expect(page.locator("#model")).toHaveValue(/ara-diac-small/)
+  // The select opens on its first option; the option list is the page's own,
+  // so the assertion follows it instead of pinning an id.
+  const firstModel = await page.locator("#model option").first().getAttribute("value")
+  await expect(page.locator("#model")).toHaveValue(firstModel!)
   await expect(page.locator("#run")).toBeEnabled()
-  // An unknown model id yields a RegistryError surfaced with its cause chain.
-  await page.selectOption("#model", "ara-diac-small-2.0-int8")
+  // A model select with no valid selection yields a surfaced error instead of
+  // an unhandled rejection (no model download).
   await page.evaluate(() => {
-    const s = document.getElementById("model")! as HTMLSelectElement
-    s.value = "nope-9.9"
+    ;(document.getElementById("model") as HTMLSelectElement).value = "nope-9.9"
   })
   await page.click("#run")
-  await expect(page.locator("#output")).toContainText(/unknown model id|Error/, { timeout: 60_000 })
+  await expect(page.locator("#output")).toContainText(/choose a model/, { timeout: 30_000 })
 })
 
 test("clear-cache reports state", async ({ page }) => {

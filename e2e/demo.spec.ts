@@ -7,11 +7,12 @@
  * If this test passes, the entire Ruby→IR→TS pipeline works end-to-end.
  */
 import { test, expect } from "@playwright/test"
+import catalogue from "../src/data/maps-catalogue.json" with { type: "json" }
 
 test.describe("demo page — transliteration explorer", () => {
   test("page loads with system selector and input", async ({ page }) => {
     await page.goto("/demo")
-    await expect(page.locator("h1")).toContainText(/Type/i)
+    await expect(page.getByRole("heading", { level: 1, name: /Type/i })).toBeVisible()
 
     // Engine status shows loading or ready (not "missing")
     const status = page.locator(".rail-status")
@@ -21,7 +22,8 @@ test.describe("demo page — transliteration explorer", () => {
     const select = page.locator("select.field-input")
     await expect(select).toBeVisible()
     const options = select.locator("option")
-    await expect(options).toHaveCount(289)
+    // The selector is rendered from the catalogue, so the count follows it.
+    await expect(options).toHaveCount(Object.keys(catalogue).length)
     await expect(select.locator("optgroup").first()).toHaveAttribute("label", "ACADSIN")
   })
 

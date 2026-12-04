@@ -143,15 +143,16 @@ import Base from "../layouts/Base.astro"
   const $ = (id: string) => document.getElementById(id)!
   const client: VocalizationClient = createVocalizationClient()
 
-  function selected(): { id: string; kind: "plane" | "imf" } {
-    const option = ($("model") as HTMLSelectElement).selectedOptions[0]!
-    return { id: option.value, kind: (option.dataset["kind"] as "plane" | "imf") ?? "imf" }
+  function selected(): { id: string; kind: "plane" | "imf" } | undefined {
+    const option = ($("model") as HTMLSelectElement).selectedOptions[0]
+    return option ? { id: option.value, kind: (option.dataset["kind"] as "plane" | "imf") ?? "imf" } : undefined
   }
 
   // Switching models swaps in that model's conformance example.
   $("model").addEventListener("change", () => {
     const input = $("input") as HTMLTextAreaElement
-    input.value = EXAMPLES[selected().id] ?? ""
+    const sel = selected()
+    input.value = sel ? EXAMPLES[sel.id] ?? "" : ""
     $("confidence").hidden = true
     $("confidence").textContent = ""
   })
@@ -165,8 +166,10 @@ import Base from "../layouts/Base.astro"
     out.textContent = ""
     conf.hidden = true
     conf.textContent = ""
-    const { id, kind } = selected()
     try {
+      const sel = selected()
+      if (!sel) throw new Error("choose a model")
+      const { id, kind } = sel
       progress.hidden = false
       label.textContent = "Resolving verified index…"
       const info = await client.load(id, kind, (fraction, bytes) => {
