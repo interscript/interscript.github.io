@@ -5,7 +5,8 @@
  * type input, see output, and copy the equivalent curl/JS/Ruby call.
  */
 
-import { configure, reset, transliterateAsync, httpStrategy } from "interscript"
+import { transliterateAsync, httpStrategy, iscStrategy, type LoadStrategy } from "interscript"
+import { EngineHost } from "./engine"
 
 interface System {
   code: string
@@ -20,10 +21,15 @@ const root: HTMLElement = rootOrNull
 
 const systems = JSON.parse(root.dataset.systems ?? "[]") as System[]
 
-reset()
-configure({
-  strategies: [httpStrategy({ baseUrl: "/maps", cacheKeyPrefix: "isx-api:" })],
-})
+// The wasm engine when it boots (it reads the ISC sources); the host engine
+// over the compiled maps otherwise or as the fallback.
+// Sources first (the wasm engine reads them), the compiled maps for the
+// host engine — which also serves as the fallback.
+const engineStrategies = (): LoadStrategy[] => [
+  iscStrategy({ baseUrl: "/maps" }),
+  httpStrategy({ baseUrl: "/maps", cacheKeyPrefix: "isx-api:" }),
+]
+const host = new EngineHost(engineStrategies)
 
 interface State {
   system: string
@@ -250,7 +256,7 @@ async function run() {
     out.textContent = "Loading…"
   }
   try {
-    state.output = await transliterateAsync(state.system, state.input)
+    state.output = await host.run(() => transliterateAsync(state.system, state.input))
     state.loading = false
   } catch (e) {
     state.error = (e as Error).message

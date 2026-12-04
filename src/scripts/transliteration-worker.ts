@@ -11,12 +11,13 @@
  * `new Worker(new URL('./transliteration-worker.ts', import.meta.url), { type: 'module' })`.
  */
 
-import { configure, reset, transliterateAsync, loadMapAsync, type LoadStrategy } from "interscript"
+import { reset, transliterateAsync, loadMapAsync, type LoadStrategy } from "interscript"
 import { mapStrategies } from "./map-strategies"
+import { EngineHost } from "./engine"
 
 interface RpcRequest {
   readonly id: number
-  readonly method: "configure" | "transliterate" | "loadMap" | "reset"
+  readonly method: "configure" | "transliterate" | "loadMap" | "reset" | "engineInfo"
   readonly args?: readonly unknown[]
 }
 
@@ -36,18 +37,13 @@ interface WorkerContext {
 
 const ctx = self as unknown as WorkerContext
 
-let configured = false
-
 function defaultStrategies(): LoadStrategy[] {
   return mapStrategies()
 }
 
-function ensureConfigured() {
-  if (configured) return
-  reset()
-  configure({ strategies: defaultStrategies() })
-  configured = true
-}
+// The wasm engine on the first call (a map it cannot build falls back to the
+// host engine for that request), else the host engine over the HTTP loaders.
+let host = new EngineHost(defaultStrategies)
 
 ctx.addEventListener("message", async (event: MessageEvent<RpcRequest>) => {
   const { id, method, args = [] } = event.data
@@ -55,23 +51,22 @@ ctx.addEventListener("message", async (event: MessageEvent<RpcRequest>) => {
     let result: unknown
     if (method === "configure") {
       reset()
-      configure({
-        strategies: (args[0] as LoadStrategy[] | undefined) ?? defaultStrategies(),
-      })
-      configured = true
+      host = new EngineHost(() => (args[0] as LoadStrategy[] | undefined) ?? defaultStrategies())
+      await host.boot()
       result = undefined
     } else if (method === "reset") {
       reset()
-      configured = false
+      host = new EngineHost(defaultStrategies)
       result = undefined
     } else if (method === "transliterate") {
-      ensureConfigured()
       const [systemCode, input, stage] = args as [string, string, string?]
-      result = await transliterateAsync(systemCode, input, stage)
+      result = await host.run(() => transliterateAsync(systemCode, input, stage))
     } else if (method === "loadMap") {
-      ensureConfigured()
       const [systemCode] = args as [string]
-      result = await loadMapAsync(systemCode)
+      result = await host.run(() => loadMapAsync(systemCode))
+    } else if (method === "engineInfo") {
+      await host.boot()
+      result = host.info()
     } else {
       throw new Error(`Unknown method: ${method}`)
     }
