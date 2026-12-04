@@ -1097,12 +1097,12 @@
       "Arab"
     ],
     "precision": "int8",
-    "size": 1770872457,
+    "size": 1770872863,
     "sizeHuman": "1.6 GiB",
     "splitParts": null,
-    "filename": "multi-vocalized-base-1.0-ur-int8.zip",
-    "releaseTag": "multi-vocalized-base-1.0-ur",
-    "releaseUrl": "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0-ur",
+    "filename": "multi-vocalized-base-1.0-ur-int8-r2.zip",
+    "releaseTag": "multi-vocalized-base-1.0",
+    "releaseUrl": "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0",
     "metrics": [
       {
         "name": "ur_cer_row_mean",
@@ -1124,10 +1124,10 @@
       "Hebr"
     ],
     "precision": "int8",
-    "size": 1770872471,
+    "size": 1770872877,
     "sizeHuman": "1.6 GiB",
     "splitParts": null,
-    "filename": "multi-vocalized-base-1.0-int8.zip",
+    "filename": "multi-vocalized-base-1.0-int8-r2.zip",
     "releaseTag": "multi-vocalized-base-1.0",
     "releaseUrl": "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0",
     "metrics": [

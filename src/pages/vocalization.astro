@@ -203,7 +203,8 @@ const models = [
         >). Its export gate is gate v2, and the torch-relative 2.0pp/1% gates are RETIRED by
         owner-delegated redesign — the diagnosis being that encoder graphs are exact to ~1e-7 and
         per-step decoding stays inside fp32 tolerance, with divergence appearing only late in long
-        generations (median first-divergence step 86, never step 0-1). Gate v2 therefore splits the
+        generations (87 of 93 windows token-identical; the first differing token never before step
+        91, median 132; never step 0-1). Gate v2 therefore splits the
         question in two: a defect gate of teacher-forced single-step top-1 agreement torch vs ONNX
         at 0.995207 over 17,108 positions, and a quality gate of artifact-anchored int8 CER vs gold
         at 6.7019pp under a 7.2398 limit — the torch base 3.7398 plus a 3.5pp intrinsic-drift
