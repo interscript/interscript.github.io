@@ -18,7 +18,7 @@ the engines under test are the actual runtime trees, not npm installs:
 | interscript-rs   | `../interscript-rs`     | release build: `cargo build --release`                                                                                    |
 | interscript-ts   | `../interscript-ts`     | built dist: `npm ci && npm run build`                                                                                     |
 | interscript-ruby | `../interscript-ruby`   | lib tree (run with `ruby -I <tree>/lib`)                                                                                  |
-| py ISC engine    | `../interscript-py-isc` | the `wo17/py-override-placement` branch of the interscript-ruby repo (the py package sits at `interscript-py/` inside it) |
+| py engine        | `../interscript-py`     | a checkout of `interscript-py` (the wasm engine, its default since interscript-py#63); the `python3` that runs the legs needs `pip install "wasmtime>=25,<52"` 
 
 Every location can be overridden with `INTERSCRIPT_MAPS`,
 `INTERSCRIPT_RS`, `INTERSCRIPT_TS`, `INTERSCRIPT_RUBY`, and
@@ -28,15 +28,17 @@ test requires a specific toolchain (the interscript-ruby CI matrix
 covers 3.3 and 3.4 — run the ruby legs on a covered version; the
 machine profile in the generated data records which binary ran).
 
-> The py ISC engine ships on an unmerged branch of the interscript-ruby
-> repo; `interscript-py` main still carries the legacy `.imp` engine and
-> cannot run the ISC corpus. The generated data records the exact tree
-> and commit for every runtime.
+> The py legs run the package's shipped engine: the wasm core embedded
+> in `interscript-py` (the default since interscript-py#63; the host
+> regexp executor it replaced is removed). The interpreter that runs
+> them needs the `wasmtime` package. The generated data records the
+> exact tree and commit for every runtime.
 
-Note on rs's engine dependency: the rs checkout pins `parsanol` by an
-absolute path to a local checkout. If that checkout does not satisfy the
-version requirement, point the dependency at the matching crates.io
-release (code-identical) and record the deviation when publishing.
+Note on rs's engine dependency: the rs checkout takes `parsanol` from
+crates.io (1.5.6 at the time of writing); the build is a plain
+`cargo build --release`. If a checkout pins a local path instead, point
+it at the matching crates.io release (code-identical) and record the
+deviation when publishing.
 
 ## Methodology
 

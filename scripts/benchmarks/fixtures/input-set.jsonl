@@ -9,506 +9,645 @@
 {"map":"alalc-ara-Arab-Latn-1997","src":"الإتِّحَاد","out":"al-ittiḥād"}
 {"map":"alalc-asm-Deva-Latn-1997","src":"লখিমপুৰ জিলাৰ নাৰায়ণপুৰৰ বৰপথাৰত আজি প্ৰশান্তি ধাম নামেৰে এখন বৃদ্ধাশ্ৰমৰ শুভাৰম্ভ কৰা হয়","out":"lakhimapura jilāra nārāẏaṇapurara barapathārata āji praśānti dhāma nāmere ekhana bṛddhāśramara śubhārambha karā haẏa"}
 {"map":"alalc-aze-Arab-Latn-1997","src":"اَيْوَان","out":"Eyvān"}
-{"map":"alalc-ban-Bali-Latn-2025","src":"ᬒ","out":"au"}
-{"map":"alalc-bel-Cyrl-Latn-1997","src":"Парк Чалюскінцаў","out":"Park Chali͡uskintsaŭ"}
-{"map":"alalc-bod-Tibt-Latn-2015","src":"ཀ་","out":"ka"}
-{"map":"alalc-btk-Batk-Latn-2012","src":"ᯄ","out":"ka"}
-{"map":"alalc-chr-Cher-Latn-2012","src":"Ꭱ","out":"e"}
-{"map":"alalc-chr-Cher-Latn-2012","src":"Ꮊ","out":"me"}
-{"map":"alalc-chr-Cher-Latn-2012","src":"Ꮣ","out":"da"}
-{"map":"alalc-chr-Cher-Latn-2012","src":"Ꮼ","out":"wo"}
-{"map":"alalc-chu-Cyrl-Latn-2022","src":"Ж","out":"Zh"}
-{"map":"alalc-chu-Cyrl-Latn-2022","src":"р","out":"r"}
-{"map":"alalc-chu-Cyrl-Latn-2022","src":"Ъ","out":"ʺ"}
-{"map":"alalc-chu-Cyrl-Latn-2022","src":"ѫ","out":"ǫ"}
-{"map":"alalc-cjm-Cham-Latn-2015","src":"꩗","out":"7"}
-{"map":"alalc-div-Thaa-Latn-1997","src":"ބޮއް","out":"boh"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"κογξ","out":"konx"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Άμφισσα","out":"Amphissa"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Επτάνησα","out":"Eptanēsa"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Καστοριά","out":"Kastoria"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Λέρος","out":"Leros"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Όλυμπος","out":"Olympos"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Σαντορίνη","out":"Santorinē"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Χαλκιδική","out":"Chalkidikē"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Λευκωσία","out":"Leukōsia"}
-{"map":"alalc-ell-Grek-Latn-1997","src":"Ταϊτή","out":"Taitē"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"αθεΐα","out":"atheia"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Βόλος","out":"Volos"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Θεσσαλία","out":"Thessalia"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Κοζάνη","out":"Kozanē"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Μαρκόπουλο","out":"Markopoulo"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Πειραιάς","out":"Peiraias"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Στερεά Ελλάδα","out":"Sterea Ellada"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Άμστερνταμ","out":"Amsterntam"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Μόσχα","out":"Moscha"}
-{"map":"alalc-ell-Grek-Latn-2010","src":"Χαβάη","out":"Chavaē"}
-{"map":"alalc-fas-Arab-Latn-1997","src":"كُلِّيَّة الآدَاب","out":"Kullīyat al-Ādāb"}
-{"map":"alalc-guj-Gujr-Latn-2011","src":"ઓગસ્ટ મહિનામાં મેન્યુફેક્ચરિંગ સેક્ટરનું ઉત્પાદન ગગડ્યુ","out":"ȏgasṭa mahināmāṃ mȇnyuphȇkcariṅga sȇkṭaranuṃ utpādana gagaḍyu"}
-{"map":"alalc-hin-Deva-Latn-2011","src":"छोटे व्यापारियों को ढूंढें, उनसे खरीदें और उनका साथ दें","out":"choṭe vyāpāriyoṃ ko ḍhūṃḍheṃ, unase kharīdeṃ ăur unakā sāth deṃ"}
-{"map":"alalc-hye-Armn-Latn-2022","src":"Ե","out":"E"}
-{"map":"alalc-hye-Armn-Latn-2022","src":"ձ","out":"dz"}
-{"map":"alalc-hye-Armn-Latn-2022","src":"Վ","out":"V"}
-{"map":"alalc-hye-Armn-Latn-2022","src":"գհ","out":"gʹh"}
-{"map":"alalc-hye-Armn-Latn-2022","src":"Ձ․","out":"80"}
-{"map":"alalc-jav-Arab-Latn-2012","src":"ح","out":"h"}
-{"map":"alalc-jav-Arab-Latn-2012","src":"ه","out":"h"}
-{"map":"alalc-jav-Arab-Latn-2012","src":"ياڠ","out":"yang"}
-{"map":"alalc-jav-Java-Latn-2012","src":"ꦏ꦳","out":"kha"}
-{"map":"alalc-jba-Hebr-Latn-2011","src":"ך","out":"k"}
-{"map":"alalc-jba-Hebr-Latn-2011","src":"ﭏ","out":"ʼl"}
-{"map":"alalc-jba-Hebr-Latn-2011","src":"אייאם","out":"ʼyyʼm"}
-{"map":"alalc-jpn-Hrkt-Latn-2022","src":"きぃ","out":"kī"}
-{"map":"alalc-jpn-Hrkt-Latn-2022","src":"を","out":"o"}
-{"map":"alalc-jpn-Hrkt-Latn-2022","src":"すぇ","out":"swe"}
-{"map":"alalc-jpn-Hrkt-Latn-2022","src":"ヴュ","out":"vyu"}
-{"map":"alalc-jpn-Hrkt-Latn-2022","src":"しんえつ","out":"shin'etsu"}
-{"map":"alalc-kan-Kana-Latn-2011","src":"ಹೇಗಿದೆ ಅಮೆರಿಕನ್‌ ಚುನಾವಣ ಕಣ?","out":"hēgide amerikan cunāvaṇa kaṇa?"}
-{"map":"alalc-kat-Geor-Latn-1997","src":"მუხრან-თელეთი","out":"muxran-tʻeletʻi"}
-{"map":"alalc-kat-Geor-Latn-2011","src":"მუხრან-თელეთი","out":"muxran-tʻeletʻi"}
-{"map":"alalc-kaz-Arab-Latn-2012","src":"ه","out":"e"}
-{"map":"alalc-kaz-Arab-Latn-2012","src":"ٴ","out":"ʼ"}
-{"map":"alalc-kor-Hang-Latn-1997","src":"은행정","out":"Ŭnhaengjŏng"}
-{"map":"alalc-kur-Arab-Latn-2012","src":"ئا","out":"a"}
-{"map":"alalc-kur-Arab-Latn-2012","src":"ڵ","out":"ł"}
-{"map":"alalc-kur-Arab-Latn-2012","src":"ﻫﻪر","out":"her"}
-{"map":"alalc-kur-Arab-Latn-2012","src":"دِوێره","out":"diwêre"}
-{"map":"alalc-lad-Hebr-Latn-2025","src":"ח","out":"ḥ"}
-{"map":"alalc-lad-Hebr-Latn-2025","src":"ק","out":"ḳ"}
-{"map":"alalc-lad-Hebr-Latn-2025","src":"ביל","out":"bel"}
-{"map":"alalc-lao-Laoo-Latn-2012","src":"ຫຍ້າ","out":"nyā"}
-{"map":"alalc-lep-Lepc-Latn-2012","src":"ᰣᰶ","out":"â"}
-{"map":"alalc-mar-Deva-Latn-1997","src":"ठाणे - जिल्ह्यात बुधवारी एक हजार रुग्णांची वाढ, तर जणांच्या मृत्यूची नोंद","out":"ṭhaāṇae - jailahayaāta baudhavaāraī eka hajaāra raugaṇaāñcaī vaāḍha, tara jaṇaāñcayaā maṛitayaūcaī naonda"}
-{"map":"alalc-mnc-Mong-Latn-2012","src":"ᠠ","out":"a"}
-{"map":"alalc-mnc-Mong-Latn-2012","src":"ᠶ","out":"y"}
-{"map":"alalc-mon-Cyrl-Latn-1997","src":"Шарынгол","out":"Sharyngol"}
-{"map":"alalc-mon-Cyrl-Latn-1997","src":"Говьсүмбэр Сум","out":"Govisümbêr Sum"}
-{"map":"alalc-mon-Cyrl-Latn-1997","src":"Ёроол, оёдол","out":"Ërool, oëdol"}
-{"map":"alalc-ori-Orya-Latn-1997","src":"ତିର୍ତ୍ତୋଲର ବିକାଶ ନେଇ ବିଷ୍ଣୁବାବୁ ମୋତେ ବହୁ ବାର ଭେଟୁଥିଲେ: ନବୀନ","out":"tirtteālara bikāśa nei bishṇubābu mote bahu bāra bheṭuthile: nabīna"}
-{"map":"alalc-ota-Arab-Latn-1997","src":"س","out":"s"}
-{"map":"alalc-ota-Arab-Latn-1997","src":"وَْ","out":"aw"}
-{"map":"alalc-pli-Deva-Latn-2012","src":"तेन खो पन समयेन वेसालिया अविदूरे कलन्दगामो नाम अत्थि","out":"taena khao pana samayaena vaesaālaiyaā avaidaūrae kalanadagaāmao naāma atathai"}
-{"map":"alalc-pus-Arab-Latn-2013","src":"ر","out":"r"}
-{"map":"alalc-pus-Arab-Latn-2013","src":"ة","out":"h"}
-{"map":"alalc-rue-Cyrl-Latn-2013","src":"г","out":"h"}
-{"map":"alalc-rue-Cyrl-Latn-2013","src":"К","out":"K"}
-{"map":"alalc-rue-Cyrl-Latn-2013","src":"х","out":"k͡h"}
-{"map":"alalc-rus-Cyrl-Latn-1997","src":"Владимир","out":"Vladimir"}
-{"map":"alalc-rus-Cyrl-Latn-1997","src":"Кандалакша","out":"Kandalaksha"}
-{"map":"alalc-rus-Cyrl-Latn-1997","src":"Подъездной","out":"Podʺezdnoǐ"}
-{"map":"alalc-rus-Cyrl-Latn-2012","src":"Лужники","out":"Luzhniki"}
-{"map":"alalc-rus-Cyrl-Latn-2012","src":"Углич","out":"Uglich"}
-{"map":"alalc-san-Deva-Latn-2012","src":"पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते","out":"pūrṇasya pūrṇamādāya pūrṇamevāvaśiṣyate"}
-{"map":"alalc-sin-Sinh-Latn-2011","src":"ඉරණවිල වෙරළේ නාඳුනන ධීවර යාත‍්‍රා දෙකක්","out":"iraṇavila veraḷē nāndunana dhīvara yātarā dekak"}
-{"map":"alalc-snd-Arab-Latn-2024","src":"ڏ","out":"d̤"}
-{"map":"alalc-snd-Arab-Latn-2024","src":"ن","out":"n"}
-{"map":"alalc-srp-Cyrl-Latn-2013","src":"Црна Трава","out":"Crna Trava"}
-{"map":"alalc-tam-Taml-Latn-1997","src":"ஸ்கூல் ப்ரெண்ட் கார்த்திக் வீட்டுக்கு போய்ட்டு","out":"skūl preṇṭ kārttik vīṭṭukku pōyṭṭu"}
-{"map":"alalc-tel-Telu-Latn-1997","src":"వారిపై జీవితాంతం నిషేధం విధించండి!","out":"vāripai jīvitāntaṃ niṣēdhaṃ vidhiñcaṃḍi!"}
-{"map":"alalc-tir-Ethi-Latn-1997","src":"መሠረተ ፅኑ ሰብዕናን ያልሻርን","out":"maśarata ṡenu sabeʻenāne yālešārene"}
-{"map":"alalc-tir-Ethi-Latn-1997","src":"ደብረ ታቦር (ከተማ)","out":"dabera tābore (katamā)"}
-{"map":"alalc-tir-Ethi-Latn-1997","src":"ዳግማዊ ዓጼ ተክለ ጊዮርጊስ ፫","out":"dāgemāwi ʻāṣé takela giyoregise 3"}
-{"map":"alalc-tir-Ethi-Latn-2011","src":"አንኮበር","out":"ʼanekobare"}
-{"map":"alalc-tir-Ethi-Latn-2011","src":"ቡሳኛ","out":"busāñā"}
-{"map":"alalc-tmh-Tfng-Latn-2013","src":"ⵏⵏ","out":"nn"}
-{"map":"alalc-uig-Arab-Latn-2015","src":"چ","out":"ch"}
-{"map":"alalc-uig-Arab-Latn-2015","src":"ئۈ","out":"ü"}
-{"map":"alalc-ukr-Cyrl-Latn-1997","src":"Іванівщина","out":"Ivanivshchyna"}
-{"map":"alalc-und-Dsrt-Latn-2016","src":"𐐰","out":"a"}
-{"map":"alalc-und-Dsrt-Latn-2016","src":"𐐕","out":"Ch"}
-{"map":"alalc-und-Dsrt-Latn-2016","src":"𐑆","out":"z"}
-{"map":"alalc-und-Dsrt-Latn-2016","src":"𐐒𐐮𐐺","out":"Bib"}
-{"map":"alalc-urd-Arab-Latn-2013","src":"ف","out":"f"}
-{"map":"alalc-urd-Arab-Latn-2013","src":"آب","out":"āb"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꔋ","out":"gbe"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꔨ","out":"wi"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꕅ","out":"gi"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꕠ","out":"ɗa"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꕻ","out":"mgbo"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꖘ","out":"hũ"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꖵ","out":"ŋgu"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꗏ","out":"lɔ"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꗪ","out":"ɓɛ"}
-{"map":"alalc-vai-Vaii-Latn-2010","src":"ꘇ","out":"gɛ̃"}
-{"map":"alalc-zgh-Tfng-Latn-2012","src":"ⴷ","out":"d"}
-{"map":"alalc-zgh-Tfng-Latn-2012","src":"ⵛ","out":"c"}
-{"map":"alalc-zho-Hani-Latn-2012","src":"尔","out":"er"}
-{"map":"alalc-zho-Hani-Latn-2012","src":"史","out":"shi"}
-{"map":"alalc-zho-Latn-Latn-2012","src":"ssu","out":"si"}
-{"map":"alalc-zho-Latn-Latn-2012","src":"hsiao","out":"xiao"}
-{"map":"alalc-zsm-Arab-Latn-2011","src":"ض","out":"d"}
-{"map":"alalc-zsm-Arab-Latn-2011","src":"قودوس","out":"kudus"}
-{"map":"apcbg-bul-Cyrl-Latn-1995","src":"Чакъров остров","out":"Chakarov ostrov"}
-{"map":"apcbg-bul-Cyrl-Latn-1995","src":"залив Лазурен бряг","out":"zaliv Lazuren bryag"}
-{"map":"apcbg-bul-Cyrl-Latn-1995","src":"остров Рогулят","out":"ostrov Rogulyat"}
-{"map":"apcbg-bul-Cyrl-Latn-1995","src":"остров Вълчедръм","out":"ostrov Valchedram"}
-{"map":"bas-rus-Cyrl-Latn-2017-bss","src":"Ручьи","out":"Ruchyi"}
-{"map":"bgn-kor-Hang-Latn-1943","src":"평양","out":"P’yŏngyang"}
-{"map":"bgna-bul-Cyrl-Latn-2006","src":"ледник Етър","out":"lednik Etar"}
-{"map":"bgna-bul-Cyrl-Latn-2006","src":"нос Никюп","out":"nos Nikyup"}
-{"map":"bgna-bul-Cyrl-Latn-2006","src":"ледник Сигмен","out":"lednik Sigmen"}
-{"map":"bgna-bul-Cyrl-Latn-2006","src":"ледник Збелсурд","out":"lednik Zbelsurd"}
-{"map":"bgna-bul-Cyrl-Latn-2009","src":"риф Гергини","out":"rif Gergini"}
-{"map":"bgna-bul-Cyrl-Latn-2009","src":"Оряховски възвишения","out":"Oryahovski vazvisheniya"}
-{"map":"bgna-bul-Cyrl-Latn-2009","src":"залив Слънчев бряг","out":"zaliv Slanchev bryag"}
-{"map":"bgna-bul-Cyrl-Latn-2009","src":"залив Златни пясъци","out":"zaliv Zlatni pyasatsi"}
-{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"Е","out":"E"}
-{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"кӀу","out":"kw’"}
-{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"С","out":"S"}
-{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"цӀ","out":"ts’"}
-{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"Ь","out":"’"}
-{"map":"bgnpcgn-amh-Ethi-Latn-1967","src":"ቋንቋ የድምጽ፣ የምልክት ወይም የምስል ቅንብር ሆኖ","out":"k’wank’wa yedmts’፣ yemlkt weym yemsl k’nbr hono"}
-{"map":"bgnpcgn-amh-Ethi-Latn-1967","src":"ናይሎ ሳህራን","out":"naylo sahran"}
-{"map":"bgnpcgn-ara-Arab-Latn-1956","src":"قُرآن","out":"Qur’ān"}
-{"map":"bgnpcgn-ara-Arab-Latn-1956","src":"حَلَب","out":"Ḩalab"}
-{"map":"bgnpcgn-ara-Arab-Latn-1956","src":"سَلْمان پَاك","out":"Salmān Pāk"}
-{"map":"bgnpcgn-av-Cyrl-Latn-2011","src":"рукъ","out":"ruq’"}
-{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"ж","out":"zh"}
-{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"О","out":"O"}
-{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"ц","out":"ts"}
-{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"ъе","out":"’’e"}
-{"map":"bgnpcgn-bal-Arab-Latn-2008","src":"دامان","out":"Dāmān"}
-{"map":"bgnpcgn-bel-Cyrl-Latn-1979","src":"Нёман","out":"Nyoman"}
-{"map":"bgnpcgn-bel-Cyrl-Latn-1979","src":"Пінск","out":"Pinsk"}
-{"map":"bgnpcgn-bel-Cyrl-Latn-1979","src":"Шчара","out":"Shchara"}
-{"map":"bgnpcgn-bul-Cyrl-Latn-2013","src":"София-Град","out":"Sofia-Grad"}
-{"map":"bgnpcgn-chv-Cyrl-Latn-2011","src":"Е","out":"Ye"}
-{"map":"bgnpcgn-chv-Cyrl-Latn-2011","src":"п","out":"p"}
-{"map":"bgnpcgn-chv-Cyrl-Latn-2011","src":"Щ","out":"Shch"}
-{"map":"bgnpcgn-cv-Cyrl-Latn-2011","src":"ҫын","out":"śyn"}
-{"map":"bgnpcgn-div-Thaa-Latn-1972","src":"ޝަހީދުންގެ ދުވަސް","out":"shahīdunge duvas"}
-{"map":"bgnpcgn-dzo-Tibt-Latn-2010","src":"ཏ","out":"ta"}
-{"map":"bgnpcgn-dzo-Tibt-Latn-2010","src":"ཀུ","out":"ku"}
-{"map":"bgnpcgn-dzo-Tibt-Latn-2010","src":"སྲ","out":"sa"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Γοίθιος","out":"Goíthios"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Άρτα","out":"Árta"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Ήπειρος","out":"Ípiros"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Κέρκυρα","out":"Kérkira"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Λιβαδειά","out":"Livadhiá"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Πασαλιμάνι","out":"Pasalimáni"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Σκιάθος","out":"Skiáthos"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Αβάνα","out":"Avána"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Μάλαγα","out":"Málaga"}
-{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Τιρόλο","out":"Tirólo"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"αέρας","out":"aéras"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Γιαννιτσά","out":"Giannitsá"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Ιθάκη","out":"Itháki"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Κορώνη","out":"Koróni"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Μεταξουργείο","out":"Metaxourgeío"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Πήλιο","out":"Pílio"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Σφακιά","out":"Sfakiá"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Βερόνα","out":"Veróna"}
-{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Νέα Υόρκη","out":"Néa Yórki"}
-{"map":"bgnpcgn-fao-Latn-Latn-1968","src":"Fyrirgefðu","out":"Fyrirgefdhu"}
-{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᑐ","out":"Tu"}
-{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᒻ","out":"M"}
-{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᔫ","out":"Juu"}
-{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᖏ","out":"Ngi"}
-{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᓇᐅᔮᑦ","out":"Naujaat"}
-{"map":"bgnpcgn-jpn-Hrkt-Latn-1976","src":"けいだい-かわら","out":"Keidai-kawara"}
-{"map":"bgnpcgn-jpn-Hrkt-Latn-1976","src":"なす がわ","out":"Nasu Gawa"}
-{"map":"bgnpcgn-jpn-Hrkt-Latn-1976","src":"ぽっぽっや","out":"Poppoyya"}
-{"map":"bgnpcgn-kaz-Cyrl-Latn-1979","src":"Өгізтөбе Тауы","out":"Ögiztöbe Taūy"}
-{"map":"bgnpcgn-kaz-Cyrl-Latn-1979","src":"Цуриковка","out":"Tsūrīkovka"}
-{"map":"bgnpcgn-kaz-Cyrl-Latn-1979","src":"Қазақстан","out":"Qazaqstan"}
-{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"е","out":"e"}
-{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"Кхъ","out":"Q"}
-{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"т","out":"t"}
-{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"Щ","out":"Ś"}
-{"map":"bgnpcgn-kir-Cyrl-Latn-1979","src":"Чирик-Сай","out":"Chirik-Say"}
-{"map":"bgnpcgn-kir-Cyrl-Latn-1979","src":"Метеорологическая Станция Чамкал","out":"Meteorologicheskaya Stantsiya Chamkal"}
-{"map":"bgnpcgn-kir-Cyrl-Latn-1979","src":"Ак-Суу","out":"Ak-Suu"}
-{"map":"bgnpcgn-kor-Hang-Latn-kn-1945","src":"원신-리","out":"Wŏnsil-li"}
-{"map":"bgnpcgn-kor-Hang-Latn-rok-2011","src":"남산리","out":"Namsan-ri"}
-{"map":"bgnpcgn-krc-Cyrl-Latn-2008","src":"В","out":"V"}
-{"map":"bgnpcgn-krc-Cyrl-Latn-2008","src":"къ","out":"q"}
-{"map":"bgnpcgn-krc-Cyrl-Latn-2008","src":"Х","out":"X"}
-{"map":"bgnpcgn-krc-Cyrl-Latn-2008","src":"у","out":"u"}
-{"map":"bgnpcgn-mkd-Cyrl-Latn-1981","src":"Прлиќ","out":"Prlić"}
-{"map":"bgnpcgn-mkd-Cyrl-Latn-2013","src":"Испраена Плоча","out":"Ispraena Ploča"}
-{"map":"bgnpcgn-mon-Cyrl-Latn-1964","src":"Хонгор","out":"Hongor"}
-{"map":"bgnpcgn-mon-Cyrl-Latn-1964","src":"Бор-Өндөр Сум","out":"Bor-Öndör Sum"}
-{"map":"bgnpcgn-nep-Deva-Latn-2011","src":"प्रशंसा","out":"parshṃsā"}
-{"map":"bgnpcgn-os-Cyrl-Latn-2009","src":"Республикӕ","out":"Respublikæ"}
-{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"Г","out":"G"}
-{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"къ","out":"k’"}
-{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"Хъ","out":"Q"}
-{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"я","out":"ya"}
-{"map":"bgnpcgn-prs-Arab-Latn-2007","src":"پُوټَكَى","out":"Pōṯakay"}
-{"map":"bgnpcgn-prs-Arab-Latn-2007","src":"مَزَارِ شَرِيف","out":"Mazār-e Sharīf"}
-{"map":"bgnpcgn-prs-Arab-Latn-yaghoubi","src":"کُوْټ","out":"kōt"}
-{"map":"bgnpcgn-pus-Arab-Latn-1968","src":"حَضْرَتِ سُلْطَان","out":"Ḩaẕrat-e Sulţān"}
-{"map":"bgnpcgn-ron-Cyrl-Latn-2002","src":"Ну неам вэзут де ун кар де ань!","out":"Nu neam văzut de un car de ani!"}
-{"map":"bgnpcgn-rue-Cyrl-Latn-2016","src":"русиньскый язык","out":"rusyn'skyj yazyk"}
-{"map":"bgnpcgn-rus-Cyrl-Latn-1947","src":"Он видел её в первый раз","out":"On videl yeyë v pervyy raz"}
-{"map":"bgnpcgn-sah-Cyrl-Latn-2012","src":"е","out":"ye"}
-{"map":"bgnpcgn-sah-Cyrl-Latn-2012","src":"О","out":"O"}
-{"map":"bgnpcgn-sah-Cyrl-Latn-2012","src":"Ч","out":"Ch"}
-{"map":"bgnpcgn-sme-Latn-Latn-1984","src":"ÁEL","out":"ÁEL"}
-{"map":"bgnpcgn-srp-Cyrl-Latn-1962","src":"Ервеник","out":"Ervenik"}
-{"map":"bgnpcgn-srp-Cyrl-Latn-2005","src":"Доње Љупче","out":"Donje Ljupče"}
-{"map":"bgnpcgn-syr-Syrc-Latn-2011","src":"ܘ","out":"w"}
-{"map":"bgnpcgn-tat-Cyrl-Latn-2007","src":"Гыйльмиев","out":"Ğil’miew"}
-{"map":"bgnpcgn-tgk-Cyrl-Latn-1994","src":"ғор","out":"ghor"}
-{"map":"bgnpcgn-tgk-Cyrl-Latn-1994","src":"талаб","out":"talab"}
-{"map":"bgnpcgn-tha-Thai-Latn-2002","src":"เขา","out":"khao"}
-{"map":"bgnpcgn-tir-Ethi-Latn-2007","src":"አዲስ ዘመን (ከተማ)","out":"’edisĭ zemenĭ (ketema)"}
-{"map":"bgnpcgn-tir-Ethi-Latn-2007","src":"አልሞት ባይ ተጋዳይ","out":"’elĭmotĭ bayĭ tegadayĭ"}
-{"map":"bgnpcgn-tuk-Cyrl-Latn-1979","src":"Бүзмейин","out":"Büzmeyin"}
-{"map":"bgnpcgn-tuk-Cyrl-Latn-1993","src":"Чаршаңңы","out":"Çarşaňňy"}
-{"map":"bgnpcgn-udm-Cyrl-Latn-2011","src":"З","out":"Z"}
-{"map":"bgnpcgn-udm-Cyrl-Latn-2011","src":"р","out":"r"}
-{"map":"bgnpcgn-udm-Cyrl-Latn-2011","src":"Ь","out":"’"}
-{"map":"bgnpcgn-ukr-Cyrl-Latn-1965","src":"Ивахи","out":"Yvakhy"}
-{"map":"bgnpcgn-ukr-Cyrl-Latn-2019","src":"Гадяч","out":"Hadiach"}
-{"map":"bgnpcgn-ukr-Cyrl-Latn-2019","src":"Ужгород","out":"Uzhhorod"}
-{"map":"bgnpcgn-urd-Arab-Latn-2007","src":"أَحمَدِي شَامَا","out":"Aḩmadī Shāmā"}
-{"map":"bgnpcgn-urd-Arab-Latn-2007","src":"خَان گھَڑِی","out":"Khān Ghaṛī"}
-{"map":"bgnpcgn-uzb-Cyrl-Latn-1979","src":"ПАПАПАЧУКА Респект!","out":"PAPAPACHUKA Respekt!"}
-{"map":"bis-asm-Beng-Latn-13194-1991","src":"লখিমপুৰ জিলাৰ নাৰায়ণপুৰৰ বৰপথাৰত আজি প্ৰশান্তি ধাম নামেৰে এখন বৃদ্ধাশ্ৰমৰ শুভাৰম্ভ কৰা হয়","out":"lkhimpur jilār nārāẏṇpurr brpthārt āji prśānti dhām nāmērē ēkhn bṛddhāśrmr śubhārmbh krā hẏ"}
-{"map":"bis-guj-Gujr-Latn-13194-1991","src":"લિબિયાના એલ અજિજિયામાં ધરતી પર સૌથી વધુ તાપમાન નોંધાયું. એ વખતે છાયામાં નોંધવામાં આવેલું તાપમાન 58 ડિગ્રી સેલ્સિયસ હતું.","out":"libiyānā ēl ajijiyāmāṃ dhrtī pr sauthī vdhu tāpmān nŏndhāyuṃ. ē vkhtē chāyāmāṃ nŏndhvāmāṃ āvēluṃ tāpmān 58 ḍigrī sēlsiys htuṃ."}
-{"map":"bis-mlm-Mlym-Latn-13194-1991","src":"ഏറ്റവും ചെറുപ്പം ജോയി; ജയലക്ഷ്മി, ദീപ്തി, ജ്യോതി; പട്ടികയിലെ നിര ഇങ്ങനെ‌","out":"ēṟṟvuṃ ceṟuppṃ jōyi; jylkṣmi, dīpti, jyōti; pṭṭikyile nir iṅṅne"}
-{"map":"bis-tel-Telu-Latn-13194-1991","src":"ఆ సంతోషాన్ని అభిమానులతో పంచుకున్నారు","out":"ā sntŏṣānni abhimānultŏ pñcukunnāru"}
-{"map":"bsi-bel-Cyrl-Latn-1958","src":"Ъ","out":"”"}
-{"map":"bsi-bel-Cyrl-Latn-1958","src":"у","out":"u"}
-{"map":"bsi-bul-Cyrl-Latn-1958","src":"к","out":"k"}
-{"map":"bsi-chu-Cyrl-Latn-1958","src":"Е","out":"E"}
-{"map":"bsi-chu-Cyrl-Latn-1958","src":"о","out":"o"}
-{"map":"bsi-chu-Cyrl-Latn-1958","src":"Ъ","out":"Ŭ"}
-{"map":"bsi-chu-Cyrl-Latn-1958","src":"ѱ","out":"ps"}
-{"map":"bsi-ell-Grek-Latn-1958","src":"Λ","out":"L"}
-{"map":"bsi-ell-Grek-Latn-1958","src":"Ψ","out":"Ps"}
-{"map":"bsi-kor-Kore-Latn-6505-1982","src":"어","out":"e"}
-{"map":"bsi-mkd-Cyrl-Latn-1958","src":"ѕ","out":"dz"}
-{"map":"bsi-mkd-Cyrl-Latn-1958","src":"ћ","out":"ć"}
-{"map":"bsi-ron-Cyrl-Latn-1958","src":"и","out":"i"}
-{"map":"bsi-ron-Cyrl-Latn-1958","src":"с","out":"s"}
-{"map":"bsi-ron-Cyrl-Latn-1958","src":"Ѣ","out":"Ea"}
-{"map":"bsi-rus-Cyrl-Latn-1958","src":"Известия","out":"Izvestiya"}
-{"map":"bsi-rus-Cyrl-Latn-1958","src":"Й","out":"Ĭ"}
-{"map":"bsi-rus-Cyrl-Latn-1958","src":"ф","out":"f"}
-{"map":"bsi-rus-Cyrl-Latn-1958","src":"Ѣ","out":"Ě"}
-{"map":"bsi-srp-Cyrl-Latn-1958","src":"к","out":"k"}
-{"map":"bsi-ukr-Cyrl-Latn-1958","src":"Ѣ","out":"Ě"}
-{"map":"by-bel-Cyrl-Latn-1998","src":"Нясвіж","out":"Niasviž"}
-{"map":"by-bel-Cyrl-Latn-2007","src":"Аршанскi","out":"Aršanski"}
-{"map":"by-bel-Cyrl-Latn-2007","src":"Талачын","out":"Talačyn"}
-{"map":"din-ab-Cyrl-Latn-1460-2-2011","src":"г","out":"g"}
-{"map":"din-ara-Arab-Latn-31635-2011","src":"ض","out":"ḍ"}
-{"map":"din-ara-Arab-Latn-31635-2011","src":"اِبْن","out":"ibn"}
-{"map":"din-av-Cyrl-Latn-1460-2-2011","src":"г","out":"g"}
-{"map":"din-crh-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
-{"map":"din-evn-Cyrl-Latn-1460-2-2011","src":"б","out":"b"}
-{"map":"din-fas-Arab-Latn-31635-2011","src":"ف","out":"f"}
-{"map":"din-gag-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Ἐϊγιαφιάτλαγιοκουτλ","out":"Eïgiaphiatlagiokoutl"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Ἅγιον Όρος","out":"Hagion Oros"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Διόνυσος","out":"Dionysos"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Καλαμάτα","out":"Kalamata"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Κυκλάδες","out":"Kyklades"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Μυτιλήνη","out":"Mytilēnē"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Πύλος","out":"Pylos"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Τσακωνιὰ","out":"Tsakōnia"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Καλιφόρνια","out":"Kaliphornia"}
-{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Πολυνησία","out":"Polynēsia"}
-{"map":"din-heb-Hebr-Latn-31636-2018","src":"תּוֹרָה","out":"torah"}
-{"map":"din-heb-Hebr-Latn-31636-2018","src":"ם","out":"m"}
-{"map":"din-heb-Hebr-Latn-31636-2018","src":"טʹ","out":"ṭʹ"}
-{"map":"din-hye-Armn-Latn-32706-2010","src":"Բ","out":"B"}
-{"map":"din-hye-Armn-Latn-32706-2010","src":"ծ","out":"c"}
-{"map":"din-hye-Armn-Latn-32706-2010","src":"Ջ","out":"J̌"}
-{"map":"din-inh-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
-{"map":"din-kaa-Cyrl-Latn-1460-2-2011","src":"в","out":"v"}
-{"map":"din-kat-Geor-Latn-32707-2010","src":"ჯართი","out":"ǰart̕i"}
-{"map":"din-kca-Cyrl-Latn-1460-2-2011-s62","src":"в","out":"v"}
-{"map":"din-krc-Cyrl-Latn-1460-2-2011-s7","src":"a","out":"a"}
-{"map":"din-kur-Arab-Latn-31635-2011","src":"س","out":"s"}
-{"map":"din-kur-Arab-Latn-31635-2011","src":"گوڵ","out":"guḻ"}
-{"map":"din-lbe-Cyrl-Latn-1460-2-2011","src":"б","out":"b"}
-{"map":"din-mns-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
-{"map":"din-nep-Deva-Latn-33904-2018","src":"चैत पहिलो साता घर आएका उनी लकडाउन भएपछि यतै रोकिए","out":"caita pahilo sātā ghara āekā unī lakaḍāuna bhaepachi yatai rokie"}
-{"map":"din-pra-Deva-Latn-33904-2018","src":"गुणाश्रये गुणमये नारायणि नमोऽस्तु ते","out":"guṇāśraye guṇamaye nārāyaṇi namo’stu te"}
-{"map":"din-sel-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
-{"map":"din-tk-Cyrl-Latn-1460-2-2011","src":"б","out":"b"}
-{"map":"din-urd-Arab-Latn-31635-2011","src":"ج","out":"j"}
-{"map":"din-urd-Arab-Latn-31635-2011","src":"ن","out":"n"}
-{"map":"din-xal-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
-{"map":"din-yid-Hebr-Latn-31636-2018","src":"ן","out":"n"}
-{"map":"din-yid-Hebr-Latn-31636-2018","src":"אַ","out":"a"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"γκέγκε","out":"gkégke"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Αλεξανδρούπολη","out":"Alexandroúpoli̱"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Έδεσσα","out":"Édessa"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Καρπενήσι","out":"Karpení̱si"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Λαμία","out":"Lamía"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Νέα Σμύρνη","out":"Néa Smýrni̱"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Σαλαμίνα","out":"Salamína"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Χάλκη","out":"Chálki̱"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Κωνσταντινούπολη","out":"Ko̱nstantinoúpoli̱"}
-{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Σκόπια","out":"Skópia"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"μπέικον","out":"béikon"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Βελούχι","out":"Veloúchi"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Ηράκλειο","out":"Irákleio"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Κεφαλλονιά","out":"Kefalloniá"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Μακεδονία","out":"Makedonía"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Πατήσια","out":"Patísia"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Σκόπελος","out":"Skópelos"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Αγγλία","out":"Anglía"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Μασσαλία","out":"Massalía"}
-{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Τορίνο","out":"Toríno"}
-{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Αμοργός","out":"Amorgós"}
-{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Καβάλα","out":"Kavála"}
-{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Μαρκόπουλο","out":"Markópoulo"}
-{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Ρέθυμνο","out":"Réthymno"}
-{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Άμστερνταμ","out":"Ámsterntam"}
-{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Τζαμάικα","out":"Tzamáika"}
-{"map":"gki-bel-Cyrl-Latn-2000","src":"Добруш","out":"Dobruš"}
-{"map":"gki-bel-Cyrl-Latn-2000","src":"Цёмны Лес","out":"Ciomny Lies"}
-{"map":"gost-rus-Cyrl-Latn-16876-71-1983","src":"Идрица","out":"Idrica"}
-{"map":"gost-rus-Cyrl-Latn-16876-71-1983","src":"Юрюзань","out":"Ûrûzan´"}
-{"map":"gost-rus-Cyrl-Latn-7.79-2000-2002","src":"физика","out":"fizika"}
-{"map":"icao-bel-Cyrl-Latn-9303","src":"Міховіч Марыя","out":"Mikhovich Maryia"}
-{"map":"icao-bel-Cyrl-Latn-9303","src":"ќ","out":"k"}
-{"map":"icao-mkd-Cyrl-Latn-9303","src":"К","out":"K"}
-{"map":"icao-mul-Latn-Latn-2015","src":"Ä","out":"AE"}
-{"map":"icao-mul-Latn-Latn-2015","src":"Ž","out":"Z"}
-{"map":"icao-srp-Cyrl-Latn-9303","src":"Ђ","out":"D"}
-{"map":"icao-ukr-Cyrl-Latn-9303","src":"Є","out":"IE"}
-{"map":"iso-ara-Arab-Latn-233-2-1993","src":"مِصر","out":"Miṣr"}
-{"map":"iso-ben-Beng-Latn-15919-2001","src":"ওদিকে সদ্য করোনা থেকে ফিরে এসে দাপটের সঙ্গে পিএসজির হয়ে খেলে যাওয়া দি মারিয়া কেন ডাক পাননি, কেউ জানে না","out":"odaikae sadaya karaonaā thaekae phairae esae daāpaṭaera saṅagae paiesajaira haẏae khaelae yaāoẏaā dai maāraiẏaā kaena ḍaāka paānanai, kaeu jaānae naā"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Εΐτζι","out":"Eḯtzi"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Γαλαξίδι","out":"Galaxídi"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Θήβα","out":"Thī́va"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Κομοτηνή","out":"Komotīnī́"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Μέγαρα","out":"Mégara"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Περιστέρι","out":"Peristéri"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Σύμη","out":"Sýmī"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Βενετία","out":"Venetía"}
-{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Νάπολη","out":"Nápolī"}
-{"map":"iso-ell-Grek-Latn-843-1997-t2","src":"Ένα πράμα μόνον με παρακίνησε κι εμένα να γράψω ότι τούτην την πατρίδα την έχομεν όλοι μαζί, και σοφοί κι αμαθείς και πλούσιοι και φτωχοί και πολιτικοί και στρατιωτικοί και οι πλέον μικρότεροι άνθρωποι· όσοι αγωνιστήκαμεν, αναλόγως ο καθείς, έχομεν να ζήσομεν εδώ. Το λοιπόν δουλέψαμεν όλοι μαζί, να την φυλάμεν κι όλοι μαζί και να μην λέγει ούτε ο δυνατός «εγώ» ούτε ο αδύνατος. Ξέρετε πότε να λέγει ο καθείς «εγώ»; Όταν αγωνιστεί μόνος του και φκιάσει ή χαλάσει, να λέγει «εγώ»· όταν όμως αγωνίζονται πολλοί και φκιάνουν, τότε να λένε «εμείς». Είμαστε εις το «εμείς» κι όχι εις το «εγώ». Και εις το εξής να μάθομεν γνώση, αν θέλομεν να φκιάσομεν χωριόν, να ζήσομεν όλοι μαζί.\n\nΓιάννης Μακρυγιάννης.\n","out":"Éna práma mónon me parakínise ki eména na grápso óti toútin tin patrída tin échomen óloi mazí, kai sofoí ki amatheís kai ploúsioi kai ftochoí kai politikoí kai stratiotikoí kai oi pléon mikróteroi ánthropoi; ósoi agonistíkamen, analógos o katheís, échomen na zísomen edó. To loipón doulépsamen óloi mazí, na tin fylámen ki óloi mazí kai na min légei oúte o dynatós «egó» oúte o adýnatos. Xérete póte na légei o katheís «egó»? Ótan agonisteí mónos tou kai fkiásei í chalásei, na légei «egó»; ótan ómos agonízontai polloí kai fkiánoun, tóte na léne «emeís». Eímaste eis to «emeís» ki óchi eis to «egó». Kai eis to exís na máthomen gnósi, an thélomen na fkiásomen chorión, na zísomen óloi mazí.\n\nGiánnis Makrygiánnis.\n"}
+{"map":"alalc-aze-Cyrl-Latn-1997","src":"Ж","out":"Zh"}
+{"map":"alalc-aze-Cyrl-Latn-1997","src":"Щ","out":"Shch"}
+{"map":"alalc-aze-Cyrl-Latn-1997","src":"н","out":"n"}
+{"map":"alalc-ban-Bali-Latn-2025","src":"ᬲ","out":"sa"}
+{"map":"alalc-bel-Cyrl-Latn-1997","src":"Беларусь","out":"Belarusʹ"}
+{"map":"alalc-ben-Beng-Latn-1997","src":"নির্বাচনী প্রচারের সময় প্রেসিডেন্ট ডোনাল্ড ট্রাম্পের পরিবারের সদস্যরা মাঠে নেমেছেন","out":"nirbācanī pracārera samaẏa presiḍenṭa ḍonālḍa ṭrāmpera paribārera sadasyarā māṭhe nemechena"}
+{"map":"alalc-ben-Beng-Latn-2017","src":"ঙ","out":"ṅa"}
+{"map":"alalc-ben-Beng-Latn-2017","src":"য়","out":"ẏa"}
+{"map":"alalc-btk-Batk-Latn-2012","src":"ᯉ","out":"na"}
+{"map":"alalc-bul-Cyrl-Latn-1997","src":"Й","out":"Ĭ"}
+{"map":"alalc-bul-Cyrl-Latn-1997","src":"г","out":"g"}
+{"map":"alalc-bul-Cyrl-Latn-1997","src":"ю","out":"i͡u"}
+{"map":"alalc-chr-Cher-Latn-2012","src":"Ꭴ","out":"u"}
+{"map":"alalc-chr-Cher-Latn-2012","src":"Ꮍ","out":"mu"}
+{"map":"alalc-chr-Cher-Latn-2012","src":"Ꮦ","out":"te"}
+{"map":"alalc-chr-Cher-Latn-2012","src":"Ꮿ","out":"ya"}
+{"map":"alalc-chu-Cyrl-Latn-2022","src":"ѕ","out":"ż"}
+{"map":"alalc-chu-Cyrl-Latn-2022","src":"Т","out":"T"}
+{"map":"alalc-chu-Cyrl-Latn-2022","src":"ы","out":"ȳ"}
+{"map":"alalc-chu-Cyrl-Latn-2022","src":"Ѭ","out":"Ī͡Ǫ"}
+{"map":"alalc-cop-Copt-Latn-2014","src":"ⲁ̄","out":"1"}
+{"map":"alalc-div-Thaa-Latn-1997","src":"ޗައްޕަލު","out":"cappalu"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"νεράντζι","out":"nerantzi"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Αρκαδία","out":"Arkadia"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Ζάκυνθος","out":"Zakynthos"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Κερατέα","out":"Keratea"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Λήμνος","out":"Lēmnos"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Πάρος","out":"Paros"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Σίφνος","out":"Siphnos"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Ψαρά","out":"Psara"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Λυών","out":"Lyōn"}
+{"map":"alalc-ell-Grek-Latn-1997","src":"Τηλλυρία","out":"Tēllyria"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Μυρτώο","out":"Myrtōo"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Γαλάτσι","out":"Galatsi"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Θράκη","out":"Thrakē"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Κόρινθος","out":"Korinthos"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Μεσολόγγι","out":"Mesolongi"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Πεύκη","out":"Peukē"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Σύρος","out":"Syros"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Βερολίνο","out":"Verolino"}
+{"map":"alalc-ell-Grek-Latn-2010","src":"Νταγκεστάν","out":"Ḏankestan"}
+{"map":"alalc-fas-Arab-Latn-1997","src":"وَرزِش","out":"Varzish"}
+{"map":"alalc-fas-Arab-Latn-1997","src":"خُرَّم","out":"Khurram"}
+{"map":"alalc-guj-Gujr-Latn-2011","src":"કોલકાતા નાઈટ રાઈડર્સનો ઓફ સ્પિનર સુનીલ નારાયણ વિવાદમાં ફસાઈ ગયો છે","out":"kȏlakātā nāīṭa rāīḍarsanȏ ȏpha spinara sunīla nārāyaṇa vivādamāṃ phasāī gayȏ chȇ"}
+{"map":"alalc-hin-Deva-Latn-2011","src":"कोरोना के टीके पर खुशखबरी, भारत पहुंची रूसी वैक्सीन की पहली खेप","out":"koronā ke ṭīke par khuśakhabarī, bhārat pahuṃcī rūsī vaiksīn kī pahalī khepa"}
+{"map":"alalc-hye-Armn-Latn-2022","src":"զ","out":"z"}
+{"map":"alalc-hye-Armn-Latn-2022","src":"Ճ","out":"Ch"}
+{"map":"alalc-hye-Armn-Latn-2022","src":"տ","out":"t"}
+{"map":"alalc-hye-Armn-Latn-2022","src":"Կհ","out":"Kʹh"}
+{"map":"alalc-hye-Armn-Latn-2022","src":"Մ․","out":"200"}
+{"map":"alalc-jav-Arab-Latn-2012","src":"ذ","out":"z"}
+{"map":"alalc-jav-Arab-Latn-2012","src":"ڎ","out":"dh"}
+{"map":"alalc-jav-Java-Latn-2012","src":"ꦥꦚ꧀ꦕ","out":"panca"}
+{"map":"alalc-jav-Java-Latn-2012","src":"꧑","out":"1"}
+{"map":"alalc-jba-Hebr-Latn-2011","src":"כׄ","out":"k"}
+{"map":"alalc-jba-Hebr-Latn-2011","src":"בנין","out":"bnyn"}
+{"map":"alalc-jba-Hebr-Latn-2011","src":"ד׳אלךּ","out":"ḏʼlk"}
+{"map":"alalc-jpn-Hrkt-Latn-2022","src":"しぇ","out":"she"}
+{"map":"alalc-jpn-Hrkt-Latn-2022","src":"づ","out":"zu"}
+{"map":"alalc-jpn-Hrkt-Latn-2022","src":"ぐぇ","out":"gwe"}
+{"map":"alalc-jpn-Hrkt-Latn-2022","src":"でゅ","out":"dyu"}
+{"map":"alalc-jpn-Hrkt-Latn-2022","src":"さんおくえん","out":"san'okuen"}
+{"map":"alalc-kan-Kana-Latn-2011","src":"ಚಿಕ್ಕಮಗಳೂರು : ಪುಷ್ಪ ಸಮರ್ಪಣೆ ವೇಳೆ ಮಗಳನ್ನ ನೆನೆದು ಕಣ್ಣೀರಿಟ್ಟ ಮೃತ ಪೇದೆ ತಾಯಿ","out":"cikkamagaḷūru : puṣpa samarpaṇe vēḷe magaḷanna nenedu kaṇṇīriṭṭa mṛta pēde tāyi"}
+{"map":"alalc-kat-Geok-Latn-1997","src":"Ⴏ","out":"Ž"}
+{"map":"alalc-kat-Geok-Latn-1997","src":"ⴂ","out":"g"}
+{"map":"alalc-kat-Geok-Latn-1997","src":"ⴛ","out":"ż"}
+{"map":"alalc-kat-Geor-Latn-1997","src":"ლეჩხუმი","out":"lečʻxumi"}
+{"map":"alalc-kat-Geor-Latn-2011","src":"ლეჩხუმი","out":"lečʻxumi"}
+{"map":"alalc-kaz-Arab-Latn-2012","src":"ز","out":"z"}
+{"map":"alalc-kaz-Arab-Latn-2012","src":"ٶﺯﻯ","out":"özi"}
+{"map":"alalc-kor-Hang-Latn-1997","src":"은행-촌","out":"Ŭnhaeng-ch’on"}
+{"map":"alalc-kur-Arab-Latn-2012","src":"ئێ","out":"ê"}
+{"map":"alalc-kur-Arab-Latn-2012","src":"ن","out":"n"}
+{"map":"alalc-kur-Arab-Latn-2012","src":"ﻟﻪﻫﻲ","out":"lehî"}
+{"map":"alalc-kur-Arab-Latn-2012","src":"بيياني","out":"bîyanî"}
+{"map":"alalc-lad-Hebr-Latn-2025","src":"י","out":"y"}
+{"map":"alalc-lad-Hebr-Latn-2025","src":"ש","out":"sh"}
+{"map":"alalc-lad-Hebr-Latn-2025","src":"ייב׳אר","out":"yevar"}
+{"map":"alalc-lao-Laoo-Latn-2012","src":"ອີກ","out":"ʻīk"}
+{"map":"alalc-lif-Limb-Latn-2011","src":"ᤁ","out":"ka"}
+{"map":"alalc-mar-Deva-Latn-1997","src":"जाणून घ्या, बीएमसीच्या अधिकाऱ्यांनी कंगना राणौतच्या ऑफिसमधले नक्की काय- काय तोडलं","out":"jaāṇaūna ghayaā, baīemasaīcayaā adhaikaāऱyaānnaī kaṅganaā raāṇaautacayaā ôphaisamadhalae nakakaī kaāya- kaāya taoḍalam"}
+{"map":"alalc-mnc-Mong-Latn-2012","src":"ᡳ","out":"i"}
+{"map":"alalc-mnc-Mong-Latn-2012","src":"ᠹ","out":"f"}
+{"map":"alalc-mni-Mtei-Latn-2022","src":"ꯀ","out":"ka"}
+{"map":"alalc-mni-Mtei-Latn-2022","src":"ꯜ","out":"l"}
+{"map":"alalc-mon-Cyrl-Latn-1997","src":"Шарынгол Сум","out":"Sharyngol Sum"}
+{"map":"alalc-mon-Cyrl-Latn-1997","src":"Давст","out":"Davst"}
+{"map":"alalc-mon-Cyrl-Latn-1997","src":"Еэвэн, ерөөл","out":"Eêvên, erööl"}
+{"map":"alalc-ori-Orya-Latn-1997","src":"ପଥରଗଡ଼ ମଦ ମୃତ୍ୟୁ ମାମଲା : ଠିକାଦାର ସହ ବନ୍ଧାହେଲେ ୪","out":"patharagaḍa mada mṛtẏu māmalā : ṭhikādāra saha bandhāhele 4"}
+{"map":"alalc-ota-Arab-Latn-1997","src":"ژ","out":"j"}
+{"map":"alalc-ota-Arab-Latn-1997","src":"ىٰ","out":"á"}
+{"map":"alalc-pan-Guru-Latn-2011","src":"ਪੰਜਾਬ 'ਚ ਕੋਰੋਨਾ ਦੇ ਐਕਟਿਵ ਕੇਸਾਂ ਦੀ ਗਿਣਤੀ ਘਟੀ","out":"pañjaāba 'ca kaoraonaā dae aikaṭaiwa kaesaāṃ daī gaiṇataī ghaṭaī"}
+{"map":"alalc-pus-Arab-Latn-2013","src":"ذ","out":"z"}
+{"map":"alalc-pus-Arab-Latn-2013","src":"ھ","out":"h"}
+{"map":"alalc-rue-Cyrl-Latn-2013","src":"Г","out":"H"}
+{"map":"alalc-rue-Cyrl-Latn-2013","src":"й","out":"ĭ"}
+{"map":"alalc-rue-Cyrl-Latn-2013","src":"Х","out":"K͡H"}
+{"map":"alalc-rus-Cyrl-Latn-1997","src":"Кубань","out":"Kubanʹ"}
+{"map":"alalc-rus-Cyrl-Latn-1997","src":"Новосибирск","out":"Novosibirsk"}
+{"map":"alalc-rus-Cyrl-Latn-1997","src":"Ртищево","out":"Rtishchevo"}
+{"map":"alalc-rus-Cyrl-Latn-2012","src":"Жуков","out":"Zhukov"}
+{"map":"alalc-rus-Cyrl-Latn-2012","src":"Мытищи","out":"Mytishchi"}
+{"map":"alalc-san-Deva-Latn-2012","src":"पूर्णमदः पूर्णमिदं पूर्णात् पूर्ण्मुदच्यते","out":"pūrṇamadaḥ pūrṇamidaṃ pūrṇāt pūrṇmudacyate"}
+{"map":"alalc-sat-Olck-Latn-2017","src":"ᱡ","out":"j"}
+{"map":"alalc-sin-Sinh-Latn-1997","src":"පාස්කු දා ප‍්‍රහාරය පිළිබඳ පරීක්‍ෂණවලින් කිසිවකුට අසාධාරණයක් වීමට ඉඩ දෙන්නේ නෑ - අගමැති","out":"pāsaṅku dā parahāraya piḷibanda parīkṣaṇavalin kisivakuṭa asādhāraṇayak vīmaṭa iḍa denannē nâ - agamăti"}
+{"map":"alalc-snd-Arab-Latn-2024","src":"ڄ","out":"j̈"}
+{"map":"alalc-snd-Arab-Latn-2024","src":"ق","out":"q"}
+{"map":"alalc-snd-Arab-Latn-2024","src":"ےَ","out":"ai"}
+{"map":"alalc-srp-Cyrl-Latn-2013","src":"Гусиње","out":"Gusinje"}
+{"map":"alalc-tam-Taml-Latn-2011","src":"நள்ளிரவு நேரமாக இருந்தால் நமது தலைக்கு மேலே காணலாம். காலை நேரத்தில் மேற்கு மற்றும் தென்மேற்கு திசையில் செவ்வாய் கிரகத்தை பார்க்கலாம்.","out":"naḷḷiravu nēramāka iruntāl namatu talaikku mēlē kāṇalām. kālai nērattil mēṟku maṟṟum teṉmēṟku ticaiyil cevvāy kirakattai pārkkalām."}
+{"map":"alalc-tel-Telu-Latn-2011","src":"అత్యంత అరుదైన పులి పిల్లలు ఇవే!","out":"atayanta arudaina puli pilalalu ivē!"}
+{"map":"alalc-tir-Ethi-Latn-1997","src":"አዋሳ","out":"ʼawāsā"}
+{"map":"alalc-tir-Ethi-Latn-1997","src":"ራስ ዓሊጋዝ ፭","out":"rāse ʻāligāze 5"}
+{"map":"alalc-tir-Ethi-Latn-2011","src":"ለማሰብ ወይም የታሰበን ሃሳብ ለሌላ ለማስተላለፍ የሚረዳ መሳሪያ ነው","out":"lamāsabe wayeme yatāsabane hāsābe lalélā lamāsetalālafe yamiradā masāriyā nawe"}
+{"map":"alalc-tir-Ethi-Latn-2011","src":"አኙዋክኛ","out":"ʼañuwākeñā"}
+{"map":"alalc-tmh-Tfng-Latn-2013","src":"ⴻ","out":"ə"}
+{"map":"alalc-uig-Arab-Latn-2015","src":"ا","out":"a"}
+{"map":"alalc-uig-Arab-Latn-2015","src":"ة","out":"h"}
+{"map":"alalc-uig-Arab-Latn-2015","src":"بهيتۇللا","out":"băytulla"}
+{"map":"alalc-ukr-Cyrl-Latn-1997","src":"Тернівка","out":"Ternivka"}
+{"map":"alalc-und-Dsrt-Latn-2016","src":"𐐅","out":"Ū"}
+{"map":"alalc-und-Dsrt-Latn-2016","src":"𐐶","out":"w"}
+{"map":"alalc-und-Dsrt-Latn-2016","src":"𐐛","out":"Th"}
+{"map":"alalc-urd-Arab-Latn-2013","src":"س","out":"s"}
+{"map":"alalc-urd-Arab-Latn-2013","src":"وُ","out":"ū"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꔃ","out":"we"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꔠ","out":"ge"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꔻ","out":"si"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꕖ","out":"mgba"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꕳ","out":"ho"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꖐ","out":"ŋgo"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꖫ","out":"nɗu"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꗅ","out":"kpɔ"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꗢ","out":"ɛ̃"}
+{"map":"alalc-vai-Vaii-Latn-2010","src":"ꗿ","out":"chɛ"}
+{"map":"alalc-zgh-Tfng-Latn-2012","src":"ⵯ","out":"°"}
+{"map":"alalc-zgh-Tfng-Latn-2012","src":"ⵎ","out":"m"}
+{"map":"alalc-zho-Hani-Latn-2012","src":"昂","out":"ang"}
+{"map":"alalc-zho-Hani-Latn-2012","src":"歐","out":"ou"}
+{"map":"alalc-zho-Hani-Latn-2012","src":"劉","out":"liu"}
+{"map":"alalc-zho-Latn-Latn-2012","src":"nüeh","out":"nüe"}
+{"map":"alalc-zsm-Arab-Latn-2011","src":"خ","out":"kh"}
+{"map":"alalc-zsm-Arab-Latn-2011","src":"ة","out":"h"}
+{"map":"apcbg-bul-Cyrl-Latn-1995","src":"връх Академия","out":"vrah Akademiya"}
+{"map":"apcbg-bul-Cyrl-Latn-1995","src":"нос Иречек","out":"nos Irechek"}
+{"map":"apcbg-bul-Cyrl-Latn-1995","src":"остров Фанагория","out":"ostrov Fanagoriya"}
+{"map":"apcbg-bul-Cyrl-Latn-1995","src":"връх Стъргел","out":"vrah Stargel"}
+{"map":"az-aze-Cyrl-Latn-1958","src":"Бүтүн инсанлар ләјагәт вә һүгугларына ҝөрә азад бәрабәр доғулурлар.\nОнларын шүурлары вә виҹданлары вар вә бир-бирләринә мүнасибәтдә гардашлыг руһунда давранмалыдырлар.","out":"Bütün insanlar ləyaqət və hüquqlarına görə azad bərabər doğulurlar.\nOnların şüurları və vicdanları var və bir-birlərinə münasibətdə qardaşlıq ruhunda davranmalıdırlar."}
+{"map":"bgn-jpn-Hrkt-Latn-1962","src":"かのう","out":"kanō"}
+{"map":"bgna-bul-Cyrl-Latn-2006","src":"остров Качо","out":"ostrov Kacho"}
+{"map":"bgna-bul-Cyrl-Latn-2006","src":"Кукерски нунатаци","out":"Kukerski nunatatsi"}
+{"map":"bgna-bul-Cyrl-Latn-2006","src":"връх Ригс","out":"vrah Rigs"}
+{"map":"bgna-bul-Cyrl-Latn-2006","src":"ледник Урдовиза","out":"lednik Urdoviza"}
+{"map":"bgna-bul-Cyrl-Latn-2009","src":"залив Десислава","out":"zaliv Desislava"}
+{"map":"bgna-bul-Cyrl-Latn-2009","src":"Лютибродски скали","out":"Lyutibrodski skali"}
+{"map":"bgna-bul-Cyrl-Latn-2009","src":"ледник Съединение","out":"lednik Saedinenie"}
+{"map":"bgna-bul-Cyrl-Latn-2009","src":"Владигеров проток","out":"Vladigerov protok"}
+{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"Д","out":"D"}
+{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"й","out":"y"}
+{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"П","out":"P"}
+{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"хъ","out":"x"}
+{"map":"bgnpcgn-ady-Cyrl-Latn-2012","src":"Шъу","out":"S͟Hw"}
+{"map":"bgnpcgn-amh-Ethi-Latn-1967","src":"ለሰላም ለፍትህ ለሕዝቦች ነጻነት","out":"leselam lefth lehzboch nets’anet"}
+{"map":"bgnpcgn-amh-Ethi-Latn-1967","src":"ደብረ ማርቆስ","out":"debre mark’os"}
+{"map":"bgnpcgn-amh-Ethi-Latn-1967","src":"ራስ ዓሊ (ትንሹ) ፳","out":"ras ‘alī (tnshu) 20"}
+{"map":"bgnpcgn-ara-Arab-Latn-1956","src":"ضَوْر","out":"Ḑawr"}
+{"map":"bgnpcgn-ara-Arab-Latn-1956","src":"الدَّوحَة","out":"Ad Dawḩah"}
+{"map":"bgnpcgn-av-Cyrl-Latn-2011","src":"рухӀ","out":"ruẖ"}
+{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"гӀ","out":"ġ"}
+{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"Лъ","out":"Lh"}
+{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"х","out":"x"}
+{"map":"bgnpcgn-ava-Cyrl-Latn-2011","src":"Э","out":"E"}
+{"map":"bgnpcgn-bak-Cyrl-Latn-2007","src":"һин","out":"hin"}
+{"map":"bgnpcgn-bel-Cyrl-Latn-1979","src":"Асіповічы","out":"Asipovichy"}
+{"map":"bgnpcgn-bel-Cyrl-Latn-1979","src":"Вільня","out":"Vil’nya"}
+{"map":"bgnpcgn-bel-Cyrl-Latn-1979","src":"Быхаў","out":"Bykhaw"}
+{"map":"bgnpcgn-bel-Cyrl-Latn-1979","src":"Дзям’янаўцы","out":"Dzyam”yanawtsy"}
+{"map":"bgnpcgn-chv-Cyrl-Latn-2011","src":"Б","out":"B"}
+{"map":"bgnpcgn-chv-Cyrl-Latn-2011","src":"л","out":"l"}
+{"map":"bgnpcgn-chv-Cyrl-Latn-2011","src":"Х","out":"Kh"}
+{"map":"bgnpcgn-chv-Cyrl-Latn-2011","src":"ъе","out":"”ye"}
+{"map":"bgnpcgn-deu-Latn-Latn-2000","src":"Dein weiβes Fleisch erregt mich so","out":"Dein weisses Fleisch erregt mich so"}
+{"map":"bgnpcgn-div-Thaa-Latn-1988","src":"ހަވީރެހް","out":"haveereh"}
+{"map":"bgnpcgn-dzo-Tibt-Latn-2010","src":"ནི","out":"ni"}
+{"map":"bgnpcgn-dzo-Tibt-Latn-2010","src":"ཁྲ","out":"thra"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"νταντά","out":"dandá"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Αίγιο","out":"Aíyio"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Δωδεκάνησα","out":"Dhodhekánisa"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Καρδίτσα","out":"Kardhítsa"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Λαγκαδάς","out":"Langadhás"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Ναύπλιο","out":"Návplio"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Ρούμελη","out":"Roúmeli"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Φολέγανδρος","out":"Folégandros"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Κουρδιστάν","out":"Kourdhistán"}
+{"map":"bgnpcgn-ell-Grek-Latn-1962","src":"Σκανδιναβία","out":"Skandhinavía"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Γοίθιος","out":"Goíthios"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Άρτα","out":"Árta"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Ήπειρος","out":"Ípeiros"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Κέρκυρα","out":"Kérkyra"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Λιβαδειά","out":"Livadeiá"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Πασαλιμάνι","out":"Pasalimáni"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Σκιάθος","out":"Skiáthos"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Αβάνα","out":"Avána"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Μάλαγα","out":"Málaga"}
+{"map":"bgnpcgn-ell-Grek-Latn-1996","src":"Τιρόλο","out":"Tirólo"}
+{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᐲ","out":"Pii"}
+{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᒑ","out":"Gaa"}
+{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᓗ","out":"Lu"}
+{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᕐ","out":"R"}
+{"map":"bgnpcgn-iu-Cans-Latn-2013","src":"ᖫ","out":"Řuu"}
+{"map":"bgnpcgn-jpn-Hrkt-Latn-1976","src":"まえぎ","out":"Maegi"}
+{"map":"bgnpcgn-jpn-Hrkt-Latn-1976","src":"しんばし","out":"Shinbashi"}
+{"map":"bgnpcgn-jpn-Hrkt-Latn-1976","src":"こうざか","out":"Kōzaka"}
+{"map":"bgnpcgn-kaz-Cyrl-Latn-1979","src":"Өрмексу","out":"Örmeksū"}
+{"map":"bgnpcgn-kaz-Cyrl-Latn-1979","src":"Ярмы Стансасы","out":"Yarmy Stansasy"}
+{"map":"bgnpcgn-kaz-Cyrl-Latn-1979","src":"Жұлжұрған Көлі","out":"Zhulzhurghan Köli"}
+{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"гъу","out":"ghw"}
+{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"КӀ","out":"K’"}
+{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"п","out":"p"}
+{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"Ц","out":"Ts"}
+{"map":"bgnpcgn-kbd-Cyrl-Latn-2011","src":"у","out":"w"}
+{"map":"bgnpcgn-kir-Cyrl-Latn-1979","src":"Ош Шаары","out":"Osh Shaary"}
+{"map":"bgnpcgn-kir-Cyrl-Latn-1979","src":"Бишкек Шаары","out":"Bishkek Shaary"}
+{"map":"bgnpcgn-kor-Hang-Latn-kn-1945","src":"은호-리","out":"Ŭnho-ri"}
+{"map":"bgnpcgn-kor-Hang-Latn-kn-1945","src":"자작보","out":"Chajakpo"}
+{"map":"bgnpcgn-kor-Kore-Latn-rok-2011","src":"三竹面","out":"Samjuk-myeon"}
+{"map":"bgnpcgn-krc-Cyrl-Latn-2008","src":"з","out":"z"}
+{"map":"bgnpcgn-krc-Cyrl-Latn-2008","src":"С","out":"S"}
+{"map":"bgnpcgn-krc-Cyrl-Latn-2008","src":"э","out":"e"}
+{"map":"bgnpcgn-mkd-Cyrl-Latn-1981","src":"Дрењево","out":"Drenjevo"}
+{"map":"bgnpcgn-mkd-Cyrl-Latn-2013","src":"Абазова Куќарица","out":"Abazova Kuḱarica"}
+{"map":"bgnpcgn-mon-Cyrl-Latn-1964","src":"Эрдэнэт","out":"Erdenet"}
+{"map":"bgnpcgn-mon-Cyrl-Latn-1964","src":"Дархан Сум","out":"Darhan Sum"}
+{"map":"bgnpcgn-mon-Cyrl-Latn-1964","src":"Замын-Үүд Сум","out":"Dzamïn-Üüd Sum"}
+{"map":"bgnpcgn-nep-Deva-Latn-2011","src":"युद्ध","out":"yudadh"}
+{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"А","out":"A"}
+{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"з","out":"z"}
+{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"Т","out":"T"}
+{"map":"bgnpcgn-oss-Cyrl-Latn-2009","src":"ы","out":"y"}
+{"map":"bgnpcgn-per-Arab-Latn-1958","src":"جُويِ آس","out":"Jū-ye Ās"}
+{"map":"bgnpcgn-prs-Arab-Latn-2007","src":"سَمَنْگَان","out":"Samangān"}
+{"map":"bgnpcgn-prs-Arab-Latn-2007","src":"مَیدان شَهْر","out":"Maīdān Shahr"}
+{"map":"bgnpcgn-pus-Arab-Latn-1968","src":"أَنْدَړ","out":"Andaṟ"}
+{"map":"bgnpcgn-pus-Arab-Latn-1968","src":"آب بَنْد","out":"Āb Band"}
+{"map":"bgnpcgn-ron-Cyrl-Latn-2002","src":"ПЕ СОЦИ'Я МЕА","out":"PE SOŢI'EA MEA"}
+{"map":"bgnpcgn-rus-Cyrl-Latn-1947","src":"ДЛИННОЕ ПОКРЫВАЛО","out":"DLINNOYE POKRYVALO"}
+{"map":"bgnpcgn-sah-Cyrl-Latn-2012","src":"Ҕ","out":"Gh"}
+{"map":"bgnpcgn-sah-Cyrl-Latn-2012","src":"Н","out":"N"}
+{"map":"bgnpcgn-sah-Cyrl-Latn-2012","src":"Ү","out":"Ü"}
+{"map":"bgnpcgn-sah-Cyrl-Latn-2012","src":"я","out":"ya"}
+{"map":"bgnpcgn-srp-Cyrl-Latn-1962","src":"Пљевља","out":"Pljevlja"}
+{"map":"bgnpcgn-srp-Cyrl-Latn-2005","src":"Оџаци","out":"Odžaci"}
+{"map":"bgnpcgn-syc-Syrc-Latn-2011","src":"ܡܸܢ","out":"min"}
+{"map":"bgnpcgn-syr-Syrc-Latn-2011","src":"ܬ","out":"t"}
+{"map":"bgnpcgn-tgk-Cyrl-Latn-1994","src":"Баниодам аъзои як пайкаранд, ки дар офариниш зи як гавҳаранд. Чу узве ба дард оварад рӯзгор, дигар узвҳоро намонад қарор.","out":"Baniodam a’zoi yak paykarand, ki dar ofarinish zi yak gavharand. Chu uzve ba dard ovarad rŭzgor, digar uzvhoro namonad qaror."}
+{"map":"bgnpcgn-tgk-Cyrl-Latn-1994","src":"нон","out":"non"}
+{"map":"bgnpcgn-tha-Thai-Latn-2002","src":"ไทย","out":"thai"}
+{"map":"bgnpcgn-tir-Ethi-Latn-2007","src":"ለምክፈል የሚያስችሉ መስፈርቶችን ለማስቀመጥ ባለው ችግር","out":"lemĭkĭfelĭ yemiyasĭchĭlu mesĭferĭtochĭnĭ lemasĭk’emet’ĭ balewĭ chĭgĭrĭ"}
+{"map":"bgnpcgn-tir-Ethi-Latn-2007","src":"ጉምዝኛ","out":"gumĭzĭnya"}
+{"map":"bgnpcgn-tuk-Cyrl-Latn-1979","src":"Ныязов","out":"Nyyazov"}
+{"map":"bgnpcgn-tuk-Cyrl-Latn-1993","src":"Ёлөтен","out":"Ýolöten"}
+{"map":"bgnpcgn-udm-Cyrl-Latn-2011","src":"Е","out":"Ye"}
+{"map":"bgnpcgn-udm-Cyrl-Latn-2011","src":"н","out":"n"}
+{"map":"bgnpcgn-udm-Cyrl-Latn-2011","src":"Ш","out":"Sh"}
+{"map":"bgnpcgn-ukr-Cyrl-Latn-1965","src":"Гагарінський Район","out":"Haharins’kyy Rayon"}
+{"map":"bgnpcgn-ukr-Cyrl-Latn-1965","src":"Чайковичі","out":"Chaykovychi"}
+{"map":"bgnpcgn-ukr-Cyrl-Latn-2019","src":"Лебедин","out":"Lebedyn"}
+{"map":"bgnpcgn-urd-Arab-Latn-2007","src":"أَحمَد خَان كَلے","out":"Aḩmad Khān Kale"}
+{"map":"bgnpcgn-urd-Arab-Latn-2007","src":"پھاشک","out":"Phāshk"}
+{"map":"bgnpcgn-uzb-Cyrl-Latn-1979","src":"кальта","out":"kalʼta"}
+{"map":"bis-asm-Beng-Latn-13194-1991","src":"কবিৰ আজি জন্মদিন","out":"kbir āji jnmdin"}
+{"map":"bis-dev-Deva-Latn-13194-1991","src":"चीन ने पांचों भारतीय नागरिकों को रिहा किया, PLA ने किया था अगवा","out":"cīn nē pāñcōṃ bhārtīy nāgrikōṃ kō rihā kiyā, PLA nē kiyā thā agvā"}
+{"map":"bis-mlm-Mlym-Latn-13194-1991","src":"സ്വപ്നയ്ക്കൊപ്പം ഹോട്ടലിൽ മന്ത്രിപുത്രൻ, ചിത്രങ്ങൾ; 4 കോടി കമ്മിഷനിലും പങ്കുപറ്റി","out":"svpnykkeāppṃ hōṭṭlil mntriputrṇ, citrṅṅḷ; 4 kōṭi kmmiṣniluṃ pṅkupṟṟi"}
+{"map":"bis-pnj-Guru-Latn-13194-1991","src":"ਧੌਲੇ ਆਉਣਾ ਜਾਂ ਕਹਿ ਲਵੋ, ਵਾਲ ਚਿੱਟੇ ਹੋਣਾ ਬੁੱਢਾਪਾ ਨਹੀਂ ਹੈ।ਪਰ ਉਮਰ ਤਂੋ ਪਹਿਲਾਂ ਮੂੰਹ ਤੋਂ ਨੂਰ ਉੜ ਜਾਣਾ,ਹਮੇਸ਼ਾਂ ਥੱਕਿਆ-2 ਰਹਿਣਾ ,ਬਿਮਾਰ ਰਹਿਣਾ ਅਸਲ ਬੁਢਾਪਾ ਹੈ","out":"dhaulē āuṇā jān khi lvō, vāl ciṭē hōṇā buḍhāpā ṉhīn hai.pr umr tnō philān mūṃh tōn ṉūr uṛa jāṇā,hmēśān thkiā-2 rhiṇā ,bimār rhiṇā asl buḍhāpā hai"}
+{"map":"bis-tml-Taml-Latn-13194-1991","src":"இந்திய எண்ணெய் கப்பலில் தீ: விபத்து குறித்த எச்சரிக்கையை கப்பல் அதிகாரிகள் புறக்கணித்தனர் - இலங்கை கோர்ட்டு தகவல்","out":"intiy eṇṇey kpplil tī: vipttu kuṟitt eccrikkaiyai kppl atikārikḷ puṟkkṇittṉr - ilṅkai kōrṭṭu tkvl"}
+{"map":"bsi-bel-Cyrl-Latn-1958","src":"л","out":"l"}
+{"map":"bsi-bul-Cyrl-Latn-1958","src":"в","out":"v"}
+{"map":"bsi-chu-Cyrl-Latn-1958","src":"Б","out":"B"}
+{"map":"bsi-chu-Cyrl-Latn-1958","src":"к","out":"k"}
+{"map":"bsi-chu-Cyrl-Latn-1958","src":"Щ","out":"Št"}
+{"map":"bsi-chu-Cyrl-Latn-1958","src":"ѫ","out":"ǫ"}
+{"map":"bsi-ell-Grek-Latn-1958","src":"Η","out":"Ē"}
+{"map":"bsi-ell-Grek-Latn-1958","src":"Τ","out":"T"}
+{"map":"bsi-kor-Kore-Latn-6505-1982-t8","src":"학교","out":"hak-kyo"}
+{"map":"bsi-kor-Kore-Latn-6505-1982","src":"남원","out":"namuen"}
+{"map":"bsi-mkd-Cyrl-Latn-1958","src":"м","out":"m"}
+{"map":"bsi-ron-Cyrl-Latn-1958","src":"є","out":"e"}
+{"map":"bsi-ron-Cyrl-Latn-1958","src":"н","out":"n"}
+{"map":"bsi-ron-Cyrl-Latn-1958","src":"Щ","out":"Şt"}
+{"map":"bsi-ron-Cyrl-Latn-1958","src":"ѳ","out":"th"}
+{"map":"bsi-rus-Cyrl-Latn-2979-1958","src":"в","out":"v"}
+{"map":"bsi-rus-Cyrl-Latn-2979-1958","src":"О","out":"O"}
+{"map":"bsi-rus-Cyrl-Latn-2979-1958","src":"щ","out":"shch"}
+{"map":"bsi-srp-Cyrl-Latn-1958","src":"ђ","out":"đ"}
+{"map":"bsi-srp-Cyrl-Latn-1958","src":"р","out":"r"}
+{"map":"by-bel-Cyrl-Latn-1998","src":"Бешанковічы","out":"Biešankovičy"}
+{"map":"by-bel-Cyrl-Latn-1998","src":"Узда","out":"Uzda"}
+{"map":"by-bel-Cyrl-Latn-2007","src":"Ельск","out":"Jeĺsk"}
+{"map":"by-bel-Cyrl-Latn-2007","src":"Чавусы","out":"Čavusy"}
+{"map":"din-ab-Cyrl-Latn-1460-2-2011","src":"д","out":"d"}
+{"map":"din-ab-Cyrl-Latn-1460-2-2011","src":"х","out":"h"}
+{"map":"din-abq-Cyrl-Latn-1460-2-2011","src":"п","out":"p"}
+{"map":"din-ady-Cyrl-Latn-1460-2-2011","src":"и","out":"i"}
+{"map":"din-ara-Arab-Latn-31635-2011","src":"ت","out":"t"}
+{"map":"din-ara-Arab-Latn-31635-2011","src":"ھ","out":"h"}
+{"map":"din-ara-Arab-Latn-31635-2011","src":"الشَّمْس","out":"aš-šams"}
+{"map":"din-atv-Cyrl-Latn-1460-2-2011","src":"м","out":"m"}
+{"map":"din-av-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
+{"map":"din-av-Cyrl-Latn-1460-2-2011","src":"ш","out":"š"}
+{"map":"din-az-Cyrl-Latn-1460-2-2011","src":"ҝ","out":"ķ"}
+{"map":"din-ba-Cyrl-Latn-1460-2-2011","src":"г","out":"g"}
+{"map":"din-ba-Cyrl-Latn-1460-2-2011","src":"с","out":"s"}
+{"map":"din-bxr-Cyrl-Latn-1460-2-2011","src":"е","out":"e"}
+{"map":"din-bxr-Cyrl-Latn-1460-2-2011","src":"ы","out":"y"}
+{"map":"din-dar-Cyrl-Latn-1460-2-2011","src":"в","out":"v"}
+{"map":"din-fas-Arab-Latn-31635-2011","src":"ح","out":"ḥ"}
+{"map":"din-fas-Arab-Latn-31635-2011","src":"ی","out":"y"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"ΑΘΗΝΑ","out":"ATHĒNA"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"ΟΥΓΚΟ","out":"OUNKO"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Ἄργος","out":"Argos"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Εὔβοια","out":"Euboia"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Κάτω Ἀχαΐα","out":"Katō Achaïa"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Λευκάδα","out":"Leukada"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Παπάγου","out":"Papagou"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Σίκινος","out":"Sikinos"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Χίος","out":"Chios"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Λονδῖνο","out":"Londino"}
+{"map":"din-grc-Grek-Latn-31634-2011-t1","src":"Τζαμάικα","out":"Tzamaika"}
+{"map":"din-heb-Hebr-Latn-31636-2018","src":"ד","out":"d"}
+{"map":"din-heb-Hebr-Latn-31636-2018","src":"ץ","out":"ts"}
+{"map":"din-heb-Hebr-Latn-31636-2018","src":"בֻּ","out":"bu"}
+{"map":"din-hye-Armn-Latn-32706-2010","src":"Է","out":"Ê"}
+{"map":"din-hye-Armn-Latn-32706-2010","src":"ճ","out":"č"}
+{"map":"din-hye-Armn-Latn-32706-2010","src":"Ր","out":"R"}
+{"map":"din-jpn-Hrkt-Latn-32708-2014","src":"ほんやく","out":"hon'yaku"}
+{"map":"din-kat-Geor-Latn-32707-2010","src":"მუცდი","out":"muc̕di"}
+{"map":"din-kca-Cyrl-Latn-1460-2-2011-s36","src":"a","out":"a"}
+{"map":"din-kk-Cyrl-Latn-1460-2-2011","src":"б","out":"b"}
+{"map":"din-kum-Cyrl-Latn-1460-2-2011","src":"в","out":"v"}
+{"map":"din-kur-Arab-Latn-31635-2011","src":"ڵ","out":"ḻ"}
+{"map":"din-kur-Arab-Latn-31635-2011","src":"هاوین","out":"hawîn"}
+{"map":"din-mar-Deva-Latn-33904-2018","src":"कंगना मुंबईत दाखल होण्यापूर्वी 'मातोश्री'वरून फर्मान सुटले; प्रवक्त्यांना सक्त आदेश","out":"kaṅganā mumbaīta dākhala hoṇyāpūrvī 'mātośrī'varūna pharmāna suṭale; pravaktyānnā sakta ādeśa"}
+{"map":"din-myv-Cyrl-Latn-1460-2-2011","src":"в","out":"v"}
+{"map":"din-nog-Cyrl-Latn-1460-2-2011","src":"г","out":"g"}
+{"map":"din-san-Deva-Latn-33904-2018","src":"पुस्तक","out":"pustaka"}
+{"map":"din-tam-Taml-Latn-33903-2016","src":"இளைஞர்களின் உறுதியான மனநிலையை பிரதிபலிக்கிறது: நீட் தேர்வில் ௮௫-௯௦ சதவீத மாணவர்கள் பங்கேற்பு - ரமேஷ் பொக்ரியால்","out":"iḷaiñarkaḷiṉ uṟutiyāṉa maṉanilaiyai piratipalikkiṟatu: nīṭ tērvil 85-90 catavīta māṇavarkaḷ paṅkēṟpu - ramēṣ pokriyāl"}
+{"map":"din-tyv-Cyrl-Latn-1460-2-2011","src":"г","out":"g"}
+{"map":"din-urd-Arab-Latn-31635-2011","src":"ژ","out":"ž"}
+{"map":"din-urd-Arab-Latn-31635-2011","src":"بَ","out":"ba"}
+{"map":"din-yid-Hebr-Latn-31636-2018","src":"ד","out":"d"}
+{"map":"din-yid-Hebr-Latn-31636-2018","src":"ק","out":"ḳ"}
+{"map":"din-yrk-Cyrl-Latn-1460-2-2011","src":"a","out":"a"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"μπέϊκον","out":"béïkon"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Βέροια","out":"Véroia"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Θάσος","out":"Thásos"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Κηφισιά","out":"Ki̱fisiá"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Μάνη","out":"Máni̱"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Πάτμος","out":"Pátmos"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Σούλι","out":"Soúli"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Αϊβαλί","out":"Aïvalí"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Μικρονησία","out":"Mikroni̱sía"}
+{"map":"elot-ell-Grek-Latn-743-1982-tl","src":"Φανάρι","out":"Fanári"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Ταΰγετος","out":"Taÿ́getos"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Γρανίτσα","out":"Granítsa"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Ιωάννινα","out":"Ioánnina"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Κρέστενα","out":"Kréstena"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Μήλος","out":"Mílos"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Πόρος","out":"Póros"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Τήνος","out":"Tínos"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Γένοβα","out":"Génova"}
+{"map":"elot-ell-Grek-Latn-743-1982-ts","src":"Ουαλία","out":"Oualía"}
+{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"υιός","out":"yiós"}
+{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Γαλαξίδι","out":"Galaxídi"}
+{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Καστοριά","out":"Kastoriá"}
+{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Νίσυρος","out":"Nísyros"}
+{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Σούλι","out":"Soúli"}
+{"map":"elot-ell-Grek-Latn-743-2001-ts","src":"Κουρδιστάν","out":"Kourdistán"}
+{"map":"ggg-kat-Geor-Latn-2002","src":"ჩხალთის ქედი","out":"chkhaltis kedi"}
+{"map":"gki-bel-Cyrl-Latn-2000","src":"Iванава","out":"Ivanava"}
+{"map":"gki-bel-Cyrl-Latn-2000","src":"Любонічы","out":"Liuboničy"}
+{"map":"gost-rus-Cyrl-Latn-16876-71-1983","src":"Сасово","out":"Sasovo"}
+{"map":"gost-rus-Cyrl-Latn-7.79-2000-2002","src":"еда","out":"eda"}
+{"map":"gost-rus-Cyrl-Latn-7.79-2000-2002","src":"это","out":"èto"}
+{"map":"icao-bel-Cyrl-Latn-9303","src":"Ё","out":"IO"}
+{"map":"icao-bul-Cyrl-Latn-9303","src":"ѷ","out":"y"}
+{"map":"icao-mkd-Cyrl-Latn-9303","src":"ц","out":"c"}
+{"map":"icao-mul-Latn-Latn-2015","src":"ø","out":"oe"}
+{"map":"icao-rus-Cyrl-Latn-9303","src":"і","out":"i"}
+{"map":"icao-srp-Cyrl-Latn-9303","src":"ю","out":"iu"}
+{"map":"icao-ukr-Cyrl-Latn-9303","src":"ъ","out":"ie"}
+{"map":"iso-ara-Arab-Latn-233-2-1993","src":"آدَاب","out":"Ādāb"}
+{"map":"iso-ara-Arab-Latn-233-2026-modified","src":"فِي نُورِ ٱلْقَمَر","out":"fī nūri al-qamar"}
+{"map":"iso-ara-Arab-Latn-233-2026-modified","src":"ًى","out":"á"}
+{"map":"iso-ara-Arab-Latn-233-2026","src":"ج","out":"ǧ"}
+{"map":"iso-ara-Arab-Latn-233-2026","src":"ى","out":"ỳ"}
+{"map":"iso-asm-Beng-Latn-15919-2001","src":"কবিৰ আজি জন্মদিন","out":"kabaiva ājai janamadaina"}
+{"map":"iso-ben-Beng-Latn-15919-2026","src":"খ","out":"kha"}
+{"map":"iso-ben-Beng-Latn-15919-2026","src":"এ","out":"ē"}
+{"map":"iso-ben-Beng-Latn-15919-2026","src":"ড়","out":"ṛa"}
+{"map":"iso-ben-Beng-Latn-15919-2026","src":"ণ","out":"ṇa"}
+{"map":"iso-doi-Takr-Latn-15919-2026","src":"𑚳","out":"ai"}
+{"map":"iso-doi-Takr-Latn-15919-2026","src":"𑚢","out":"ma"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"κογξ","out":"kogx"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Άμφισσα","out":"Ámfissa"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Επτάνησα","out":"Eptánīsa"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Καστοριά","out":"Kastoriá"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Λέρος","out":"Léros"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Όλυμπος","out":"Ólympos"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Σαντορίνη","out":"Santorínī"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Χαλκιδική","out":"Chalkidikī́"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Λευκωσία","out":"Leukōsía"}
+{"map":"iso-ell-Grek-Latn-843-1997-t1","src":"Ταϊτή","out":"Taïtī́"}
+{"map":"iso-ell-Grek-Latn-r843-1968","src":"τσ","out":"p.s"}
+{"map":"iso-guj-Gujr-Latn-15919-2026","src":"િ","out":"i"}
+{"map":"iso-guj-Gujr-Latn-15919-2026","src":"ટ","out":"ṭa"}
+{"map":"iso-guj-Gujr-Latn-15919-2026","src":"પ","out":"pa"}
+{"map":"iso-guj-Gujr-Latn-15919-2026","src":"૬","out":"6"}
+{"map":"iso-heb-Hebr-Latn-259-1984","src":"לּ","out":"l̇"}
+{"map":"iso-heb-Hebr-Latn-259-1984","src":"ם","out":"m"}
+{"map":"iso-heb-Hebr-Latn-259-2-1994","src":"בּ","out":"ḃ"}
+{"map":"iso-heb-Hebr-Latn-259-2-1994","src":"סּ","out":"s"}
+{"map":"iso-heb-Hebr-Latn-259-2-1994","src":"בֵ","out":"be"}
+{"map":"iso-heb-Hebr-Latn-259-2-1994","src":"יּ","out":"y"}
 {"map":"iso-hin-Deva-Latn-15919-2001","src":"सीडीसी चीफ का बयान अहम","out":"saīḍaīsaī caīpha kaā bayaāna ahama"}
-{"map":"iso-kan-Kana-Latn-15919-2001","src":"ಶಾಸಕರಿಂದಲೂ ಒತ್ತಡ?","out":"śaāsakaraiṁdalaū otataḍa?"}
-{"map":"iso-kat-Geor-Latn-9984-1996","src":"აუალიცა","out":"aualic̕a"}
-{"map":"iso-kor-Hang-Latn-1996-method1","src":"안자라","out":"ancara"}
-{"map":"iso-kor-Hang-Latn-1996-method2","src":"바께","out":"ba'gge"}
-{"map":"iso-mar-Deva-Latn-15919-2001","src":"सांताक्रूझ-चेंबूर लिंक रोडवरील उन्नत मार्गाला स्थगिती","out":"saāṁtaākaraūjha-caeṁbaūra laiṁka raoḍavaraīla unanata maāragaālaā sathagaitaī"}
-{"map":"iso-ori-Orya-Latn-15919-2001","src":"ନବନିଯୁକ୍ତ ଓଡିଶା କଂଗ୍ରେସ ପ୍ରଭାରୀ ଏ.ଚେଲ୍ଲା କୁମାରଙ୍କୁ କରୋନା","out":"nabanaiyaukata oḍaiśaā kaṁgaraesa parabhaāraī e.caelalaā kaumaāraṅakau karaonaā"}
-{"map":"iso-pli-Deva-Latn-15919-2001","src":"तत्थ सुदिन्‍नो नाम कलन्दपुत्तो सेट्ठिपुत्तो होति","out":"tatatha saudainanao naāma kalanadapautatao saeṭaṭhaipautatao haotai"}
-{"map":"iso-pli-Thai-Latn-15919-2001","src":"อกาโล โข, มาณวก, อตฺถิ เม อชฺช เภสชฺชมตฺตา ปีตา, อปฺเปว นาม สฺเวปิ อุปสงฺกเมยฺยามา","out":"xkāol ok̄h, māṇwk, xt–̥t̄hi em xch–̥ch ep̣hs̄ch–̥chmt–̥tā pītā, xp–̥epw nām s̄–̥ewpi xups̄ng–̥kemy–̥yāmā"}
-{"map":"iso-san-Deva-Latn-15919-2001","src":"यो न हृष्यति न द्वेष्टि न शोचति न काङ्‍क्षति","out":"yao na haṛṣayatai na davaeṣaṭai na śaocatai na kaāṅakaṣatai"}
-{"map":"iso-tel-Telu-Latn-15919-2001","src":"శ్రియ సినిమా సెట్‌లో అడుగుపెట్టి ఆరు నెలలు కావొస్తోంది","out":"śaraiya sainaimaā saeṭalaō aḍaugaupaeṭaṭai ārau naelalau kaāvaosataōṁdai"}
-{"map":"kp-kor-Hang-Latn-2002","src":"압록강","out":"Amrokgang"}
-{"map":"masm-mon-Cyrl-Latn-5217-2012","src":"Ишиг, бичиг, хань","out":"Ishig, bichig, khani"}
-{"map":"masm-mon-Latn-Cyrl-5217-2012","src":"Avarga, khalbaga, aav","out":"Аварга, халбага, аав"}
-{"map":"masm-mon-Latn-Cyrl-5217-2012","src":"Tsatsag, tsetseg","out":"Цацаг, цэцэг"}
-{"map":"moct-kor-Hang-Latn-2000","src":"묵호","out":"Mukho"}
-{"map":"mofa-jpn-Hrkt-Latn-1989","src":"ヒュウガ","out":"HYUGA"}
-{"map":"mv-div-Thaa-Latn-1987","src":"ދަރިވަރުންނާއި","out":"dharivarun’n’aai"}
-{"map":"mvd-rus-Cyrl-Latn-2008","src":"Ева","out":"Eva"}
-{"map":"odni-ara-Arab-Latn-2004","src":"نُورُالدِين","out":"Nur al Din"}
-{"map":"odni-bel-Cyrl-Latn-2015","src":"Кастусь Каліноўскі","out":"Kastus Kalinowski"}
-{"map":"odni-che-Cyrl-Latn-2015","src":"Ильяс Ахмадкӏант","out":"Ilyas Akhmadkant"}
-{"map":"odni-hin-Deva-Latn-2004","src":"समीर","out":"smir"}
-{"map":"odni-kir-Cyrl-Latn-2015","src":"Гульжигит Калыков","out":"Guljigit Kalykov"}
-{"map":"odni-kur-Arab-Latn-2011","src":"ئاواره","out":"Awara"}
-{"map":"odni-prs-Arab-Latn-2004","src":"صَفَّار","out":"saffar"}
-{"map":"odni-pus-Arab-Latn-2011","src":"قَيُّوم","out":"Qayyum"}
-{"map":"odni-srp-Cyrl-Latn-2015","src":"Пролеће","out":"Prolece"}
-{"map":"odni-ukr-Cyrl-Latn-2015","src":"Олег","out":"Oleh"}
-{"map":"odni-ukr-Cyrl-Latn-2015","src":"Новофедорівка","out":"Novofedorivka"}
-{"map":"odni-zho-Hani-Latn-2015","src":"毛","out":"Mao"}
-{"map":"odni-zho-Hani-Latn-2015","src":"金","out":"Jin"}
-{"map":"odni-zho-Hani-Latn-2015","src":"唐","out":"Tang"}
-{"map":"odni-zho-Hani-Latn-2015","src":"董","out":"Dong"}
-{"map":"odni-zho-Hani-Latn-2015","src":"谢","out":"Xie"}
-{"map":"odni-zho-Hani-Latn-2015","src":"luo jiahui","out":"Luo Jiahui"}
-{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠤᠯᠠᠭᠠᠨᠴᠠᠪ ᠬᠣᠲᠠ","out":"ulaganqab hota"}
-{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠣᠲᠣᠭ ᠬᠣᠰᠢᠭᠤ","out":"otog hosigu"}
-{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠡᠵᠡᠨ᠎ᠡ ᠬᠣᠰᠢᠭᠤ","out":"ejen-e hosigu"}
-{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠲᠠᠶᠢᠫᠤᠰᠧ ᠬᠣᠰᠢᠭᠤ","out":"tayipuse hosigu"}
-{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠬᠠᠶᠢᠷᠤᠪ ᠤᠨ ᠲᠣᠬᠣᠢ ᠲᠣᠭᠣᠷᠢᠭ","out":"hayirûb-ûn tôhôi tôgôrig"}
-{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠰᠢᠨ᠎ᠡ ᠪᠠᠷᠭᠤ ᠪᠠᠷᠠᠭᠤᠨ ᠬᠣᠰᠢᠭᠤ","out":"sin-e bargû baragûn hôsigû"}
-{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠠᠯᠠᠱᠠ ᠪᠠᠷᠠᠭᠤᠨ ᠬᠣᠰᠢᠭᠤ","out":"alaxa baragûn hôsigû"}
-{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠲᠣᠭᠲᠠᠬᠤ ᠰᠢᠶᠠᠨ","out":"tôgtahû siyan"}
-{"map":"stategeocadastre-ukr-Cyrl-Latn-1993","src":"Верховина","out":"Verkhovyna"}
-{"map":"stategeocadastre-ukr-Cyrl-Latn-1993","src":"Форос","out":"Foros"}
-{"map":"ua-ukr-Cyrl-Latn-1996","src":"Іршава","out":"Irshava"}
-{"map":"ua-ukr-Cyrl-Latn-1996","src":"Знам’янка","out":"Znam”ianka"}
-{"map":"ua-ukr-Cyrl-Latn-2010","src":"Ґорґани","out":"Gorgany"}
-{"map":"ua-ukr-Cyrl-Latn-2010","src":"Коваленко","out":"Kovalenko"}
-{"map":"ua-ukr-Cyrl-Latn-2010","src":"Чернівці","out":"Chernivtsi"}
-{"map":"un-amh-Ethi-Latn-2016","src":"ለማሰብ ወይም የታሰበን ሃሳብ ለሌላ ለማስተላለፍ የሚረዳ መሳሪያ ነው","out":"Le̠mase̠bi̠ We̠yi̠mi̠ Ye̠tase̠be̠ni̠ Hasabi̠ Le̠lela Le̠masi̠te̠lale̠fi̠ Ye̠mire̠da Me̠sariya Ne̠wi̠"}
-{"map":"un-amh-Ethi-Latn-2016","src":"አኙዋክኛ","out":"Anyuwaki̠nya"}
-{"map":"un-amh-Ethi-Latn-2016","src":"አዲስ አበባ","out":"Adisi̠ Abe̠ba"}
-{"map":"un-ara-Arab-Latn-2017","src":"السُودان","out":"As Sūdān"}
-{"map":"un-bel-Cyrl-Latn-2007","src":"Віцебск","out":"Viciebsk"}
-{"map":"un-bel-Cyrl-Latn-2007","src":"Шаркаўшчына","out":"Šarkaŭščyna"}
-{"map":"un-ben-Beng-Latn-2016","src":"ড়","out":"ṙa"}
-{"map":"un-bul-Cyrl-Latn-1977","src":"Чакъров остров","out":"Čakǎrov ostrov"}
-{"map":"un-bul-Cyrl-Latn-1977","src":"залив Лазурен бряг","out":"zaliv Lazuren brjag"}
-{"map":"un-bul-Cyrl-Latn-1977","src":"остров Рогулят","out":"ostrov Roguljat"}
-{"map":"un-bul-Cyrl-Latn-1977","src":"остров Вълчедръм","out":"ostrov Vǎlčedrǎm"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Γοίθιος","out":"ɣiθios"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Άρτα","out":"ɑrtɑ"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Ήπειρος","out":"ipiros"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Κέρκυρα","out":"kɛrkirɑ"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Λιβαδειά","out":"livɑðiɑ"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Πασαλιμάνι","out":"pɑsɑlimɑni"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Σκιάθος","out":"skiɑθos"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Αβάνα","out":"ɑvɑnɑ"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Μάλαγα","out":"mɑlɑɣɑ"}
-{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Τιρόλο","out":"tirolo"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Γοίθιος","out":"Goíthios"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Άρτα","out":"Árta"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Ήπειρος","out":"Ípeiros"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Κέρκυρα","out":"Kérkyra"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Λιβαδειά","out":"Livadeiá"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Πασαλιμάνι","out":"Pasalimáni"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Σκιάθος","out":"Skiáthos"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Αβάνα","out":"Avána"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Μάλαγα","out":"Málaga"}
-{"map":"un-ell-Grek-Latn-1987-ts","src":"Τιρόλο","out":"Tirólo"}
-{"map":"un-hin-Deva-Latn-2016","src":"गंभीर मरीजों के मामले में भारत दूसरे नंबर पर","out":"gaṁbhīr marījoṁ ke māmale meṁ bhārat dūsare naṁbar par"}
-{"map":"un-mal-Mlym-Latn-1972","src":"സ്വർണക്കടത്ത്‌: ഫൈസൽ ഫരീദും റബിന്‍സും ദുബായിൽ അറസ്റ്റിലായെന്ന്‌ എന്‍ഐഎ","out":"svarṇakkaṭatt: phaisal pharīduṃ ṟabinsuṃ dubāyil aṟasṟṟilāyĕnn ĕnaiĕ"}
-{"map":"un-mar-Deva-Latn-2016","src":"पीएम स्वनिधी कर्ज योजनेला मुंबईतून अल्प प्रतिसाद","out":"pīem svanidhī karj yojanelā muṁbaītūn alp pratisād"}
-{"map":"un-mon-Mong-Latn-general-2013","src":"ᠷᠠᠰᠢᠶᠠᠨ ᠬᠣᠲᠠ","out":"rasiyan hota"}
-{"map":"un-mon-Mong-Latn-general-2013","src":"ᠴᠢᠩᠱᠠᠨ ᠲᠣᠭᠣᠷᠢᠭ","out":"qingxan togorig"}
-{"map":"un-mon-Mong-Latn-general-2013","src":"ᠨᠠᠢᠮᠠᠨ ᠬᠣᠰᠢᠭᠤ","out":"naiman hosigu"}
-{"map":"un-mon-Mong-Latn-general-2013","src":"ᠬᠠᠶᠢᠷᠤᠪ ᠤᠨ ᠲᠣᠬᠣᠢ ᠲᠣᠭᠣᠷᠢᠭ","out":"hayirub-un tohoi togorig"}
-{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠡᠷᠢᠶᠡᠨ ᠬᠣᠲᠠ","out":"eriyen hôta"}
-{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠳᠦᠩᠾᠧ ᠲᠣᠭᠣᠷᠢᠭ","out":"dunghe tôgôrig"}
-{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠬᠦᠷᠢᠶ᠎ᠡ ᠬᠣᠰᠢᠭᠤ","out":"huriy-e hôsigû"}
-{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠰᠢᠨ᠎ᠡ ᠬᠣᠲᠠ ᠲᠣᠭᠣᠷᠢᠭ","out":"sin-e hôta tôgôrig"}
-{"map":"un-nep-Deva-Latn-1972","src":"मुद्रा","out":"mudrā"}
-{"map":"un-nep-Deva-Latn-2013","src":"प्रशंसा","out":"prashaṁsā"}
-{"map":"un-ori-Orya-Latn-1972","src":"ପ୍ରେମ ସମ୍ପର୍କରେ ଭଟ୍ଟା: ରାଗରେ ପ୍ରେମିକାର ତଣ୍ଟି କାଟି ନିଜେ ବିଷ ପିଇଲା ପ୍ରେମିକ","out":"prema samparkare bhaṭṭā: rāgare premikāra taṇṭi kāṭi nije biṣha piilā premika"}
-{"map":"un-prs-Arab-Latn-1967","src":"قُرآن","out":"Qor’ān"}
-{"map":"un-rus-Cyrl-Latn-1987","src":"Мaймaк","out":"Majmak"}
-{"map":"un-rus-Cyrl-Latn-1987","src":"Ямaл","out":"Jamal"}
-{"map":"un-srp-Cyrl-Latn-1997","src":"Тресаначка Река","out":"Tresanačka Reka"}
-{"map":"un-tam-Taml-Latn-1972","src":"டார்பிடோவை ஏவ உதவும் சூப்பர்சானிக் ஏவுகணையான ஸ்மார்ட் சோதனை வெற்றி","out":"ṭārpiṭovai eva utavum chūpparchāṉik evukaṇaiyāṉa smārṭ chotaṉai vĕṟṟi"}
-{"map":"un-tel-Telu-Latn-1972","src":"హైదరాబాదు","out":"haidarābādu"}
-{"map":"un-ukr-Cyrl-Latn-2012","src":"Згурський","out":"Zghurskyi"}
-{"map":"un-ukr-Cyrl-Latn-2012","src":"Олексій","out":"Oleksii"}
-{"map":"un-ukr-Cyrl-Latn-2012","src":"Біла Церква","out":"Bila Tserkva"}
-{"map":"un-urd-Arab-Latn-1972","src":"دُرَانِي","out":"Durānī"}
-{"map":"un-urd-Arab-Latn-1972","src":"پھاشک","out":"Phāshk"}
-{"map":"var-amh-Ethi-Latn-eae-2003","src":"ለሰላም ለፍትህ ለሕዝቦች ነጻነት","out":"läsälamə läfətəhə läḥəzəbočə näṣanätə"}
-{"map":"var-amh-Ethi-Latn-eae-2003","src":"ደብረ ማርቆስ","out":"däbərä marəqosə"}
-{"map":"var-amh-Ethi-Latn-eae-2003","src":"ራስ ሳይጠና ጉተና","out":"rasə sayəṭäna gutäna"}
-{"map":"var-gez-Ethi-Latn-eae-2003","src":"ወኮነ ሌሊተ ወጸብሐ ወኮነ ራብዕተ ዕለተ","out":"wäkonä lelitä wäṣäbəḥa wäkonä rabəʿətä ʿəlätä"}
-{"map":"var-jpn-Hrkt-Latn-hepburn-1886","src":"きんようび","out":"kin-yōbi"}
-{"map":"var-kor-Hang-Latn-mr-1939","src":"하나님","out":"hananim"}
-{"map":"var-kor-Hang-Latn-mr-1939","src":"령반","out":"yŏngban"}
-{"map":"var-kor-Hang-Latn-mr-1939","src":"밥","out":"pap"}
-{"map":"var-kor-Hang-Latn-mr-1939","src":"민족","out":"minjok"}
-{"map":"var-kor-Hang-Latn-mr-1939","src":"쇠뿔","out":"soeppul"}
-{"map":"var-kor-Kore-Hang-2013","src":"協力局長協助主義協同組合協同農場南倭北虜","out":"협력국장협조주의협동조합협동농장남왜북로"}
-{"map":"var-mon-Mong-Latn-lessing","src":"ᠡᠷᠢᠶᠡᠨ ᠬᠣᠲᠠ","out":"erijen xota"}
-{"map":"var-mon-Mong-Latn-lessing","src":"ᠭᠦᠶᠠᠩ ᠰᠢᠶᠠᠨ","out":"gyjang sijan"}
-{"map":"var-mon-Mong-Latn-lessing","src":"ᠬᠣᠷᠴᠢᠨ ᠵᠡᠭᠦᠨ ᠭᠠᠷᠤᠨ ᠬᠣᠶᠢᠲᠤ ᠬᠣᠰᠢᠭᠤ","out":"xorcin zegyn γarun xoitu xosiγu"}
-{"map":"var-mon-Mong-Latn-lessing","src":"ᠤᠷᠠᠳ ᠤᠨ ᠡᠮᠦᠨᠡᠳᠦ ᠬᠣᠰᠢᠭᠤ","out":"urad-un emynedy xosiγu"}
-{"map":"var-mon-Mong-Latn-vpmc","src":"ᠪᠠᠭᠠᠷᠢᠨ ᠪᠠᠷᠠᠭᠤᠨ ᠬᠣᠰᠢᠭᠤ","out":"baγarin baraγun qosiγu"}
-{"map":"var-mon-Mong-Latn-vpmc","src":"ᠲᠦᠮᠡᠳ ᠪᠠᠷᠠᠭᠤᠨ ᠬᠣᠰᠢᠭᠤ","out":"tümed baraγun qosiγu"}
-{"map":"var-mon-Mong-Latn-vpmc","src":"ᠰᠡᠷᠡᠴᠢ","out":"sereči"}
-{"map":"var-mon-Mong-Latn-vpmc","src":"ᠰᠥᠨᠡᠳ ᠵᠡᠭᠦᠨ ᠬᠣᠰᠢᠭᠤ","out":"söned ǰegün qosiγu"}
-{"map":"var-zho-Hani-Latn-wd-1979","src":"三塊厝","out":"San-k’uai-ts’o"}
+{"map":"iso-hye-Armn-Latn-9985-2026","src":"՛","out":"ˆ"}
+{"map":"iso-hye-Armn-Latn-9985-2026","src":"լ","out":"l"}
+{"map":"iso-hye-Armn-Latn-9985-2026","src":"Չ","out":"Č'"}
+{"map":"iso-hye-Armn-Latn-9985-2026","src":"օ","out":"ō"}
+{"map":"iso-inc-Kthi-Latn-15919-2001","src":"𑂍","out":"ka"}
+{"map":"iso-inc-Kthi-Latn-15919-2001","src":"𑂨","out":"ya"}
+{"map":"iso-inc-Kthi-Latn-15919-2026","src":"𑂋","out":"ō"}
+{"map":"iso-inc-Kthi-Latn-15919-2026","src":"𑂪","out":"la"}
+{"map":"iso-inc-Kthi-Latn-15919-2026","src":"𑂀","out":"m̐"}
+{"map":"iso-jpn-Hrkt-Latn-3602-1989","src":"ラーメン","out":"râmen"}
+{"map":"iso-kan-Kana-Latn-15919-2026","src":"ಉ","out":"u"}
+{"map":"iso-kan-Kana-Latn-15919-2026","src":"ೈ","out":"ai"}
+{"map":"iso-kan-Kana-Latn-15919-2026","src":"ಜ಼","out":"za"}
+{"map":"iso-kas-Shrd-Latn-15919-2026","src":"𑆄","out":"ā"}
+{"map":"iso-kas-Shrd-Latn-15919-2026","src":"𑆻","out":"l̥̄"}
+{"map":"iso-kas-Shrd-Latn-15919-2026","src":"𑆯","out":"śa"}
+{"map":"iso-kat-Geor-Latn-9984-1996","src":"ჩოხულდი","out":"č̕oxuldi"}
+{"map":"iso-kat-Geor-Latn-9984-2026","src":"გორი","out":"gori"}
+{"map":"iso-kat-Geor-Latn-9984-2026","src":"დზ","out":"d·z"}
+{"map":"iso-kat-Geor-Latn-9984-2026","src":"ქ","out":"k"}
+{"map":"iso-kat-Geor-Latn-9984-2026","src":"ჸ","out":"ʔ"}
+{"map":"iso-kor-Hang-Latn-1996-method1","src":"아씨","out":"a'ssi"}
+{"map":"iso-kor-Hang-Latn-1996-method2","src":"오빠","out":"o'bba"}
+{"map":"iso-mal-Mlym-Latn-15919-2026","src":"ഉ","out":"u"}
+{"map":"iso-mal-Mlym-Latn-15919-2026","src":"ൈ","out":"ai"}
+{"map":"iso-mal-Mlym-Latn-15919-2026","src":"ഭ","out":"bha"}
+{"map":"iso-mar-Deva-Latn-15919-2001","src":"भारताच्या तिन्ही लशींचा पहिला टप्पा यशस्वी, वाचा कधी येणार बाजारात","out":"bhaārataācayaā tainahaī laśaīṁcaā pahailaā ṭapapaā yaśasavaī, vaācaā kadhaī yaeṇaāra baājaāraāta"}
+{"map":"iso-mar-Modi-Latn-15919-2026","src":"𑘇","out":"r̥̄"}
+{"map":"iso-mar-Modi-Latn-15919-2026","src":"𑘟","out":"da"}
+{"map":"iso-mar-Modi-Latn-15919-2026","src":"𑘜","out":"ṇa"}
+{"map":"iso-new-Newa-Latn-15919-2026","src":"𑐶","out":"i"}
+{"map":"iso-new-Newa-Latn-15919-2026","src":"𑐘","out":"ña"}
+{"map":"iso-new-Newa-Latn-15919-2026","src":"𑐳","out":"sa"}
+{"map":"iso-ori-Orya-Latn-15919-2001","src":"ଏଣିକି ଏହି ଗାଡ଼ି ଚଳାଇଲେ ପୁଲିସ କାଟି ପାରିବ ନାହିଁ ଫାଇନ୍","out":"eṇaikai ehai gaāṛai caḷaāilae paulaisa kaāṭai paāraiba naāhaim̐ phaāina"}
+{"map":"iso-ori-Orya-Latn-15919-2026","src":"ଚ","out":"ca"}
+{"map":"iso-ori-Orya-Latn-15919-2026","src":"ତ","out":"ta"}
+{"map":"iso-ori-Orya-Latn-15919-2026","src":"ଽ","out":"'"}
+{"map":"iso-pan-Guru-Latn-15919-2001","src":"ਅਸੀਂ ਲੁੱਕ ਛੁੱਪ ਕ਼ ਆਪਣੀ ਜਾਨ","out":"asaīṃ lauka chaupa qa āpaṇaī jaāna"}
+{"map":"iso-pan-Guru-Latn-15919-2026","src":"ੋ","out":"ō"}
+{"map":"iso-pan-Guru-Latn-15919-2026","src":"ਮ","out":"ma"}
+{"map":"iso-pan-Guru-Latn-15919-2026","src":"ਗ਼","out":"ġa"}
+{"map":"iso-pli-Sinh-Latn-15919-2001","src":"අථ ඛො වෙරඤ්‌ජො බ්‍රාහ්‌මණො යෙන භගවා තෙනුපසඞ්‌කමි;","out":"atha khao vaerañajao baraāhamaṇao yaena bhagavaā taenaupasaṅakamai;"}
+{"map":"iso-pra-Brah-Latn-15919-2026","src":"𑀺","out":"i"}
+{"map":"iso-pra-Brah-Latn-15919-2026","src":"𑀝","out":"ṭa"}
+{"map":"iso-pra-Brah-Latn-15919-2026","src":"𑀧","out":"pa"}
+{"map":"iso-pra-Brah-Latn-15919-2026","src":"𑀀","out":"m̐"}
+{"map":"iso-prs-Arab-Latn-233-3-2026","src":"مثلاً","out":"ms̱lāã"}
+{"map":"iso-prs-Arab-Latn-233-3-2026","src":"ر","out":"r"}
+{"map":"iso-prs-Arab-Latn-233-3-2026","src":"ّ","out":"ʺ"}
+{"map":"iso-rus-Cyrl-Latn-9-1995","src":"Ӧ̄ ӧ̄","out":"Ọ̈ ọ̈"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"Ԝ","out":"W"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"ԫ","out":"d͜ž"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"Ж","out":"Ž"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"и","out":"i"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"Ҝ","out":"K̂"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"ԡ","out":"ľ"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"О","out":"O"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"п","out":"p"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"У","out":"U"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"х","out":"h"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"Ш","out":"Š"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"э́","out":"è´"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"Ѯ","out":"X"}
+{"map":"iso-rus-Cyrl-Latn-9-2026","src":"т̌","out":"ť"}
+{"map":"iso-san-Deva-Latn-15919-2026","src":"आ","out":"ā"}
+{"map":"iso-san-Deva-Latn-15919-2026","src":"ॣ","out":"l̥̄"}
+{"map":"iso-san-Deva-Latn-15919-2026","src":"थ","out":"tha"}
+{"map":"iso-san-Deva-Latn-15919-2026","src":"ड़","out":"ṛa"}
+{"map":"iso-san-Deva-Latn-15919-2026","src":"ड़","out":"ṛa"}
+{"map":"iso-san-Gran-Latn-15919-2026","src":"𑍠","out":"r̥̄"}
+{"map":"iso-san-Gran-Latn-15919-2026","src":"𑌦","out":"da"}
+{"map":"iso-san-Gran-Latn-15919-2026","src":"𑌣","out":"ṇa"}
+{"map":"iso-sin-Sinh-Latn-15919-2001","src":"ක","out":"ka"}
+{"map":"iso-sin-Sinh-Latn-15919-2001","src":"ඵ","out":"pha"}
+{"map":"iso-sin-Sinh-Latn-15919-2026","src":"ඝ","out":"gha"}
+{"map":"iso-sin-Sinh-Latn-15919-2026","src":"එ","out":"e"}
+{"map":"iso-sin-Sinh-Latn-15919-2026","src":"හ","out":"ha"}
+{"map":"iso-sin-Sinh-Latn-15919-2026","src":"෮","out":"8"}
+{"map":"iso-tam-Taml-Latn-15919-2026","src":"உ","out":"u"}
+{"map":"iso-tam-Taml-Latn-15919-2026","src":"ஜ","out":"ja"}
+{"map":"iso-tel-Telu-Latn-15919-2001","src":"ఇన్నాళ్లకు నిజమయింది. ఇక ఇప్పటి నుంచి దీంతో ఫొటోలు క్లిక్‌ మనిపిస్తా’’ అని ఆ వీడియోలో పేర్కొన్నారు","out":"inanaāḷalakau naijamayaiṁdai. ika ipapaṭai nauṁcai daīṁtaō phaoṭaōlau kalaika manaipaisataā’’ anai ā vaīḍaiyaōlaō paērakaonanaārau"}
+{"map":"iso-tel-Telu-Latn-15919-2026","src":"ూ","out":"ū"}
+{"map":"iso-tel-Telu-Latn-15919-2026","src":"ఢ","out":"ḍha"}
+{"map":"iso-tel-Telu-Latn-15919-2026","src":"య","out":"ya"}
+{"map":"iso-tha-Thai-Latn-11940-1998","src":"ฅ","out":"k̛h"}
+{"map":"iso-tha-Thai-Latn-11940-1998","src":"พ","out":"ph"}
+{"map":"iso-tha-Thai-Latn-11940-1998","src":"ุ","out":"u"}
+{"map":"iso-tha-Thai-Latn-11940-1998","src":"๑","out":"1"}
+{"map":"kp-kor-Hang-Latn-2002","src":"백마산","out":"Paengmasan"}
+{"map":"masm-mon-Cyrl-Latn-5217-2012","src":"Зам, азарга, бааз","out":"Zam, azarga, baaz"}
+{"map":"masm-mon-Cyrl-Latn-5217-2012","src":"Юм, юүдэн","out":"Yum, yuüden"}
+{"map":"masm-mon-Latn-Cyrl-5217-2012","src":"Foto, fond","out":"Фото, фонд"}
+{"map":"mext-jpn-Hrkt-Latn-1954","src":"とうきょ","out":"tôkyo"}
+{"map":"mofa-jpn-Hrkt-Latn-1989","src":"シイナ","out":"SHIINA"}
+{"map":"mv-div-Thaa-Latn-1987","src":"ރައްކާތެރިކުރުމާއި","out":"rakkaatherikurumaai"}
+{"map":"mvd-bel-Cyrl-Latn-2010","src":"Ігар","out":"Ihar"}
+{"map":"odni-ara-Arab-Latn-2004","src":"تَوْفِيق","out":"Tawfiq"}
+{"map":"odni-aze-Cyrl-Latn-2015","src":"а","out":"a"}
+{"map":"odni-aze-Cyrl-Latn-2015","src":"у","out":"u"}
+{"map":"odni-bul-Cyrl-Latn-2005","src":"болгарица","out":"bolgaritsa"}
+{"map":"odni-che-Cyrl-Latn-2015","src":"и","out":"i"}
+{"map":"odni-che-Cyrl-Latn-2015","src":"чӏ","out":"ch"}
+{"map":"odni-hin-Deva-Latn-2004","src":"भारत","out":"bhart"}
+{"map":"odni-kat-Geor-Latn-2015","src":"ღრმაღელე","out":"ghrmaghele"}
+{"map":"odni-kaz-Cyrl-Latn-2015","src":"ң","out":"ng"}
+{"map":"odni-kir-Cyrl-Latn-2015","src":"д","out":"d"}
+{"map":"odni-kir-Cyrl-Latn-2015","src":"щ","out":"shch"}
+{"map":"odni-kur-Arab-Latn-2011","src":"ڕووانگه","out":"Ruwanga"}
+{"map":"odni-mkd-Cyrl-Latn-2015","src":"Б","out":"B"}
+{"map":"odni-mkd-Cyrl-Latn-2015","src":"л","out":"l"}
+{"map":"odni-mkd-Cyrl-Latn-2015","src":"Х","out":"H"}
+{"map":"odni-prs-Arab-Latn-2015","src":"صَفَر","out":"safar"}
+{"map":"odni-rus-Cyrl-Latn-2015","src":"Ломоносов Михаил Васильевич","out":"Lomonosov Mikhail Vasilyevich"}
+{"map":"odni-tat-Cyrl-Latn-2015","src":"е","out":"e"}
+{"map":"odni-tat-Cyrl-Latn-2015","src":"ш","out":"sh"}
+{"map":"odni-tgk-Cyrl-Latn-2015","src":"п","out":"p"}
+{"map":"odni-tuk-Cyrl-Latn-2015","src":"Мырат","out":"Myrat"}
+{"map":"odni-uig-Cyrl-Latn-2015","src":"о","out":"o"}
+{"map":"odni-ukr-Cyrl-Latn-2015","src":"Михайленко","out":"Mykhaylenko"}
+{"map":"odni-urd-Arab-Latn-2015","src":"یوسف خان","out":"iisf khan"}
+{"map":"odni-zho-Hani-Latn-2015","src":"白","out":"Bai"}
+{"map":"odni-zho-Hani-Latn-2015","src":"易","out":"Yi"}
+{"map":"odni-zho-Hani-Latn-2015","src":"曹","out":"Cao"}
+{"map":"odni-zho-Hani-Latn-2015","src":"杨","out":"Yang"}
+{"map":"odni-zho-Hani-Latn-2015","src":"谭","out":"Tan"}
+{"map":"royin-tha-Thai-Latn-1999","src":"k o ˨˩ . h a n ˩˩˦","out":"kohan"}
+{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠬᠤᠸᠠᠳᠧ ᠰᠢᠶᠠᠨ","out":"huwade siyan"}
+{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠣᠲᠣᠭ ᠤᠨ ᠡᠮᠦᠨᠡᠳᠦ ᠬᠣᠰᠢᠭᠤ","out":"otog-un emunedu hosigu"}
+{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠲᠦᠴᠢᠤᠸᠠᠨ ᠰᠢᠶᠠᠨ","out":"tuqiuwan siyan"}
+{"map":"sasm-mon-Mong-Latn-general-1978","src":"ᠵᠠᠯᠠᠢᠳ ᠬᠣᠰᠢᠭᠤ","out":"jalaid hosigu"}
+{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠵᠦᠸᠧᠽᠢ ᠰᠢᠶᠠᠨ","out":"juwezi siyan"}
+{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠵᠡᠭᠦᠨᠭᠠᠷ ᠬᠣᠰᠢᠭᠤ","out":"jegungar hôsigû"}
+{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠦᠴᠤᠸᠠᠨ ᠰᠢᠶᠠᠨ","out":"uqûwan siyan"}
+{"map":"sasm-mon-Mong-Latn-phonetic-1978","src":"ᠣᠩᠨᠢᠭᠤᠳ ᠬᠣᠰᠢᠭᠤ","out":"ôngnigûd hôsigû"}
+{"map":"stategeocadastre-ukr-Cyrl-Latn-1993","src":"Димер","out":"Dymer"}
+{"map":"stategeocadastre-ukr-Cyrl-Latn-1993","src":"Шацьк","out":"Shats’k"}
+{"map":"ua-ukr-Cyrl-Latn-1996","src":"Київ","out":"Kyiv"}
+{"map":"ua-ukr-Cyrl-Latn-2007","src":"ВСІ МАТЕРІАЛИ РОЗМІЩЕНІ НА УМОВАХ ЛІЦЕНЗІЇ","out":"VSI MATERIALY ROZMISHCHENI NA UMOVAKH LITSENZII"}
+{"map":"ua-ukr-Cyrl-Latn-2010","src":"Олег","out":"Oleh"}
+{"map":"ua-ukr-Cyrl-Latn-2010","src":"Маринич","out":"Marynych"}
+{"map":"ua-ukr-Cyrl-Latn-2010","src":"Щербухи","out":"Shcherbukhy"}
+{"map":"un-amh-Ethi-Latn-2016","src":"ምክንያት በአሁኑ ሰዓት በርግጠኝነት ስንት ቋንቋ በዓለም ላይ","out":"Mi̠ki̠ni̠yati̠ Be̠ahunu Se̠ati̠ Be̠ri̠gi̠t’e̠nyi̠ne̠ti̠ Si̠ni̠ti̠ K’wani̠k’wa Be̠ale̠mi̠ Layi̠"}
+{"map":"un-amh-Ethi-Latn-2016","src":"አፋርኛ","out":"Afari̠nya"}
+{"map":"un-ara-Arab-Latn-1971","src":"شَرم الشَيْخ","out":"S͟harm as͟h S͟hayk͟h"}
+{"map":"un-ara-Arab-Latn-2017","src":"جِدَّة","out":"Jiddah"}
+{"map":"un-bel-Cyrl-Latn-2007","src":"Ельск","out":"Jeĺsk"}
+{"map":"un-bel-Cyrl-Latn-2007","src":"Чавусы","out":"Čavusy"}
+{"map":"un-ben-Beng-Latn-2016","src":"গ্র","out":"gra"}
+{"map":"un-bul-Cyrl-Latn-1977","src":"Джегова скала","out":"Džegova skala"}
+{"map":"un-bul-Cyrl-Latn-1977","src":"Михневски връх","out":"Mihnevski vrǎh"}
+{"map":"un-bul-Cyrl-Latn-1977","src":"Сейдолски камък","out":"Sejdolski kamǎk"}
+{"map":"un-bul-Cyrl-Latn-1977","src":"залив Ямфорина","out":"zaliv Jamforina"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"αθεΐα","out":"ɑθɛiɑ"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Βόλος","out":"volos"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Θεσσαλία","out":"θɛsɑliɑ"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Κοζάνη","out":"kozɑni"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Μαρκόπουλο","out":"mɑrkopulo"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Πειραιάς","out":"pirɛɑs"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Στερεά Ελλάδα","out":"stɛrɛɑ ɛlɑðɑ"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Άμστερνταμ","out":"ɑmstɛrndɑm"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Μόσχα","out":"mosxɑ"}
+{"map":"un-ell-Grek-Latn-1987-phonetic","src":"Χαβάη","out":"xɑvɑi"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"αθεΐα","out":"atheḯa"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Βόλος","out":"Vólos"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Θεσσαλία","out":"Thessalía"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Κοζάνη","out":"Kozáni"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Μαρκόπουλο","out":"Markópoulo"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Πειραιάς","out":"Peiraiás"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Στερεά Ελλάδα","out":"Stereá Elláda"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Άμστερνταμ","out":"Ámsterntam"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Μόσχα","out":"Móscha"}
+{"map":"un-ell-Grek-Latn-1987-ts","src":"Χαβάη","out":"Chavái"}
+{"map":"un-hin-Deva-Latn-2016","src":"भारत में गैंबलिंग की इजाजत नहीं","out":"bhārat meṁ gaiṁbaliṁg kī ijājat nahīṁ"}
+{"map":"un-mal-Mlym-Latn-1972","src":"ലഹരിമരുന്ന് കേസ്: ബിനീഷ് കോടിയേരിയെ ഇഡി 6 മണിക്കൂർ ചോദ്യം ചെയ്തു","out":"laharimarunn kes: binīṣh koṭiyeriyĕ iḍi 6 maṇikkūr chodyaṃ chĕytu"}
+{"map":"un-mar-Deva-Latn-2016","src":"राज्यातील शाळा दिवाळीपर्यंत बंद, मंत्र्यांच्या बैठकीत निर्णय, शिक्षकांची जबाबदारी वाढली","out":"rājyātīl shāḷaā divāḷaīparyaṁt baṁd, maṁtryāṁchyā baiṭhakīt nirṇay, shikṣhakāṁchī jabābadārī vāḍhalī"}
+{"map":"un-mon-Mong-Latn-general-2013","src":"ᠰᠢᠯᠢ ᠶᠢᠨ ᠬᠣᠲᠠ","out":"sili-yin hota"}
+{"map":"un-mon-Mong-Latn-general-2013","src":"ᠲᠦᠮᠡᠳ ᠵᠡᠭᠦᠨ ᠬᠣᠰᠢᠭᠤ","out":"tumed jegun hosigu"}
+{"map":"un-mon-Mong-Latn-general-2013","src":"ᠬᠣᠷᠴᠢᠨ ᠵᠡᠭᠦᠨ ᠭᠠᠷᠤᠨ ᠬᠣᠶᠢᠲᠤ ᠬᠣᠰᠢᠭᠤ","out":"horqin jegun garun hoyitu hosigu"}
+{"map":"un-mon-Mong-Latn-general-2013","src":"ᠶᠤᠸᠠᠨ ᠪᠣᠣ ᠱᠠᠨ ᠲᠣᠭᠣᠷᠢᠭ","out":"yuwan boo xan togorig"}
+{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠲᠦᠩᠯᠢᠶᠣᠤ ᠬᠣᠲᠠ","out":"tungliyôû hôta"}
+{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠭᠦᠶᠠᠩ ᠰᠢᠶᠠᠨ","out":"guyang siyan"}
+{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠬᠣᠷᠴᠢᠨ ᠵᠡᠭᠦᠨ ᠭᠠᠷᠤᠨ ᠳᠤᠮᠳᠠᠳᠤ ᠬᠣᠰᠢᠭᠤ","out":"hôrqin jegun garûn dûmdadû hôsigû"}
+{"map":"un-mon-Mong-Latn-phonetic-2013","src":"ᠠᠷᠤᠨ ᠬᠣᠰᠢᠭᠤ","out":"arûn hôsigû"}
+{"map":"un-nep-Deva-Latn-1972","src":"न घर रह्यो, न परिवार","out":"n ghar rahyo, n parivār"}
+{"map":"un-nep-Deva-Latn-2013","src":"ढोरपाटनमा भुजीखोला बाढीपहिरोले अभिभावक गुमाएका बालबालिकाको बिचल्ली","out":"ḍhorapāṭanamā bhujīkholā bāḍhīpahirole abhibhāvak gumāekā bālabālikāko bichallī"}
+{"map":"un-ori-Orya-Latn-1972","src":"ପାରିବାରିକ ଅଶାନ୍ତିର କରୁଣ ପରିଣତି: କୂଅକୁ ଡେଇଁଲେ ମା’-ଝିଅ, ଝିଅ ମୃତ","out":"pāribārika ashāntira karuṇa pariṇati: kūaku ḍeim̐le mā’-jhia, jhia mṛta"}
+{"map":"un-prs-Arab-Latn-1967","src":"پَايِ آب","out":"Pā-ye Āb"}
+{"map":"un-rus-Cyrl-Latn-1987","src":"Рeбрихa","out":"Rebriha"}
+{"map":"un-rus-Cyrl-Latn-1987","src":"Россия","out":"Rossija"}
+{"map":"un-srp-Cyrl-Latn-1997","src":"Оџаци","out":"Odžaci"}
+{"map":"un-tam-Taml-Latn-1972","src":"இன்று தான் பேரன் பிறந்தநாள் முடிந்து ஃப்ரீ ஆகி இருக்கிறேன்","out":"iṉṟu tāṉ peraṉ piṟantanāḷ muṭintu ḥprī āki irukkiṟeṉ"}
+{"map":"un-ukr-Cyrl-Latn-1998","src":"ВСІ МАТЕРІАЛИ РОЗМІЩЕНІ НА УМОВАХ ЛІЦЕНЗІЇ","out":"VSÌ MATERÌALI ROZMÌŠČENÌ NA UMOVAH LÌCENZÌÌ"}
+{"map":"un-ukr-Cyrl-Latn-2012","src":"Дмитро","out":"Dmytro"}
+{"map":"un-ukr-Cyrl-Latn-2012","src":"Леонід","out":"Leonid"}
+{"map":"un-ukr-Cyrl-Latn-2012","src":"Шостка","out":"Shostka"}
+{"map":"un-urd-Arab-Latn-1972","src":"گِیدَڑَه","out":"Gīdaṙah"}
+{"map":"un-urd-Arab-Latn-1972","src":"غَزْنِي سْپِين","out":"Ghaznī Spīn"}
+{"map":"var-amh-Ethi-Latn-eae-2003","src":"ድንቅ የባህል መድረክ ያኩሪ ቅርስ ባለቤት","out":"dənəqə yäbahələ mädəräkə yakuri qərəsə baläbetə"}
+{"map":"var-amh-Ethi-Latn-eae-2003","src":"ደገሃቡር","out":"dägähaburə"}
+{"map":"var-amh-Ethi-Latn-eae-2003","src":"ሆድና ግንባር አይሸሸግም","out":"hodəna gənəbarə ʾayəšäšägəmə"}
+{"map":"var-gez-Ethi-Latn-eae-2003","src":"ወኮነ ሌሊተ ወጸብሐ ወኮነ ኃምስተ ዕለተ","out":"wäkonä lelitä wäṣäbəḥa wäkonä ḫaməsətä ʿəlätä"}
+{"map":"var-jpn-Hrkt-Latn-komaba-2009","src":"おかあさん","out":"okāsan"}
+{"map":"var-jpn-Hrkt-Latn-komaba-2009","src":"ウィキ","out":"wiki"}
+{"map":"var-kor-Hang-Latn-mr-1939","src":"독","out":"tok"}
+{"map":"var-kor-Hang-Latn-mr-1939","src":"일뎡","out":"ilchŏng"}
+{"map":"var-kor-Hang-Latn-mr-1939","src":"준비","out":"chunbi"}
+{"map":"var-kor-Hang-Latn-mr-1939","src":"갓","out":"kat"}
+{"map":"var-kor-Hang-Latn-mr-1939","src":"만히","out":"manhi"}
+{"map":"var-kor-Hang-Latn-mr-1939","src":"슯흠","out":"sŭlphŭm"}
+{"map":"var-mar-Deva-Latn-hunterian-1872","src":"सांताक्रूझ-चेंबूर लिंक रोडवरील उन्नत मार्गाला स्थगिती","out":"saāntaākraūjha-chaenbaūra lainka raodawaraīla unnata maārgaālaā sthagaitaī"}
+{"map":"var-mon-Mong-Latn-lessing","src":"ᠴᠠᠬᠠᠷ ᠪᠠᠷᠠᠭᠤᠨ ᠭᠠᠷᠤᠨ ᠳᠤᠮᠳᠠᠳᠤ ᠬᠣᠰᠢᠭᠤ","out":"caxar baraγun γarun dumdadu xosiγu"}
+{"map":"var-mon-Mong-Latn-lessing","src":"ᠬᠠᠶᠢᠯᠠᠷ ᠲᠣᠭᠣᠷᠢᠭ","out":"xailar toγoriγ"}
+{"map":"var-mon-Mong-Latn-lessing","src":"ᠬᠠᠶᠢᠷᠤᠪ ᠤᠨ ᠲᠣᠬᠣᠢ ᠲᠣᠭᠣᠷᠢᠭ","out":"xairub-un toxoi toγoriγ"}
+{"map":"var-mon-Mong-Latn-vpmc","src":"ᠤᠯᠤᠰ ᠢ","out":"ulus-i"}
+{"map":"var-mon-Mong-Latn-vpmc","src":"ᠳᠥᠷᠪᠡᠳ ᠬᠣᠰᠢᠭᠤ","out":"dörbed qosiγu"}
+{"map":"var-mon-Mong-Latn-vpmc","src":"ᠺᠠᠶᠢᠯᠦ ᠰᠢᠶᠠᠨ","out":"kayilü siyan"}
+{"map":"var-mon-Mong-Latn-vpmc","src":"ᠬᠦᠩ ᠱᠠᠨ ᠲᠣᠭᠣᠷᠢᠭ","out":"küng šan toγoriγ"}
+{"map":"var-san-Deva-Latn-iast-1912","src":"शुभाशुभपरित्यागी भक्तिमान्यः स मे प्रियः","out":"śaubhaāśaubhaparaitayaāgaī bhakataimaānayaḥ sa mae paraiyaḥ"}
