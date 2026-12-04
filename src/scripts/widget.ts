@@ -9,12 +9,13 @@
  * no full catalogue bundle, no main-thread jank.
  */
 
-import { configure, reset, transliterateAsync } from "interscript"
+import { transliterateAsync } from "interscript"
 import { mapStrategies } from "./map-strategies"
+import { EngineHost } from "./engine"
 
-// Configure once with HTTP loader + persistent cache.
-reset()
-configure({ strategies: mapStrategies() })
+// The wasm engine on first use, else the host engine over the HTTP loaders
+// with their persistent cache.
+const host = new EngineHost(mapStrategies)
 
 interface WidgetSystem {
   code: string
@@ -64,7 +65,7 @@ class InterscriptWidget extends HTMLElement {
     this.error = null
     this.render()
     try {
-      this.output = await transliterateAsync(this.selected, this.input)
+      this.output = await host.run(() => transliterateAsync(this.selected, this.input))
     } catch (e) {
       this.error = (e as Error).message
       this.output = ""
