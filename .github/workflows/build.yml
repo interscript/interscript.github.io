@@ -25,6 +25,8 @@ jobs:
         run: npm run check
       - name: Build site
         run: npm run build
+      - name: Verify NewsML-G2 spoke feed
+        run: test -f dist/news-data/newsml.xml && test -f dist/client/news-data/newsml.xml
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:

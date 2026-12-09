@@ -1,0 +1,5 @@
+id: interscript
+name: Interscript
+base: https://www.interscript.org
+contentDir: src/content/blog
+outDir: dist/news-data
