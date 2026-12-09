@@ -51,7 +51,7 @@ describe("NewsML-G2 spoke feed", () => {
       const slugWithDate = `${post.date}-${post.slug}`
       expect(articleDirs).toContain(slugWithDate)
 
-      const expectedCanonical = `https://www.interscript.org/blog/${slugWithDate}`
+      const expectedCanonical = `https://interscript.org/blog/${slugWithDate}`
       const indexItem = msg.items.find((i) => i.itemMeta?.canonical === expectedCanonical)
       expect(indexItem).toBeDefined()
 
