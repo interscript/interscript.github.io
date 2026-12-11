@@ -64,6 +64,30 @@ function parseAsciiDocHeader(raw: string): ParsedHeader {
 }
 
 /**
+ * Render one .adoc file (relative to project root). Used by pages that
+ * compose a handful of specific sections (e.g. /usage) rather than a
+ * whole docs directory.
+ */
+export function renderAsciiDocFile(path: string): AsciiDocEntry {
+  const filePath = resolve(process.cwd(), path)
+  const raw = readFileSync(filePath, "utf8")
+  const header = parseAsciiDocHeader(raw)
+  const body = asciidoctor.convert(raw, { standalone: false }) as unknown as string
+  const id = basename(filePath, ".adoc")
+  return {
+    id,
+    data: {
+      title: header.title || id,
+      author: header.author,
+      date: header.date,
+      summary: extractSummary(raw),
+    },
+    body,
+    filePath,
+  }
+}
+
+/**
  * Read every .adoc file in `dir` (relative to project root) and return
  * parsed entries sorted newest-first by date. Pure function; no global
  * state.
@@ -71,28 +95,10 @@ function parseAsciiDocHeader(raw: string): ParsedHeader {
 export function renderAsciiDocDir(dir: string): AsciiDocEntry[] {
   const fullDir = resolve(process.cwd(), dir)
   const files = readdirSync(fullDir).filter((f) => f.endsWith(".adoc"))
-  const entries: AsciiDocEntry[] = []
 
-  for (const file of files) {
-    const path = join(fullDir, file)
-    const raw = readFileSync(path, "utf8")
-    const header = parseAsciiDocHeader(raw)
-    const body = asciidoctor.convert(raw, { standalone: false }) as unknown as string
-    const id = basename(file, ".adoc")
-    entries.push({
-      id,
-      data: {
-        title: header.title || id,
-        author: header.author,
-        date: header.date,
-        summary: extractSummary(raw),
-      },
-      body,
-      filePath: path,
-    })
-  }
-
-  return entries.sort((a, b) => b.data.date.localeCompare(a.data.date))
+  return files
+    .map((file) => renderAsciiDocFile(join(dir, file)))
+    .sort((a, b) => b.data.date.localeCompare(a.data.date))
 }
 
 function extractSummary(raw: string): string | undefined {

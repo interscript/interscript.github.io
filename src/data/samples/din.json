@@ -1,0 +1,128 @@
+[
+  {
+    "lang": "Greek, Ancient (to 1453)",
+    "isoName": "DIN 31634:2011",
+    "systemName": "din-grc-Grek-Latn-31634-2011-t1",
+    "samples": [
+      "Ένα",
+      "Ἐμὲ"
+    ],
+    "english": [],
+    "result": [
+      "Ena",
+      "Eme"
+    ]
+  },
+  {
+    "lang": "Hindi",
+    "isoName": "DIN 33904:2018-10",
+    "systemName": "din-hin-Deva-Latn-33904-2018",
+    "samples": [
+      "गंभीर",
+      "कोरोना"
+    ],
+    "english": [],
+    "result": [
+      "gambhīra",
+      "koronā"
+    ]
+  },
+  {
+    "lang": "Georgian",
+    "isoName": "DIN 32707:2010-01",
+    "systemName": "din-kat-Geor-Latn-32707-2010",
+    "samples": [
+      "ხაოფსე",
+      "ჭლოუ"
+    ],
+    "english": [],
+    "result": [
+      "xaop̕se",
+      "člou"
+    ]
+  },
+  {
+    "lang": "Marathi",
+    "isoName": "DIN 33904:2018-10",
+    "systemName": "din-mar-Deva-Latn-33904-2018",
+    "samples": [
+      "ठाणे",
+      "एकता"
+    ],
+    "english": [],
+    "result": [
+      "ṭhāṇe",
+      "ekatā"
+    ]
+  },
+  {
+    "lang": "Nepali",
+    "isoName": "DIN 33904:2018-10",
+    "systemName": "din-nep-Deva-Latn-33904-2018",
+    "samples": [
+      "लेखन",
+      "मुद्रा"
+    ],
+    "english": [],
+    "result": [
+      "lekhana",
+      "mudrā"
+    ]
+  },
+  {
+    "lang": "Pali",
+    "isoName": "DIN 33904:2018-10",
+    "systemName": "din-pli-Deva-Latn-33904-2018",
+    "samples": [
+      "तेन",
+      "तत्थ"
+    ],
+    "english": [],
+    "result": [
+      "tena",
+      "tattha"
+    ]
+  },
+  {
+    "lang": "Prakrit languages",
+    "isoName": "DIN 33904:2018-10",
+    "systemName": "din-pra-Deva-Latn-33904-2018",
+    "samples": [
+      "सृष्टिस्थितिविनाशानां",
+      "गुणाश्रये"
+    ],
+    "english": [],
+    "result": [
+      "sṛṣṭisthitivināśānāṃ",
+      "guṇāśraye"
+    ]
+  },
+  {
+    "lang": "Sanskrit",
+    "isoName": "DIN 33904:2018-10",
+    "systemName": "din-san-Deva-Latn-33904-2018",
+    "samples": [
+      "पुस्तक",
+      "बॅट"
+    ],
+    "english": [],
+    "result": [
+      "pustaka",
+      "bêṭa"
+    ]
+  },
+  {
+    "lang": "Tamil",
+    "isoName": "DIN 33903:2016-02:",
+    "systemName": "din-tam-Taml-Latn-33903-2016",
+    "samples": [
+      "கார்த்திகேயன்",
+      "௲"
+    ],
+    "english": [],
+    "result": [
+      "kārttikēyaṉ",
+      "1000"
+    ]
+  }
+]

@@ -1,0 +1,193 @@
+---
+/**
+ * /usage — restored from the pre-migration React Static site, where the
+ * page assembled the library README's installation/usage sections plus
+ * the Ruby integration guides, selectable by runtime.
+ */
+import Base from "../layouts/Base.astro"
+import {
+  renderAsciiDocDir,
+  renderAsciiDocFile,
+} from "../content/loaders/asciidoc"
+
+const rubyInstallation = renderAsciiDocFile("src/content/usage/Installation.adoc")
+const rubyUsage = renderAsciiDocFile("src/content/usage/Usage.adoc")
+const js = renderAsciiDocFile("src/content/usage/JavaScript_Integration.adoc")
+
+const rubyDocs = renderAsciiDocDir("src/content/docs")
+const doc = (id: string) => rubyDocs.find((entry) => entry.id === id)
+
+const rubyIntegration = doc("Integration_with_Ruby_Applications")
+const rababa = doc("Usage_with_Rababa")
+const secryst = doc("Usage_with_Secryst")
+
+const rubySections = [
+  rubyInstallation,
+  rubyUsage,
+  rubyIntegration,
+  rababa,
+  secryst,
+].filter((entry) => entry !== undefined)
+---
+
+<Base
+  title="How to use — Interscript"
+  description="Install and use Interscript in Ruby and JavaScript, with integration guides for Rababa and Secryst."
+>
+  <div class="container usage-page">
+    <header class="page-hero">
+      <p class="eyebrow eyebrow-accent">How to use</p>
+      <h1>Use Interscript in your language.</h1>
+      <p class="page-deck">
+        Interscript supports a number of programming languages. Select the one you are
+        interested in. The Ruby and JavaScript sections below are restored from the
+        project READMEs; current runtime versions and quickstarts live in
+        <a href="/docs">the docs</a>.
+      </p>
+    </header>
+
+    <div class="usage-switcher" role="tablist" aria-label="Programming language">
+      <button type="button" role="tab" aria-selected="true" aria-controls="usage-ruby" data-usage-tab="ruby">
+        Ruby
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="usage-javascript" data-usage-tab="javascript">
+        JavaScript
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="usage-python" data-usage-tab="python">
+        Python
+      </button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="usage-webapi" data-usage-tab="webapi">
+        Web API
+      </button>
+    </div>
+
+    <section class="usage-panel" id="usage-ruby" role="tabpanel" data-usage-panel="ruby">
+      {
+        rubySections.map((entry) => (
+          <div class="usage-section prose">
+            <h2 class="usage-doc-title">{entry.data.title}</h2>
+            <Fragment set:html={entry.body} />
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="usage-panel" id="usage-javascript" role="tabpanel" data-usage-panel="javascript">
+      <div class="usage-section prose">
+        <h2 class="usage-doc-title">{js.data.title}</h2>
+        <Fragment set:html={js.body} />
+      </div>
+    </section>
+
+    <section class="usage-panel" id="usage-python" role="tabpanel" data-usage-panel="python">
+      <h2>Python</h2>
+      <p>
+        Python users consume the same maps through <a href="https://github.com/riboseinc/secryst">Secryst</a>.
+        Install it with <code>pip install secryst</code>, then load a system by code and
+        transliterate exactly as in Ruby.
+      </p>
+      <p>
+        See <a href="/docs/Libraries">Libraries</a> for the full runtime matrix, and
+        <a href="/docs/phonological-layer">the phonological layer</a> for neural
+        vocalization.
+      </p>
+    </section>
+
+    <section class="usage-panel" id="usage-webapi" role="tabpanel" data-usage-panel="webapi">
+      <h2>Web API</h2>
+      <p>
+        The hosted API exposes the same systems over HTTP:
+        <code>GET /api/transliterate?system=&lt;code&gt;&amp;input=&lt;text&gt;</code>.
+      </p>
+      <p>
+        See the <a href="/api">API page</a> for examples, or the
+        <a href="https://api.interscript.org/docs">API reference</a> for the full schema.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-usage-tab]"))
+  const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-usage-panel]"))
+
+  function selectTab(name: string) {
+    for (const tab of tabs) {
+      const active = tab.dataset.usageTab === name
+      tab.classList.toggle("is-active", active)
+      tab.setAttribute("aria-selected", String(active))
+    }
+    for (const panel of panels) {
+      panel.hidden = panel.dataset.usagePanel !== name
+    }
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => selectTab(tab.dataset.usageTab ?? "ruby"))
+  }
+  // Progressive enhancement: without JS every panel stays visible.
+  selectTab("ruby")
+</script>
+
+<style>
+  .usage-page {
+    padding-block: 2rem 6rem;
+  }
+  .usage-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .usage-switcher button {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: transparent;
+    border: 1px solid var(--color-rule-strong);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  .usage-switcher button:hover {
+    border-color: var(--color-brand);
+  }
+  .usage-switcher button.is-active {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-vellum);
+  }
+  .usage-panel[hidden] {
+    display: none;
+  }
+  .usage-section {
+    max-width: 52rem;
+    padding-bottom: 1.5rem;
+  }
+  .usage-section :global(h1) {
+    font-size: 1.75rem;
+    margin: 2rem 0 1rem;
+  }
+  .usage-section :global(h2) {
+    font-size: 1.35rem;
+    margin: 1.75rem 0 0.75rem;
+  }
+  .usage-section :global(h3) {
+    font-size: 1.125rem;
+    margin: 1.4rem 0 0.6rem;
+  }
+  .usage-section :global(pre) {
+    overflow-x: auto;
+    background: var(--color-ink);
+    color: var(--color-vellum);
+    padding: 1rem 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  .usage-section :global(code) {
+    font-family: var(--font-mono);
+  }
+</style>

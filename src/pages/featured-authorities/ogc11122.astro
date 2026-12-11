@@ -1,0 +1,32 @@
+---
+import FeaturedAuthority from "../../layouts/FeaturedAuthority.astro"
+import samples from "../../data/samples/ogc11122.json" with { type: "json" }
+---
+
+<FeaturedAuthority
+  title="OGC Web Feature Service transliteration systems"
+  description="Curated OGC 11-122r1 Annex E transliteration domains with per-language samples."
+  entries={samples}
+>
+  <p>
+    The <a href="https://www.ogc.org/">Open Geospatial Consortium (OGC)</a> published
+    <a href="https://portal.ogc.org/files/?artifact_id=46964">OGC Best Practice 11-122r1</a>
+    "Gazetteer Service - Application Profile of the Web Feature Service". Its "Annex E:
+    Transliteration domains" provides a list of script conversion systems that can be used with
+    the Web Feature Service.
+  </p>
+  <p>
+    <i>
+      Systems listed are ordered as represented in Annex E of the
+      <a href="https://www.ogc.org/standards/wfs" target="_blank" rel="noreferrer">
+        OGC 11-122r1 Best Practice document</a
+      >.
+    </i>
+  </p>
+  <p>
+    <i>
+      NOTE: The title of a language or a writing system is followed by the corresponding OGC
+      11-122r1 code that describes the system.
+    </i>
+  </p>
+</FeaturedAuthority>

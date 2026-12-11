@@ -103,6 +103,25 @@ const totalSystems = Object.values(authorityCounts).reduce((a, b) => a + b, 0)
       </tbody>
     </table>
   </section>
+
+  <section class="container curated">
+    <p class="eyebrow">Curated samples</p>
+    <h2>Featured authorities</h2>
+    <p>
+      The authorities that publish formal romanization tables also have curated
+      per-language sample pages with their full example sets.
+    </p>
+    <ul class="curated-links">
+      <li><a href="/featured-authorities/alalc">ALA-LC</a></li>
+      <li><a href="/featured-authorities/bgnpcgn">BGN/PCGN</a></li>
+      <li><a href="/featured-authorities/din">DIN</a></li>
+      <li><a href="/featured-authorities/icao">ICAO</a></li>
+      <li><a href="/featured-authorities/iso">ISO</a></li>
+      <li><a href="/featured-authorities/odni">ODNI</a></li>
+      <li><a href="/featured-authorities/ogc11122">OGC 11-122r1</a></li>
+      <li><a href="/featured-authorities/un">UN</a></li>
+    </ul>
+  </section>
 </Base>
 
 <style>
@@ -148,5 +167,39 @@ const totalSystems = Object.values(authorityCounts).reduce((a, b) => a + b, 0)
   .auth-table a {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
+  }
+  .curated {
+    padding-block: 0 4rem;
+  }
+  .curated h2 {
+    font-size: var(--text-h1);
+    margin: 0.5rem 0 1rem;
+  }
+  .curated p {
+    max-width: 60ch;
+    color: var(--color-stone);
+  }
+  .curated-links {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .curated-links a {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-rule-strong);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .curated-links a:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand-deep);
   }
 </style>

@@ -1,0 +1,31 @@
+---
+import FeaturedAuthority from "../../layouts/FeaturedAuthority.astro"
+import samples from "../../data/samples/alalc.json" with { type: "json" }
+---
+
+<FeaturedAuthority
+  title="ALA-LC Romanization Tables"
+  description="Curated ALA-LC romanization tables with per-language samples and live conversions."
+  entries={samples}
+  aggregate={true}
+>
+  <p>
+    The <a href="https://www.ala.org">American Library Association</a> and the
+    <a href="https://www.loc.gov">Library of Congress</a> jointly maintain the set of
+    "<a href="https://www.loc.gov/catdir/cpso/roman.html">ALA-LC Romanization Tables</a>",
+    a set of Romanization systems covering many languages. These systems are commonly used in
+    libraries and bibliographic data worldwide.
+  </p>
+  <p>
+    Systems listed here follow the same order in the presentation of the original
+    <a href="https://www.loc.gov/catdir/cpso/roman.html" target="_blank" rel="noreferrer">
+      ALA-LC Romanization Tables</a
+    > page.
+  </p>
+  <p>
+    <i>
+      NOTE: The title of a language or a writing system is followed by a note on the
+      Romanization system used.
+    </i>
+  </p>
+</FeaturedAuthority>
