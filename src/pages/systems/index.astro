@@ -1,0 +1,9 @@
+---
+/**
+ * Legacy /systems index → /maps.
+ *
+ * Deployed as a prerendered static redirect stub (GitHub Pages serves
+ * dist/client, so runtime-only config redirects would not ship).
+ */
+return Astro.redirect("/maps", 301)
+---

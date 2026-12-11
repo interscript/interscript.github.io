@@ -1,0 +1,18 @@
+---
+/**
+ * Legacy /create-maps/<doc> → /docs/<doc>.
+ *
+ * The pre-migration site exposed three AsciiDoc guides under
+ * /create-maps; the Astro rebuild serves them from /docs.
+ */
+export function getStaticPaths() {
+  return [
+    { params: { doc: "Interscript_Map_Format" } },
+    { params: { doc: "Maintainers" } },
+    { params: { doc: "Map_Editing_Guide" } },
+  ]
+}
+
+const { doc } = Astro.params
+return Astro.redirect(`/docs/${doc}`, 301)
+---
