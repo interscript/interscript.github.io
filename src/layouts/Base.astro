@@ -56,6 +56,8 @@ const navItems: NavItem[] = [
       { href: "/scripts", label: "Scripts" },
       { href: "/use-cases", label: "Use cases" },
       { href: "/authorities", label: "Authorities" },
+      { href: "/featured-authorities", label: "Featured authorities" },
+      { href: "/usage", label: "How to use" },
       { href: "/contributing", label: "Contributing" },
       { href: "/docs", label: "Docs" },
       { href: "/about", label: "About" },
@@ -98,6 +100,8 @@ const drawerGroups: Array<{ label: string; links: NavLink[] }> = [
     links: [
       { href: "/use-cases", label: "Use cases" },
       { href: "/authorities", label: "Authorities" },
+      { href: "/featured-authorities", label: "Featured authorities" },
+      { href: "/usage", label: "How to use" },
       { href: "/contributing", label: "Contributing" },
       { href: "/docs", label: "Docs" },
       { href: "/about", label: "About" },
@@ -107,6 +111,8 @@ const drawerGroups: Array<{ label: string; links: NavLink[] }> = [
 
 const currentYear = new Date().getFullYear()
 const currentPath = Astro.url.pathname
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const ogImage = new URL("/og-card.svg", Astro.site)
 
 const isCurrent = (href: string) => currentPath === href || currentPath.startsWith(href + "/")
 
@@ -125,11 +131,28 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#008075" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    <meta name="msapplication-TileColor" content="#da532c" />
     <meta name="theme-color" content="#0e1620" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Interscript" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-card.svg" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Interscript — interoperable script conversion systems" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
