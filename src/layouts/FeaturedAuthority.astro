@@ -1,0 +1,132 @@
+---
+/**
+ * Shared shell for the curated /featured-authorities pages restored from
+ * the pre-migration React Static site. Each page carries its own
+ * authority introduction; the per-language sample tables come from the
+ * shared AuthoritySamples component fed by src/data/samples/<slug>.json.
+ */
+import Base from "./Base.astro"
+import AuthoritySamples, {
+  type AuthoritySample,
+} from "../components/AuthoritySamples.astro"
+
+interface Props {
+  title: string
+  description: string
+  entries: AuthoritySample[]
+  aggregate?: boolean
+}
+
+const { title, description, entries, aggregate = false } = Astro.props
+
+const FEATURED = [
+  { slug: "alalc", label: "ALA-LC" },
+  { slug: "bgnpcgn", label: "BGN/PCGN" },
+  { slug: "din", label: "DIN" },
+  { slug: "icao", label: "ICAO" },
+  { slug: "iso", label: "ISO" },
+  { slug: "odni", label: "ODNI" },
+  { slug: "ogc11122", label: "OGC 11-122r1" },
+  { slug: "un", label: "UN" },
+]
+---
+
+<Base title={`${title} — Interscript`} description={description}>
+  <article class="featured-authority">
+    <div class="container">
+      <nav class="fa-nav" aria-label="Featured authorities">
+        <a href="/featured-authorities" class="fa-nav-home">All featured</a>
+        {
+          FEATURED.map((item) => (
+            <a
+              href={`/featured-authorities/${item.slug}`}
+              class:list={[
+                "fa-nav-link",
+                Astro.url.pathname === `/featured-authorities/${item.slug}` && "is-active",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <header class="page-hero">
+        <p class="eyebrow eyebrow-accent">Featured authority</p>
+        <h1>{title}</h1>
+      </header>
+
+      <div class="fa-intro prose">
+        <slot />
+      </div>
+
+      <hr class="rule-bold" />
+
+      <AuthoritySamples entries={entries} aggregate={aggregate} />
+
+      <p class="fa-footnote">
+        Sample conversions were generated at build time from the authority
+        maps. Browse every system from this authority on
+        <a href="/authorities">the authorities index</a>.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .featured-authority {
+    padding-block: 2rem 6rem;
+  }
+  .fa-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .fa-nav-home {
+    color: var(--color-stone);
+    text-decoration: none;
+    margin-right: 0.5rem;
+  }
+  .fa-nav-home:hover,
+  .fa-nav-link:hover {
+    color: var(--color-brand-deep);
+    text-decoration: underline;
+  }
+  .fa-nav-link {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .fa-nav-link.is-active {
+    color: var(--color-brand-deep);
+    font-weight: 600;
+  }
+  .fa-intro {
+    max-width: 52rem;
+    margin-bottom: 2.5rem;
+  }
+  .fa-intro :global(p) {
+    margin: 0 0 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-stone);
+  }
+  .fa-intro :global(a) {
+    color: var(--color-brand-deep);
+  }
+  .fa-footnote {
+    margin-top: 3rem;
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+  }
+  .fa-footnote a {
+    color: var(--color-brand-deep);
+  }
+</style>

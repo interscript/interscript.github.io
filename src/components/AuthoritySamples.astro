@@ -1,0 +1,203 @@
+---
+/**
+ * Curated per-language sample tables for a featured authority.
+ *
+ * The pre-migration site rendered these from src/samples/*.json at build
+ * time, running each sample through its system. The restored data keeps
+ * the build-time transliteration results alongside the samples so the
+ * tables render deterministically.
+ */
+import catalogue from "../data/maps-catalogue.json" with { type: "json" }
+
+export interface AuthoritySample {
+  lang: string
+  isoName?: string
+  year?: number
+  systemName?: string
+  ogc11122?: string
+  samples: string[]
+  english?: string[]
+  result?: string[]
+}
+
+interface Props {
+  entries: AuthoritySample[]
+  /** Group multiple systems per language (ALA-LC, BGN/PCGN, OGC). */
+  aggregate?: boolean
+}
+
+const { entries, aggregate = false } = Astro.props
+
+const mapCodes = new Set(Object.keys(catalogue))
+const hasMap = (systemName?: string) =>
+  !!systemName && mapCodes.has(systemName)
+
+// Preserve source order: the curated JSON lists languages in the order of
+// the authority's own document. Aggregate pages list every year/system
+// under one language heading.
+const byLanguage = new Map<string, AuthoritySample[]>()
+for (const entry of entries) {
+  const list = byLanguage.get(entry.lang) ?? []
+  list.push(entry)
+  byLanguage.set(entry.lang, list)
+}
+
+const systemsWithResults = entries.filter((e) => (e.result?.length ?? 0) > 0).length
+const implemented = entries.filter((e) => e.systemName).length
+---
+
+<div class="authority-samples">
+  <p class="sample-meta">
+    {entries.length} curated entries · {byLanguage.size} languages ·
+    {systemsWithResults} live conversions · {implemented} systems implemented
+  </p>
+
+  <div class:list={["sample-columns", { aggregate }]}>
+    {
+      [...byLanguage.entries()].map(([lang, list]) => (
+        <section class="lang-block" id={`lang-${lang.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+          <h3>{lang}</h3>
+          {list.map((entry) => {
+            const result = entry.result ?? []
+            const samples = entry.samples ?? []
+            const descriptor = entry.ogc11122 ?? entry.isoName ?? entry.year ?? ""
+            const showDescriptor = aggregate || list.length > 1 || !!entry.ogc11122
+            const missing = !entry.systemName
+            const noResult = !!entry.systemName && result.length === 0
+            return (
+              <div class="sample-entry">
+                {showDescriptor && (
+                  <p class="sample-system">
+                    <span class="sample-descriptor">{descriptor}</span>
+                    {hasMap(entry.systemName) && (
+                      <a class="sample-maplink" href={`/maps/${entry.systemName}`}>
+                        {entry.systemName} ↗
+                      </a>
+                    )}
+                  </p>
+                )}
+                <p class="sample-line">
+                  {samples.length > 0 ? (
+                    samples.map((sample, i) => (
+                      <>
+                        <span class="sample-source">{sample}</span>
+                        {result[i] && (
+                          <>
+                            <span class="sample-arrow" aria-hidden="true">
+                              →
+                            </span>
+                            <span class="sample-result">{result[i]}</span>
+                          </>
+                        )}
+                        {entry.english?.[i] && (
+                          <span class="sample-gloss">[{entry.english[i]}]</span>
+                        )}
+                        {i + 1 < samples.length && <span class="sample-sep">, </span>}
+                      </>
+                    ))
+                  ) : (
+                    <span class="sample-empty">—</span>
+                  )}
+                  {(missing || noResult) && (
+                    <i class="sample-note">
+                      {missing ? "(To be implemented)" : "(Regenerate)"}
+                    </i>
+                  )}
+                </p>
+              </div>
+            )
+          })}
+        </section>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .sample-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-stone);
+    margin: 0 0 1.5rem;
+  }
+  .sample-columns {
+    column-count: 2;
+    column-gap: 3rem;
+  }
+  @media (max-width: 900px) {
+    .sample-columns {
+      column-count: 1;
+    }
+  }
+  .lang-block {
+    break-inside: avoid;
+    margin: 0 0 1.75rem;
+  }
+  .lang-block h3 {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    margin: 0 0 0.35rem;
+    color: var(--color-ink);
+  }
+  .sample-entry {
+    margin: 0 0 0.75rem;
+    break-inside: avoid;
+  }
+  .sample-system {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
+    color: var(--color-stone);
+  }
+  .sample-descriptor {
+    color: var(--color-brand-deep);
+  }
+  .sample-maplink {
+    margin-left: 0.5rem;
+    color: var(--color-stone);
+    text-decoration: none;
+  }
+  .sample-maplink:hover {
+    color: var(--color-brand-deep);
+    text-decoration: underline;
+  }
+  .sample-line {
+    margin: 0.15rem 0 0;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+  .sample-source {
+    font-family: var(--font-display);
+  }
+  .sample-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-stone-light);
+    margin: 0 0.3rem;
+  }
+  .sample-result {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--color-brand-deep);
+  }
+  .sample-gloss {
+    font-size: 0.875rem;
+    color: var(--color-stone);
+    margin-left: 0.25rem;
+  }
+  .sample-sep {
+    color: var(--color-stone-light);
+  }
+  .sample-empty {
+    color: var(--color-stone-light);
+  }
+  .sample-note {
+    margin-left: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--color-stone);
+  }
+</style>

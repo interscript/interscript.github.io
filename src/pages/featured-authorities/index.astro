@@ -1,0 +1,170 @@
+---
+import Base from "../../layouts/Base.astro"
+import alalc from "../../data/samples/alalc.json" with { type: "json" }
+import bgnpcgn from "../../data/samples/bgnpcgn.json" with { type: "json" }
+import din from "../../data/samples/din.json" with { type: "json" }
+import icao from "../../data/samples/icao.json" with { type: "json" }
+import iso from "../../data/samples/iso.json" with { type: "json" }
+import odni from "../../data/samples/odni.json" with { type: "json" }
+import ogc11122 from "../../data/samples/ogc11122.json" with { type: "json" }
+import un from "../../data/samples/un.json" with { type: "json" }
+
+const featured = [
+  {
+    slug: "alalc",
+    label: "ALA-LC",
+    title: "ALA-LC Romanization Tables",
+    blurb:
+      "Library of Congress and American Library Association tables used in bibliographic data worldwide.",
+    samples: alalc,
+  },
+  {
+    slug: "bgnpcgn",
+    label: "BGN/PCGN",
+    title: "BGN/PCGN Romanization systems",
+    blurb:
+      "The joint U.S. Board on Geographic Names / Permanent Committee on Geographical Names systems.",
+    samples: bgnpcgn,
+  },
+  {
+    slug: "din",
+    label: "DIN",
+    title: "DIN Romanization systems",
+    blurb: "German national standards for transliterating non-Latin scripts.",
+    samples: din,
+  },
+  {
+    slug: "icao",
+    label: "ICAO",
+    title: "ICAO MRTD transliteration systems",
+    blurb: "Doc 9303 machine-readable travel document transliteration rules.",
+    samples: icao,
+  },
+  {
+    slug: "iso",
+    label: "ISO",
+    title: "ISO written language conversion systems",
+    blurb: "ISO/TC 46 written-language conversion standards.",
+    samples: iso,
+  },
+  {
+    slug: "odni",
+    label: "ODNI",
+    title: "ODNI Foreign Language Transliteration Standards",
+    blurb: "ICS 630-01 transliteration standards used across the U.S. intelligence community.",
+    samples: odni,
+  },
+  {
+    slug: "ogc11122",
+    label: "OGC 11-122r1",
+    title: "OGC Web Feature Service transliteration systems",
+    blurb: "Annex E transliteration domains from the OGC Gazetteer Service best practice.",
+    samples: ogc11122,
+  },
+  {
+    slug: "un",
+    label: "UN",
+    title: "United Nations official Romanization systems",
+    blurb: "UNGEGN Working Group on Romanization Systems recommended systems.",
+    samples: un,
+  },
+].map((item) => ({
+  ...item,
+  languages: new Set((item.samples as any[]).map((s) => s.lang)).size,
+  entries: (item.samples as any[]).length,
+}))
+---
+
+<Base
+  title="Featured authorities — Interscript"
+  description="Curated per-language sample tables for ALA-LC, BGN/PCGN, DIN, ICAO, ISO, ODNI, OGC, and UN romanization systems."
+>
+  <article class="featured-index">
+    <div class="container">
+      <header class="page-hero">
+        <p class="eyebrow eyebrow-accent">Featured authorities</p>
+        <h1>Curated sample tables.</h1>
+        <p class="page-deck">
+          Hand-curated per-language examples for the major romanization authorities, with each
+          source sample shown beside its transliteration. For the full catalogues, see
+          <a href="/authorities">the authorities index</a>.
+        </p>
+      </header>
+
+      <ul class="featured-grid">
+        {
+          featured.map((item) => (
+            <li>
+              <a href={`/featured-authorities/${item.slug}`} class="featured-card">
+                <span class="featured-label">{item.label}</span>
+                <span class="featured-title">{item.title}</span>
+                <span class="featured-blurb">{item.blurb}</span>
+                <span class="featured-meta">
+                  {item.languages} languages · {item.entries} entries →
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .featured-index {
+    padding-block: 2rem 6rem;
+  }
+  .page-deck a {
+    color: var(--color-brand-deep);
+  }
+  .featured-grid {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .featured-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-vellum);
+    text-decoration: none;
+    color: var(--color-ink);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .featured-card:hover {
+    border-color: var(--color-brand);
+  }
+  .featured-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-brand-deep);
+  }
+  .featured-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .featured-blurb {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-stone);
+    flex: 1;
+  }
+  .featured-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-stone);
+    margin-top: 0.5rem;
+  }
+</style>

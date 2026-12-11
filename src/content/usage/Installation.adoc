@@ -1,0 +1,26 @@
+= Installation
+
+== Prerequisites
+
+Interscript depends on Ruby. Once you manage to install Ruby, it's easy.
+
+[source,sh]
+----
+gem install interscript
+----
+
+You can also download a local copy of this Git repository, eg. for development
+purposes:
+
+[source,sh]
+----
+git clone https://github.com/interscript/interscript.git
+cd interscript
+bundle install
+----
+
+=== Additional prerequisites for Thai systems
+
+If you want to transliterate Thai systems, you will need to install some additional
+requirements. Please consult the https://www.interscript.org/docs/Usage_with_Secryst[Usage with Secryst]
+guide on this site.
