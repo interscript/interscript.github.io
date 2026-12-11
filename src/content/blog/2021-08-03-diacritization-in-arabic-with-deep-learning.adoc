@@ -140,7 +140,7 @@ However, we need to be able to:
 .. Convert PyTorch model –> ONNX model;
 .. Load ONNX model from Ruby;
 .. Convert Ruby –> Javascript (as documented in our
-link:/blog/WebAssembly_and_advanced_regular_expressions_with_Opal[post about Opal])
+link:/blog/2021-06-26-webassembly-and-advanced-regular-expressions-with-opal[post about Opal])
 
 * maintain the size of the model under 200MB; and
 
