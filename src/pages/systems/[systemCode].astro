@@ -1,0 +1,20 @@
+---
+/**
+ * Legacy /systems/<code> routes → /maps/<code>.
+ *
+ * The pre-migration site exposed every transliteration system at
+ * /systems/<code> (and the index at /systems). The Astro rebuild renamed
+ * the family to /maps; these prerendered stubs preserve the old URLs with
+ * a permanent redirect.
+ */
+import catalogue from "../../data/maps-catalogue.json" with { type: "json" }
+
+export function getStaticPaths() {
+  return Object.keys(catalogue).map((systemCode) => ({
+    params: { systemCode },
+  }))
+}
+
+const { systemCode } = Astro.params
+return Astro.redirect(`/maps/${systemCode}`, 301)
+---
