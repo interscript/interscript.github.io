@@ -9,7 +9,7 @@ http://calconnect.gitlab.io/tc-localization/csd-transcription-systems[ISO/CC 242
 
 == File structure
 
-The file structure is described in link:Interscript_Map_Format.adoc[Interscript Map Format documentation]
+The file structure is described in link:/docs/Interscript_Map_Format[Interscript Map Format documentation]
 
 == Testing transliteration systems
 

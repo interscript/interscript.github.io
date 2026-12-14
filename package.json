@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/emit-newsml.mjs",
+    "check:conformance": "node scripts/site-conformance-check.mjs --site-dir dist/client --origin https://www.interscript.org",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
@@ -25,6 +26,7 @@
   "dependencies": {
     "@asciidoctor/core": "^4.0.6",
     "@astrojs/node": "^11.1.4",
+    "@astrojs/sitemap": "^3.7.8",
     "@astrojs/vue": "^7.0.3",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",

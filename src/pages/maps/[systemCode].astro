@@ -144,13 +144,30 @@ const pageDesc =
         {data.description && <p class="map-description">{data.description}</p>}
 
         {
-          data.url && (
-            <p class="source-link">
-              <a href={data.url} rel="noreferrer">
-                View the authority document →
-              </a>
-            </p>
-          )
+          (() => {
+            const sourceUrls = data.url
+              ? data.url
+                  .split(/\s+/)
+                  .map((s: string) => s.trim())
+                  .filter((s: string) => /^https?:\/\//i.test(s))
+              : []
+            return (
+              sourceUrls.length > 0 && (
+                <p class="source-link">
+                  {sourceUrls.map((u: string, i: number) => (
+                    <>
+                      {i > 0 && " · "}
+                      <a href={u} rel="noreferrer">
+                        {sourceUrls.length === 1
+                          ? "View the authority document →"
+                          : `Authority document ${i + 1} →`}
+                      </a>
+                    </>
+                  ))}
+                </p>
+              )
+            )
+          })()
         }
       </header>
 
