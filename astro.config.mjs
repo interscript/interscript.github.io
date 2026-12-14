@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config"
 import vue from "@astrojs/vue"
+import sitemap from "@astrojs/sitemap"
 import tailwindcss from "@tailwindcss/vite"
 import node from "@astrojs/node"
 
@@ -15,7 +16,7 @@ export default defineConfig({
   compressHTML: true,
   output: "static",
   adapter: node({ mode: "standalone" }),
-  integrations: [vue()],
+  integrations: [vue(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
     // interscript-ts ships ml/session/*-web.js with undeclared

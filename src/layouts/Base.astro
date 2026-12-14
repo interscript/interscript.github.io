@@ -111,6 +111,7 @@ const drawerGroups: Array<{ label: string; links: NavLink[] }> = [
 
 const currentYear = new Date().getFullYear()
 const currentPath = Astro.url.pathname
+const is404 = currentPath === "/404" || currentPath === "/404/" || currentPath === "/404.html"
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL("/og-card.png", Astro.site)
 
@@ -140,12 +141,12 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
     <meta name="msapplication-config" content="/browserconfig.xml" />
     <meta name="msapplication-TileColor" content="#da532c" />
     <meta name="theme-color" content="#0e1620" />
-    <link rel="canonical" href={canonical} />
+    {!is404 && <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content="Interscript" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
+    {!is404 && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -341,6 +342,8 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
                 >
               </li>
               <li><a href="/about">About &amp; funding</a></li>
+              <li><a href="/privacy">Privacy policy</a></li>
+              <li><a href="/terms">Terms of use</a></li>
             </ul>
           </div>
         </nav>
@@ -348,7 +351,7 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
 
       <div class="container footer-base">
         <p class="footer-legal">
-          © {currentYear} Ribose Inc. · BSD-2-Clause
+          An open source project of <a href="https://www.ribose.com" rel="noreferrer">Ribose</a> · © {currentYear} Ribose Inc. · BSD-2-Clause · Content: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
         </p>
       </div>
     </footer>

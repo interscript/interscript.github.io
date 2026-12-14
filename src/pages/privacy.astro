@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro"
+---
+
+<Base
+  title="Privacy Policy — Interscript"
+  description="Privacy policy for interscript.org, an open-source project of Ribose."
+>
+  <div class="container">
+    <header class="page-hero">
+      <p class="eyebrow eyebrow-accent">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="page-deck">
+        How interscript.org handles requests, browser storage, and personal data.
+      </p>
+    </header>
+
+    <div class="prose">
+      <section>
+        <h2>Overview</h2>
+        <p>
+          Interscript (<code>www.interscript.org</code>) is an open-source project maintained by
+          Ribose Inc. Most tools on this site — including live transliteration, batch conversion,
+          script detection, and diff comparison — run directly in your browser using client-side
+          JavaScript and WebAssembly.
+        </p>
+      </section>
+
+      <section>
+        <h2>Data we collect</h2>
+        <p>
+          We do not require user accounts, and we do not run third-party advertising trackers or
+          behavioural analytics cookies on interscript.org.
+        </p>
+        <ul>
+          <li>
+            <strong>Browser storage</strong> — The site stores your light/dark theme preference
+            (<code>isx-theme</code>) in <code>localStorage</code> and registers a service worker for
+            offline access. This data never leaves your device.
+          </li>
+          <li>
+            <strong>Server logs</strong> — Standard web hosting infrastructure (such as GitHub Pages
+            and API endpoints) may temporarily log IP addresses, user-agent strings, and request
+            timestamps for operational security and abuse prevention.
+          </li>
+          <li>
+            <strong>API requests</strong> — Text submitted to the optional server-side
+            transliteration endpoints is processed in memory to return the transliterated result and
+            is not retained as user content.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>External links</h2>
+        <p>
+          Pages on interscript.org link to external resources such as GitHub, RubyGems, npm, and
+          authority standards bodies. Those external sites operate under their own privacy policies.
+        </p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>
+          For privacy questions or requests, please contact Ribose Inc. via <a
+            href="https://www.ribose.com"
+            rel="noreferrer">ribose.com</a
+          > or open an issue on <a href="https://github.com/interscript" rel="noreferrer">GitHub</a
+          >.
+        </p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .container {
+    padding-bottom: 2rem;
+  }
+</style>
