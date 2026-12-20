@@ -155,9 +155,10 @@ const partners: Partner[] = [
         <h2>History</h2>
         <p>
           Interscript was started at Ribose in 2019 as a Ruby library and has since grown to include
-          TypeScript and Python engines, a public reference site, and an optional phonological layer
-          — <a href="/docs/phonological-layer">interscript-ml</a> (the contract and model zoo) run by
-          the <a href="https://www.secryst.org">secryst</a> crystal family (Ruby · Python · TypeScript).
+          TypeScript, Rust and Python engines sharing one core, a public reference site, and an
+          optional phonological layer — <a href="https://github.com/interscript/interscript-models"
+            >interscript-models</a
+          > (the contract and model zoo: <code>models.yaml</code>, IMF v1, and the golden sets).
           The map corpus now covers 457 systems.
         </p>
       </section>
@@ -165,30 +166,31 @@ const partners: Partner[] = [
       <section>
         <h2>The ecosystem</h2>
         <p>
-          Interscript is deliberately layered. The core is deterministic maps and engines. When a
-          map needs undiacritized text vocalized first, it dispatches to an optional crystal:
+          Interscript is deliberately layered: deterministic maps over one shared engine, and a
+          neural layer (vocalization, G2P) on top — one repository per runtime:
         </p>
         <ul>
           <li>
-            <strong>Maps + engines</strong> — <code>interscript-ruby</code>, <code
-              >interscript-ts</code
-            >, <code>interscript-py</code> — pure deterministic conversion.
+            <strong>Runtimes</strong> — <a
+              href="https://github.com/interscript/interscript-ruby">interscript-ruby</a
+            > (Ruby), <a href="https://github.com/interscript/interscript-rs">interscript-rs</a> (Rust
+            — the core engine crate), <a
+              href="https://github.com/interscript/interscript-py">interscript-py</a
+            > (Python) and <a href="https://github.com/interscript/interscript-ts">interscript-ts</a
+            > (TypeScript). All four run the same Rust core — linked natively or as WebAssembly.
+          </li>
+          <li>
+            <strong>Maps</strong> — <a href="https://github.com/interscript/maps">maps</a> — the
+            authority-backed ISC map corpus.
           </li>
           <li>
             <strong>Contract + zoo</strong> — <a
-              href="https://github.com/interscript/interscript-ml">interscript-ml</a
+              href="https://github.com/interscript/interscript-models">interscript-models</a
             > — the <code>models.yaml</code> index, IMF&nbsp;v1 model format, and golden sets.
           </li>
           <li>
-            <strong>Crystals</strong> — <a href="https://www.secryst.org">secryst</a> (<code
-              >gem install secryst</code
-            > · <code>pip install secryst</code> · <code>npm install interscript</code>) — local ONNX
-            inference implementing the contract. A crystal has no interscript dependency; an engine
-            without a crystal simply cannot execute maps that declare a vocalization step.
-          </li>
-          <li>
             <strong>Training</strong> — <a
-              href="https://github.com/interscript/interscript-ml-train">interscript-ml-train</a
+              href="https://github.com/interscript/interscript-train">interscript-train</a
             > — teachers whose students enter the zoo.
           </li>
         </ul>

@@ -1,9 +1,10 @@
 = Libraries
 
-Interscript ships as libraries for three languages, a command-line
-tool, and a web API. All of them run the same transliteration systems
-and the same neural models, and all model artifacts are
-checksum-verified when they load.
+Interscript ships as libraries for four languages — TypeScript, Rust,
+Python and Ruby — a command-line tool, and a web API. All of them run
+the same transliteration engine (the Rust core, native or as
+WebAssembly) over the same systems and the same neural models, and all
+model artifacts are checksum-verified when they load.
 
 == TypeScript (Node and browsers)
 
@@ -35,11 +36,11 @@ const model = await imf.IMFModel.fromZipBytes(resolved.bytes)
 const vocalized = await model.translate("السلام عليكم")
 ```
 
-All four language runtimes execute the same canonical grammar: the
- ISC grammar has a single normative source (the parsanol `.parg`
- file, checksum-pinned), and the TypeScript and Python parsers are
- generated from it — verified structurally identical across the whole
- 458-file corpus on every change.
+All four language runtimes execute the same engine: the `interscript`
+Rust core — linked natively in Rust, through native extensions in Ruby
+(magnus) and Python (PyO3), and as WebAssembly in TypeScript — parses
+the one canonical parsanol grammar and runs the same semantics, so the
+same input produces the same bytes from every runtime.
 
 == Rust (crates.io)
 
@@ -69,17 +70,26 @@ sweeps, the golden capture, and IMF model inference).
 Install:
 
 ```
-pip install secryst
+pip install interscript
 ```
 
-Load a model and run it:
+NOTE: 0.3.0 is not on PyPI yet — the trusted publisher is being
+re-registered to the package's repository. Until then install a wheel
+from the
+https://github.com/interscript/interscript-py/releases/tag/v0.3.0[v0.3.0 release]
+(the PyPI name resolves to the old 0.1.0).
+
+Transliterate:
 
 ```python
-from secryst import Model
+import interscript
 
-model = Model.load("ara-diac-small-2.1-int8")
-print(model.translate("قوله فحكمها في الوفاة"))
+interscript.add_load_path("maps/maps")
+interscript.transliterate("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")
 ```
+
+The package runs the Rust core through a native PyO3 extension, with
+the same engine embedded through wasmtime as its fallback.
 
 == Ruby
 
@@ -90,7 +100,8 @@ gem install interscript
 ```
 
 Transliterate (deterministic maps), optionally with a language
-selection for maps that declare languages:
+selection for maps that declare languages. The default engine is the
+native extension over the same Rust core:
 
 ```ruby
 require "interscript"
@@ -144,6 +155,6 @@ server.
 The model catalog with measured quality numbers for every artifact is
 on the link:/ml[neural layer page]. The machine-readable index that the
 libraries resolve against is
-https://github.com/interscript/interscript-ml/blob/main/models.yaml[models.yaml]
-in the https://github.com/interscript/interscript-ml[interscript-ml]
+https://github.com/interscript/interscript-models/blob/main/models.yaml[models.yaml]
+in the https://github.com/interscript/interscript-models[interscript-models]
 repository.

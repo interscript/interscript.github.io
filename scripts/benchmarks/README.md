@@ -18,7 +18,7 @@ the engines under test are the actual runtime trees, not npm installs:
 | interscript-rs   | `../interscript-rs`     | release build: `cargo build --release`                                                                                    |
 | interscript-ts   | `../interscript-ts`     | built dist: `npm ci && npm run build`                                                                                     |
 | interscript-ruby | `../interscript-ruby`   | lib tree (run with `ruby -I <tree>/lib`)                                                                                  |
-| py engine        | `../interscript-py`     | a checkout of `interscript-py` (the wasm engine, its default since interscript-py#63); the `python3` that runs the legs needs `pip install "wasmtime>=25,<52"` 
+| py engine        | `../interscript-py`     | a checkout of `interscript-py` (the package source at `<tree>/src`; the legs drive its wasm engine explicitly); the `python3` that runs the legs needs `pip install "wasmtime>=25,<52"` 
 
 Every location can be overridden with `INTERSCRIPT_MAPS`,
 `INTERSCRIPT_RS`, `INTERSCRIPT_TS`, `INTERSCRIPT_RUBY`, and
@@ -28,11 +28,11 @@ test requires a specific toolchain (the interscript-ruby CI matrix
 covers 3.3 and 3.4 — run the ruby legs on a covered version; the
 machine profile in the generated data records which binary ran).
 
-> The py legs run the package's shipped engine: the wasm core embedded
-> in `interscript-py` (the default since interscript-py#63; the host
-> regexp executor it replaced is removed). The interpreter that runs
-> them needs the `wasmtime` package. The generated data records the
-> exact tree and commit for every runtime.
+> The py legs run the package's shipped wasm engine (`interscript.wasm.WasmEngine`
+> embedded in `interscript-py` — the fallback engine since interscript-py 0.3.0,
+> when the native PyO3 extension became the default; the host regexp executor
+> is removed). The interpreter that runs them needs the `wasmtime` package.
+> The generated data records the exact tree and commit for every runtime.
 
 Note on rs's engine dependency: the rs checkout takes `parsanol` from
 crates.io (1.5.6 at the time of writing); the build is a plain

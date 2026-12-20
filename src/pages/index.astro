@@ -136,8 +136,9 @@ for (const code of systemCodes) {
             <h3>One format, every engine</h3>
           </header>
           <p class="step-deck">
-            The same human-readable ISC text is parsed by the Ruby gem, interscript-ts, and the
-            browser — no intermediate compilation, no format drift between runtimes.
+            The same human-readable ISC text is parsed by the Ruby gem, the Rust crate, the Python
+            package, interscript-ts, and the browser — one shared engine, no intermediate
+            compilation, no format drift between runtimes.
           </p>
           <pre><code set:html={`stage main {
   run map.cyrllatn.stage.main
@@ -153,8 +154,8 @@ for (const code of systemCodes) {
             <h3>Run anywhere</h3>
           </header>
           <p class="step-deck">
-            Ruby gem, TypeScript package, and in-browser widget — all parse the same ISC maps and
-            produce the same bytes for the same input.
+            Ruby, Rust, Python, TypeScript, and the in-browser widget — all run the same engine on
+            the same ISC maps and produce the same bytes for the same input.
           </p>
           <pre><code set:html={`Interscript.transliterate(
   "bgnpcgn-ukr-Cyrl-Latn-2019",
