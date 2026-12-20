@@ -1,8 +1,9 @@
 ---
 // Playground: the full two-layer stack in the browser — pick any
-// authority system, optionally vocalize Arabic through the neural
-// layer first, transliterate off-main-thread, share the state by URL,
-// and copy the exact TS that does the same thing.
+// authority system, optionally vocalize through the neural layer
+// first (Arabic, Hebrew, Urdu, Persian — the shipped suite), 
+// transliterate off-main-thread, share the state by URL, and copy
+// the exact TS that does the same thing.
 import Base from "../layouts/Base.astro"
 import catalogue from "../data/maps-catalogue.json" with { type: "json" }
 
@@ -34,11 +35,16 @@ const systemCount = systems.length
         <label for="input">Input</label>
         <textarea id="input" rows="5" dir="auto">Антон Павлович Чехов</textarea>
 
-        <label for="vocalize">Neural vocalization (Arabic input)</label>
+        <label for="vocalize">Neural vocalization (optional)</label>
         <select id="vocalize">
           <option value="">Off — deterministic maps only</option>
-          <option value="ara-diac-layerdrop-1.0-int4">Arabic lite (int4, 95 MB, downloads once)</option>
-          <option value="ara-diac-small-2.1-int8">Arabic 2.1 (int8, 264 MB, downloads once)</option>
+          <option value="ara-vocalized-layerdrop-1.0-int4">Arabic lite (int4, 145 MB, downloads once)</option>
+          <option value="ara-vocalized-small-2.1-int8">Arabic 2.1 (int8, 268 MB)</option>
+          <option value="urd-vocalized-2.1">Urdu 2.1 (int8, 261 MB)</option>
+          <option value="heb-vocalized-plane-3.0">Hebrew plane 3.0 (int8, 416 MB)</option>
+          <option value="fas-vocalized-base-1.0">Persian (int8, 1.7 GB)</option>
+          <option value="multi-vocalized-base-1.0">Hebrew + Urdu joint — he fold (int8, 1.7 GB)</option>
+          <option value="multi-vocalized-base-1.0-ur">Hebrew + Urdu joint — ur fold (int8, 1.7 GB)</option>
         </select>
 
         <label for="filter">System</label>
@@ -124,9 +130,16 @@ const systemCount = systems.length
 
 <script>
   import { createWorkerClient } from "../scripts/worker-client"
-  import { imf } from "interscript/ml"
+  import { imf, PlaneModel } from "interscript/ml"
 
-  const ASSET_INDEX = "https://api.interscript.org/v1/assets/index-v5/models-index.yaml"
+  // plane-kind models (per-character class decode) need PlaneModel;
+  // everything else is an IMF v1 seq2seq model. The index is the
+  // package's default (index-v20, sidecar-verified), not a pinned asset.
+  const PLANE_MODELS = new Set(["heb-vocalized-plane-3.0"])
+  type VocalModel = {
+    translate?(t: string, m?: number): Promise<string>
+    transform?(t: string): Promise<string>
+  }
 
   // System list is trimmed at build time and injected on #playground
   // (see frontmatter) — importing the catalogue here would bundle it.
@@ -139,7 +152,7 @@ const systemCount = systems.length
 
   const $ = (id: string) => document.getElementById(id)!
   const worker = createWorkerClient()
-  let mlModel: { translate(t: string, m?: number): Promise<string> } | null = null
+  let mlModel: VocalModel | null = null
   let mlModelId = ""
 
   const systemSelect = $("system") as HTMLSelectElement
@@ -182,6 +195,9 @@ const systemCount = systems.length
     if (!voc) {
       return `import { transliterateAsync } from "interscript"\n\nconst out = await transliterateAsync(\n  "${code}",\n  "…",\n)`
     }
+    if (PLANE_MODELS.has(voc)) {
+      return `import { transliterateAsync } from "interscript"\nimport { imf, PlaneModel } from "interscript/ml"\n\nconst resolved = await imf.resolve("${voc}")\nconst model = await PlaneModel.fromZip(resolved.bytes)\nconst vocalized = await model.transform("…")\nconst out = await transliterateAsync(\n  "${code}",\n  vocalized,\n)`
+    }
     return `import { transliterateAsync } from "interscript"\nimport { imf } from "interscript/ml"\n\nconst resolved = await imf.resolve("${voc}")\nconst model = await imf.IMFModel.fromZipBytes(resolved.bytes)\nconst vocalized = await model.translate("…")\nconst out = await transliterateAsync(\n  "${code}",\n  vocalized,\n)`
   }
   $("snippet").textContent = snippetText()
@@ -199,19 +215,16 @@ const systemCount = systems.length
   async function ensureModel(id: string) {
     if (mlModel && mlModelId === id) return mlModel
     const status = $("status")
-    const wanted = [id]
-    const models: Record<string, Awaited<ReturnType<typeof imf.IMFModel.fromZipBytes>>> = {}
-    for (const wantedId of wanted) {
-      status.hidden = false
-      status.textContent = `Downloading ${wantedId} (once per browser)…`
-      const resolved = await imf.resolve(wantedId, ASSET_INDEX, {
-        onProgress: (f: number, b: number) => {
-          status.textContent = `${wantedId}: ${(b / 1e6).toFixed(0)} MB (${Math.round(f * 100)}%)`
-        },
-      })
-      models[wantedId] = await imf.IMFModel.fromZipBytes(resolved.bytes)
-    }
-    mlModel = models[id] as unknown as { translate(t: string, m?: number): Promise<string> }
+    status.hidden = false
+    status.textContent = `Downloading ${id} (once per browser)…`
+    const resolved = await imf.resolve(id, undefined, {
+      onProgress: (f: number, b: number) => {
+        status.textContent = `${id}: ${(b / 1e6).toFixed(0)} MB (${Math.round(f * 100)}%)`
+      },
+    })
+    mlModel = PLANE_MODELS.has(id)
+      ? await PlaneModel.fromZip(resolved.bytes)
+      : await imf.IMFModel.fromZipBytes(resolved.bytes)
     mlModelId = id
     status.hidden = true
     return mlModel
@@ -230,7 +243,7 @@ const systemCount = systems.length
       if (modelId) {
         const model = await ensureModel(modelId)
         text = imf.normalizeArabicInput(text)
-        text = await model.translate(text, 2048)
+        text = model.transform ? await model.transform(text) : await model.translate!(text, 2048)
         voc.hidden = false
         voc.textContent = text
       }
