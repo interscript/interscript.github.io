@@ -553,12 +553,11 @@ async function main() {
         path: SIBLINGS.ruby,
       },
       py: {
-        repo: "interscript/interscript-ruby (py ISC engine tree)",
-        ref: "wo17/py-override-placement",
+        repo: "interscript/interscript-py",
+        ref: "main",
         sha: headSha(SIBLINGS.py),
         version: versions.py,
         path: SIBLINGS.py,
-        note: "the py ISC engine ships on this unmerged branch of the interscript-ruby repo; interscript-py main still carries the legacy .imp engine and cannot run the ISC corpus",
       },
     },
     corpus: {
