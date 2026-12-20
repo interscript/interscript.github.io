@@ -19,9 +19,10 @@ const docs = renderAsciiDocDir("src/content/docs")
     <section class="quickstart">
       <h2>Getting started</h2>
       <p>
-        Interscript runs in Ruby, TypeScript, and Python. All consume the
-        same authority-backed maps. An optional <a href="/docs/isc-language">the ISC language reference</a> (secryst crystals + the interscript-ml contract) recovers vowels
-        and phonemes when a map needs vocalized input.
+        Interscript runs in Ruby, Rust, TypeScript, and Python — one shared engine over the same
+        authority-backed maps. The optional phonological layer (the <a
+          href="https://github.com/interscript/interscript-models">interscript-models</a
+        > contract) recovers vowels and phonemes when a map needs vocalized input.
       </p>
       <div class="runtime-tiles">
         <div class="tile card">
@@ -40,13 +41,13 @@ transliterate("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")
         </div>
         <div class="tile card">
           <h3>Python</h3>
-          <pre><code>pip install secryst</code></pre>
+          <pre><code>pip install interscript</code></pre>
           <a href="/docs/Libraries">All libraries →</a>
         </div>
         <div class="tile card">
           <h3>Neural models</h3>
-          <pre><code>gem install secryst
-# or: pip install secryst</code></pre>
+          <pre><code># Ruby: require "interscript/ml"
+# Python: import interscript.ml</code></pre>
           <a href="/docs/phonological-layer">How vocalization fits →</a>
         </div>
       </div>

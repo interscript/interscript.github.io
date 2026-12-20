@@ -275,7 +275,6 @@ const firstBaselines = [
           })}
         </tbody>
       </table>
-      {headOf("py").note && <p class="fine-print">{headOf("py").note}</p>}
 
       <p class="fine-print">
         Machine: {d.machine.cpuModel}, {d.machine.cores} cores, {d.machine.memoryGb} GB,{" "}
@@ -765,9 +764,8 @@ const firstBaselines = [
           The scripts require sibling checkouts of the benchmarked trees — the map corpus (
           <code>maps</code>), <code>interscript-rs</code> (with a release build:{" "}
           <code>cargo build --release</code>), <code>interscript-ts</code> (with a built{" "}
-          <code>dist/</code>), <code>interscript-ruby</code>, and the py ISC engine tree (the{" "}
-          <code>wo17/py-override-placement</code> branch of the interscript-ruby repo, whose Python
-          package lives at <code>interscript-py/</code> inside it). Override any location with the{" "}
+          <code>dist/</code>), <code>interscript-ruby</code>, and <code>interscript-py</code>.
+          Override any location with the{" "}
           <code>INTERSCRIPT_MAPS</code>, <code>INTERSCRIPT_RS</code>, <code>INTERSCRIPT_TS</code>,{" "}
           <code>INTERSCRIPT_RUBY</code>, and <code>INTERSCRIPT_PY</code> environment variables.
         </p>

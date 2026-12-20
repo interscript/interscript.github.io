@@ -10,11 +10,8 @@
  *   INTERSCRIPT_RS     interscript-rs checkout (release iscrs binary)
  *   INTERSCRIPT_TS     interscript-ts checkout (built dist/)
  *   INTERSCRIPT_RUBY   interscript-ruby checkout
- *   INTERSCRIPT_PY     interscript-py ISC-engine checkout
- *                      (the py/ISC line maintained inside the
- *                      interscript-ruby repo, branch
- *                      wo17/py-override-placement; its Python tree
- *                      sits at <checkout>/interscript-py)
+ *   INTERSCRIPT_PY     interscript-py checkout (the package's own repo;
+ *                      its Python tree sits at <checkout>/src)
  */
 
 import { execFileSync } from "node:child_process"
@@ -37,7 +34,7 @@ export const SIBLINGS = {
   rs: sibling("INTERSCRIPT_RS", "interscript-rs"),
   ts: sibling("INTERSCRIPT_TS", "interscript-ts"),
   ruby: sibling("INTERSCRIPT_RUBY", "interscript-ruby"),
-  py: sibling("INTERSCRIPT_PY", "interscript-py-isc"),
+  py: sibling("INTERSCRIPT_PY", "interscript-py"),
 }
 
 export const MAPS_DIR = (s) => resolve(s ?? SIBLINGS.maps, "maps")
@@ -46,7 +43,7 @@ export const GOLDEN_JSONL = () => resolve(SIBLINGS.rs, "tests", "golden", "isc-w
 export const RS_BINARY = () => resolve(SIBLINGS.rs, "target", "release", "iscrs")
 export const TS_DIST = () => resolve(SIBLINGS.ts, "dist")
 export const RUBY_LIB = () => resolve(SIBLINGS.ruby, "lib")
-export const PY_SRC = () => resolve(SIBLINGS.py, "interscript-py", "src")
+export const PY_SRC = () => resolve(SIBLINGS.py, "src")
 export const FIXTURE = resolve(HERE, "fixtures", "input-set.jsonl")
 /**
  * The ruby binary for the ruby legs. Defaults to `ruby`; override when
@@ -116,7 +113,7 @@ export function runtimeVersions() {
       /VERSION = "(.+)"$/,
     ),
     py: firstFileLine(
-      resolve(SIBLINGS.py, "interscript-py", "pyproject.toml"),
+      resolve(SIBLINGS.py, "pyproject.toml"),
       /^version = "(.+)"$/m,
     ),
   }

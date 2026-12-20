@@ -37,7 +37,8 @@ def rss_kb() -> int:
     return int(out.strip() or 0)
 
 
-from interscript.wasm import MapLoader, WasmEngine  # noqa: E402
+from interscript.loader import MapLoader  # noqa: E402
+from interscript.wasm import WasmEngine  # noqa: E402
 
 d = Path(maps_dir)
 libd = Path(libs_dir)
