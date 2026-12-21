@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from "node:fs"
 import { join, resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
-import yaml from "js-yaml"
+import { load as yamlLoad } from "js-yaml"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, "..")
@@ -28,8 +28,9 @@ function humanSize(bytes) {
 
 function releaseTag(entry, id) {
   const first = (entry.parts || [])[0]
-  if (first && first.url) {
-    const m = first.url.match(/releases\/download\/([^/]+)\//)
+  const urls = [entry.url, first && first.url].filter(Boolean)
+  for (const u of urls) {
+    const m = u.match(/releases\/download\/([^/]+)\//)
     if (m) return m[1]
   }
   const alias = (entry.aliases || [])[0]
@@ -37,7 +38,7 @@ function releaseTag(entry, id) {
 }
 
 function main() {
-  const registry = yaml.load(readFileSync(REGISTRY, "utf8"))
+  const registry = yamlLoad(readFileSync(REGISTRY, "utf8"))
   const out = {}
   for (const [id, e] of Object.entries(registry.models || {})) {
     const metrics = (e.metrics || []).map((m) => ({
