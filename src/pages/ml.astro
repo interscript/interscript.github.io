@@ -27,6 +27,9 @@ const metricLabel = (m: { name: string; value: number }) => {
     ur_cer_row_mean: "ur CER (fraction)",
     docs_cer_row_mean_clean: "clean-docs CER",
     docs_cer_row_mean_historical: "historical-docs CER",
+    poetry_cer_row_mean: "poetry CER (fraction)",
+    docs_cer_row_mean_informational: "docs CER (info)",
+    ganjoor_val_cer_row_mean: "ganjoor val CER",
   }
   return `${names[m.name] ?? m.name} ${m.value}`
 }
@@ -96,7 +99,8 @@ const modelCount = all.length
           browse the <a
           href="https://huggingface.co/collections/Interscript/secryst-phonological-layer-6ac3393f7ea49323314bb84b">Secryst
           phonological layer collection</a>. The vocalization family — the released Hebrew plane,
-          Urdu, and Persian models, plus the joint Hebrew + Urdu model — has its own page:{" "}
+          Urdu, and Persian models (including the poetry-register specialist), plus the joint
+          Hebrew + Urdu model — has its own page:{" "}
           <a href="/vocalization">the Interscript vocalization suite</a>.
         </p>
       </header>
@@ -518,21 +522,21 @@ await model.translate("فاسد العقیدہ")
         machine-checked byte-exactly by the runtimes' conformance harnesses.
       </p>
       <p class="env-note">
-        Version note: <code>index-v19</code> is the index of record, and all three runtimes have
-        their index-v19 pin merged — interscript-ts<a
-          href="https://github.com/interscript/interscript-ts/pull/169"
-          >#169</a
+        Version note: <code>index-v20</code> is the index of record, and all three runtimes have
+        their index-v20 pin merged — interscript-ts<a
+          href="https://github.com/interscript/interscript-ts/pull/176"
+          >#176</a
         >, interscript-ruby<a
-          href="https://github.com/interscript/interscript-ruby/pull/887"
-          >#887</a
+          href="https://github.com/interscript/interscript-ruby/pull/889"
+          >#889</a
         >, interscript-py<a
-          href="https://github.com/interscript/interscript-py/pull/60"
-          >#60</a
-        >. The pin is live in the published npm package (<code>interscript</code> 6.0.4) and
-        Ruby gem (<code>interscript</code> 3.8.4): both resolve <code>multi-vocalized-base-1.0</code>{" "}
-        and its <code>-ur</code> fold from index-v19 out of the box. The Python pin is on{" "}
+          href="https://github.com/interscript/interscript-py/pull/61"
+          >#61</a
+        >. The pin is live in the published npm package (<code>interscript</code> 6.1.0) and
+        Ruby gem (<code>interscript</code> 3.9.1): both resolve <code>multi-vocalized-base-1.0</code>{" "}
+        and its <code>-ur</code> fold from index-v20 out of the box. The Python pin is on{" "}
         <code>main</code> only — PyPI's latest release (0.1.0) predates it — so Python users
-        install from git or point <code>INTERSCRIPT_ML_INDEX</code> at the index-v19{" "}
+        install from git or point <code>INTERSCRIPT_ML_INDEX</code> at the index-v20{" "}
         <code>models-index.yaml</code> URL; all three runtimes read the variable at call time. The
         Rust runtime serves the map layer; neural inference ships in the TypeScript, Ruby, and
         Python runtimes.

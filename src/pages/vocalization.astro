@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro"
 
-// Facts verified 2026-12-02 against the primary sources, not memory:
+// Facts verified 2026-12-22 against the primary sources, not memory:
 // - releases heb-vocalized-plane-3.0 + urd-vocalized-2.0 + urd-vocalized-2.1
-//   (github.com/interscript/interscript-models)
-// - index-v19 models-index.yaml (release asset + sha256 sidecar) — the index of
-//   record: 42 models, 74 resolvable keys (the extra 32 are alias_for renames)
+//   + fas-vocalized-poetry-1.0 (github.com/interscript/interscript-models)
+// - index-v20 models-index.yaml (release asset + sha256 sidecar) — the index of
+//   record: 42 models, 74 resolvable keys (the extra 32 are alias_for renames);
+//   fas-vocalized-poetry-1.0 is in models.yaml main, rides the next index tag
 // - models#488 (SOTA-2027 Persian poetry vocalization campaign, owner-approved)
 // - urdu-dev#17 + urdu-dev#23-#26 (Clause 16(e) calibrated matched-split instrument)
 // - release fas-vocalized-base-1.0 + models.yaml entry (models#512) + frozen vectors
@@ -13,6 +14,10 @@ import Base from "../layouts/Base.astro"
 // - release multi-vocalized-base-1.0 (WO95) + ledger models#490/#495 + gate v2 of
 //   record (parity self-describing limit, models#515/#516/#517) + frozen vectors
 //   conformance/multi-vocalized-base-1.0-vectors.json (600 ur rows + 1,293 he windows)
+// - release fas-vocalized-poetry-1.0 (WO99) + models.yaml entry (models#546) +
+//   vectors conformance/fas-vocalized-poetry-1.0-vectors.json + ship record
+//   docs/RESULTS.md#wo99-fas-vocalized-poetry-10-ship-poetry-register-specialist-beside-the-crown-2026-12-22
+//   (models#545), verified 2026-12-22
 const models = [
   {
     id: "multi-vocalized-base-1.0",
@@ -27,7 +32,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0",
     hf: "https://huggingface.co/Interscript/multi-vocalized-base-1.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
   },
   {
     id: "fas-vocalized-base-1.0",
@@ -42,7 +47,22 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0",
     hf: "https://huggingface.co/Interscript/fas-vocalized-base-1.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
+  },
+  {
+    id: "fas-vocalized-poetry-1.0",
+    language: "Persian · poetry register",
+    pair: "Arab → Arab",
+    kind: "seq2seq (ByT5-base) · poetry-register specialist beside the crown",
+    result: "poetry CER 14.84%",
+    gate: "gate ≤ 15.1375% PASS · int8 parity cer_delta 0.0184pp on 600 samples · gate v2 teacher-forced agreement 1.0, confident flips 0",
+    method: "Ganjoor poetry-register SFT (run-101), crown lineage init",
+    artifact: "int8 · 1.65 GiB",
+    release:
+      "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-poetry-1.0",
+    hf: "https://huggingface.co/Interscript/fas-vocalized-poetry-1.0",
+    index:
+      "https://github.com/interscript/interscript-models/blob/main/models.yaml#L966",
   },
   {
     id: "heb-vocalized-plane-3.0",
@@ -57,7 +77,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/heb-vocalized-plane-3.0",
     hf: "https://huggingface.co/Interscript/heb-vocalized-plane-3.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
   },
   {
     id: "urd-vocalized-2.1",
@@ -72,7 +92,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.1",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.1",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
   },
   {
     id: "urd-vocalized-2.0",
@@ -87,7 +107,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.0",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v19",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
   },
 ]
 ---
@@ -123,10 +143,11 @@ const models = [
     <div class="container">
       <header class="section-head">
         <p class="eyebrow">The released models</p>
-        <h2>Three languages shipped, five gated models.</h2>
+        <h2>Three languages shipped, six gated models.</h2>
         <p class="section-deck">
-          All ids resolve against the models.yaml index — index-v19 is the index of record, and it
-          carries the Persian entry and both joint-model keys — are mirrored on{" "}
+          All ids resolve against the models.yaml index — index-v20 is the published index of
+          record (the poetry specialist's entry is in models.yaml and rides the next index tag) —
+          are mirrored on{" "}
           <a href="https://huggingface.co/Interscript">the Hugging Face Interscript org</a>, and
           carry BSD-3-Clause code and weights. Numbers below are quoted from the release records
           and the index — decode protocol included.
@@ -219,6 +240,22 @@ const models = [
         <code>multi-vocalized-base-1.0-ur</code> — WO37 whole-row greedy, faithful at int8 delta
         0.0348pp and 0.005 flips. Each fold is its own index key and its own 1.65&nbsp;GiB int8
         zip.
+      </p>
+      <p class="table-note">
+        Persian poetry: fas-vocalized-poetry-1.0 (WO99, run-101) is the poetry-register specialist
+        beside the crown fas-vocalized-base-1.0 — a ByT5-base initialized from the crown lineage
+        and trained on Ganjoor vocalized poetry (215,067 rows). On the pinned Ganjoor poetry eval
+        (3,497 verses, row-mean raw CER) it scores 14.84% against the pre-registered gate 15.1375%
+        (crown baseline 33.67%), while the crown stays the general model (clean docs 0.6527%;
+        the specialist reads 19.93% on the docs instrument, informational). The WO03 1% flip gate
+        failed (45/600 rows — the low-margin poetry signature) and was root-caused with gate v2:
+        teacher-forced single-step top-1 agreement torch vs fp32 ONNX 1.0 (0 of 38,872
+        positions), int8 0.994546 with every flip at a position whose fp32 margin is below p10
+        (confident flip rate 0.0), and int8 CER 15.4767pp ≤ 15.4951 + 3.5 — defect and quality
+        gates PASS. int8 parity cer_delta 0.0184pp on 600 samples (models<a
+          href="https://github.com/interscript/interscript-models/pull/545"
+          >#545</a
+        >).
       </p>
     </div>
   </section>
@@ -362,8 +399,8 @@ interscript.transliterate("urd-vocalized-2.0", "فاسد العقیدہ")
       </p>
       <p class="env-note">
         First use downloads the int8 artifact (397&nbsp;MiB for the Hebrew plane model,
-        249&nbsp;MiB for either Urdu model, 1.65&nbsp;GiB for either joint-model fold) and caches
-        it — point the cache at{" "}
+        249&nbsp;MiB for either Urdu model, 1.65&nbsp;GiB for a joint-model fold or the poetry
+        specialist) and caches it — point the cache at{" "}
         <code>INTERSCRIPT_ML_CACHE</code>; every later load re-verifies the sha256. Install lines,
         mirrors, and the REST endpoint <code>POST https://api.interscript.org/v1/infer</code> are
         documented in <a href="/ml#getting-started">Use the models</a> on{" "}
