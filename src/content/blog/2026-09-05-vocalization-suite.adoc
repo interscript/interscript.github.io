@@ -1,0 +1,122 @@
+= The vocalization suite: Hebrew, Urdu and Persian vocalization in your runtime
+Ronald Tse
+v1.0, 2026-09-05
+:doctype: book
+:docinfo:
+
+Vocalization is writing back in what a keyboard, a printing tradition or a
+scribe left out: the nikud of unpointed Hebrew, the marks of bare Urdu, the
+short vowels of Persian. No committee publishes these conversions, so they
+are learned — and they ship under the same discipline as the maps: a
+pre-registered error budget, a checksum-verified artifact, and byte-identical
+output from Ruby, Python and TypeScript.
+
+== The released models
+
+[cols="1,1,1,1"]
+|===
+|Model |Language |Measured |Artifact
+
+|`heb-vocalized-plane-3.0` |Hebrew |DER 6.6078 |int8 · 397 MiB
+|`urd-vocalized-2.1` |Urdu |CER 3.632% |int8 · 249 MiB
+|`urd-vocalized-2.0` |Urdu |CER 3.641% |int8 · 249 MiB
+|`fas-vocalized-base-1.0` |Persian |clean-docs CER 0.6527% |int8 · 1.65 GiB
+|`fas-vocalized-poetry-1.0` |Persian · poetry register |poetry CER 14.84% |int8 · 1.65 GiB
+|`multi-vocalized-base-1.0` |Hebrew + Urdu, joint |he DER 5.3075 · ur CER 3.604% |int8 · 1.65 GiB
+|===
+
+`multi-vocalized-base-1.0` is one trained weight set serving both languages —
+the language picked by a prefix sentinel folded into the exported encoder
+graph, and the same weights ride the release as two folds under two index
+keys: `multi-vocalized-base-1.0` for Hebrew and
+`multi-vocalized-base-1.0-ur` for Urdu. Both beat their per-language
+champions, with zero interference. Arabic vocalization models
+(`ara-vocalized-*`, including the 138 MiB
+`ara-vocalized-layerdrop-1.0-int4`) sit beside the suite in
+https://interscript.org/ml[the neural layer catalogue].
+
+== Vocalize, in three lines per runtime
+
+A model id resolves against the models index, downloads once, and is
+sha256-verified on every load — then it runs locally, no server involved:
+
+[source,bash]
+----
+npm install interscript          # TypeScript / JavaScript
+gem install interscript          # Ruby (onnxruntime loads lazily)
+pip install "interscript[ml]"    # Python
+----
+
+[source,typescript]
+----
+import { imf, PlaneModel } from "interscript/ml"
+
+const model = await PlaneModel.fromZip((await imf.resolve("heb-vocalized-plane-3.0")).bytes)
+await model.transform("ואם הזה, כשר")
+----
+
+[source,ruby]
+----
+require "interscript/ml"
+
+model = Interscript::ML::PlaneModel.from_zip(
+  File.binread(Interscript::ML::IMF.resolve("heb-vocalized-plane-3.0")))
+model.translate("ואם הזה, כשר")
+----
+
+[source,python]
+----
+import interscript
+
+interscript.transliterate("heb-vocalized-plane-3.0", "ואם הזה, כשר")
+----
+
+Seq2seq ids take the same call shape — `Interscript::ML::Translator.new(model_file:)`
+in Ruby, `Model.load(id)` in Python, `imf.IMFModel.load(id)` in TypeScript:
+
+[source,typescript]
+----
+import { imf } from "interscript/ml"
+
+const model = await imf.IMFModel.load("urd-vocalized-2.1")
+await model.translate("فاسد العقیدہ")
+----
+
+The worked outputs are frozen conformance vectors, run byte-exactly — and
+the same artifacts run in your browser at https://interscript.org/neural[the
+/neural demo], off the main thread, or through
+`POST https://api.interscript.org/v1/infer`.
+
+== What's behind the numbers
+
+Each release carries a pre-registered gate and the protocol it was scored
+under — greedy decoding on the shipped artifact, at the sizes printed above:
+
+* `heb-vocalized-plane-3.0` — curriculum weak→gold took the Hebrew plane
+lineage from DER 8.18 to 6.6078.
+* `urd-vocalized-2.1` — trained directly on human-verified gold labels (no
+teacher, no distillation); CER 3.632% against the 3.77% gate, ahead of both
+`urd-vocalized-1.0` (3.74%) and the distilled `urd-vocalized-2.0` (3.641%).
+* `fas-vocalized-base-1.0` — the Persian crown, clean-docs CER 0.6527%;
+  `fas-vocalized-poetry-1.0` — a poetry-register specialist trained on
+  Ganjoor vocalized verse: poetry CER 14.84% against a 15.1375% gate.
+* The joint Hebrew+Urdu model was gated on the same per-language test sets as
+  the champions it beats.
+
+"Clean-room" is measured, not claimed: the Urdu models pass the calibrated
+matched-split Clause 16(e) audit — `urd-vocalized-2.1` scores AUC 0.4816
+against chance 0.5, with zero violations on the verbatim probe.
+
+== Where to go
+
+* https://interscript.org/vocalization[The vocalization suite] — the family
+page: every gate, every method, every release link.
+* https://interscript.org/ml[The neural layer] — the full 43-model
+catalogue.
+* https://github.com/interscript/interscript-models[models on GitHub] —
+releases, the `models.yaml` index and the results ledger.
+* https://huggingface.co/Interscript[the Hugging Face mirror].
+
+BSD-3-Clause, code and weights. Data attribution: linguistic resources
+provided by the Center for Language Engineering (CLE) and the
+Al-Khawarizmi Institute of Computer Science (KICS), UET Lahore, Pakistan.

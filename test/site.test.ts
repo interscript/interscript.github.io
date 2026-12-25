@@ -21,6 +21,10 @@ function readAllCss(): string {
     .join("\n")
 }
 
+function isRedirectPage(file: string): boolean {
+  return readFileSync(file, "utf8").includes('http-equiv="refresh"')
+}
+
 function allBuiltHtmlFiles(): string[] {
   if (!existsSync(DIST)) return []
   const topLevel = readdirSync(DIST)
@@ -51,8 +55,11 @@ describe("site build", () => {
       "blog/index.html",
       "docs/index.html",
       "about/index.html",
-      "blog/2021-06-26-webassembly-and-advanced-regular-expressions-with-opal/index.html",
-      "blog/2022-04-04-transliteration-learned-from-transformers-and-graphs/index.html",
+      "blog/2026-12-21-one-engine-four-runtimes/index.html",
+      "blog/2026-08-24-neural-layer/index.html",
+      "blog/2026-09-05-vocalization-suite/index.html",
+      "blog/2026-12-25-maps-457-systems/index.html",
+      "blog/2026-12-25-tools-and-api/index.html",
       "docs/Interscript_Map_Format/index.html",
       "docs/Map_Editing_Guide/index.html",
     ]
@@ -99,9 +106,14 @@ describe("design system — typography (in compiled CSS)", () => {
 })
 
 describe("partners and attribution", () => {
-  // Embed widget is intentionally chrome-free — excluded from "every page"
+  // Embed widget is intentionally chrome-free — excluded from "every page".
+  // Prerendered redirect stubs (legacy routes, renamed post slugs) are bare
+  // meta-refresh pages by design.
   const mainPages = () =>
-    allBuiltHtmlFiles().filter((p) => !p.includes("/embed") && !p.includes("/offline.html"))
+    allBuiltHtmlFiles().filter(
+      (p) =>
+        !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
+    )
 
   it("credits Ribose Inc. on every page footer", () => {
     for (const file of mainPages()) {
@@ -153,7 +165,7 @@ describe("navigation", () => {
 
   it("every page (except /embed) links to all primary destinations", () => {
     const pages = allBuiltHtmlFiles().filter(
-      (p) => !p.includes("/embed") && !p.includes("/offline.html"),
+      (p) => !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
     )
     expect(pages.length).toBeGreaterThan(0)
     for (const page of pages) {
@@ -167,7 +179,7 @@ describe("navigation", () => {
 
   it("GitHub pill is present on every page (except /embed)", () => {
     const pages = allBuiltHtmlFiles().filter(
-      (p) => !p.includes("/embed") && !p.includes("/offline.html"),
+      (p) => !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
     )
     for (const page of pages) {
       const html = readFileSync(page, "utf8")
@@ -262,19 +274,23 @@ describe("404 page", () => {
 describe("blog", () => {
   const blog = readHtml("blog/index.html")
 
-  it("lists the four published posts", () => {
-    expect(blog).toMatch(/WebAssembly.*Opal/i)
-    expect(blog).toMatch(/Diacritization.*Arabic/i)
-    expect(blog).toMatch(/Rababa.*Hebrew/i)
-    expect(blog).toMatch(/transliteration|transformers/i)
+  it("lists the published posts", () => {
+    expect(blog).toMatch(/One engine, four runtimes/i)
+    expect(blog).toMatch(/The neural layer/i)
+    expect(blog).toMatch(/vocalization suite/i)
+    expect(blog).toMatch(/457 transliteration systems/i)
+    expect(blog).toMatch(/try it in the browser/i)
   })
 
   it("renders detail page for one post with full body", () => {
-    const post = readHtml(
-      "blog/2021-06-26-webassembly-and-advanced-regular-expressions-with-opal/index.html",
-    )
-    expect(post).toMatch(/WebAssembly/i)
+    const post = readHtml("blog/2026-12-21-one-engine-four-runtimes/index.html")
+    expect(post).toMatch(/native engine/i)
     expect(post.length).toBeGreaterThan(2000)
+  })
+
+  it("redirects the earlier post slugs to their rewritten posts", () => {
+    const stub = readHtml("blog/2026-09-05-frontier-closed/index.html")
+    expect(stub).toContain("/blog/2026-09-05-vocalization-suite")
   })
 })
 

@@ -4,60 +4,108 @@ v1.0, 2026-12-21
 :doctype: book
 :docinfo:
 
-== Introduction
+Every Interscript runtime now executes the same transliteration engine. The
+`interscript` Rust crate is linked natively in Ruby (magnus) and Python
+(PyO3), and compiled to WebAssembly for TypeScript — so Ruby, Python,
+TypeScript and Rust return the same bytes for the same input by construction
+rather than by convention. The per-runtime regex executors are gone or
+deprecated.
 
-For years every runtime carried its own map executor: a pure-Ruby
-regex compiler, a TypeScript regex path, a Python regex path. They
-agreed on the golden capture — and stayed equal by policing, not by
-construction.
-
-This month the four runtimes were collapsed onto one kernel: the
-`interscript` Rust crate (0.4.3 on crates.io) is the engine every
-runtime runs — linked natively in Rust, through native extensions in
-Ruby (magnus) and Python (PyO3), and as WebAssembly in TypeScript.
-This post records what shipped, and what it measures.
-
-== What shipped
-
-[cols="1,3"]
+[cols="1,1,2"]
 |===
-|Release |What changed
+|Runtime |Release |Install
 
-|crates.io `interscript` 0.4.3
-|The core engine: the parsanol grammar, compiled-rule matcher,
-stage executor, the source-string engine, the C ABI, and the IMF v1
-model runtime.
-
-|Ruby gem `interscript` 3.9.0 / 3.9.1
-|The native engine is the default (interscript-ruby#893). The gem
-carries its own magnus extension over the crate; platform gems ship
-one binary per Ruby minor (3.3, 3.4, 4.0) for Linux, macOS and Windows.
-BSD-3-Clause.
-
-|npm `interscript` 6.1.0
-|The WebAssembly engine is the default; the host regex executor is
-deprecated (interscript-ts#168).
-
-|Python `interscript` 0.3.0
-|A PyO3 extension over the same crate is the default engine, with the
-WebAssembly engine as fallback and the regex executor removed.
+|Ruby |`interscript` 3.9.3 |`gem install interscript`
+|Python |`interscript` 0.3.1 |`pip install interscript`
+|TypeScript |`interscript` 6.1.0 |`npm install interscript`
+|Rust |`interscript` 0.4.4 |`cargo add interscript`
 |===
+
+NOTE: Python 0.3.1 wheels are on the
+https://github.com/interscript/interscript-py/releases/tag/v0.3.1[v0.3.1 GitHub
+release] while the PyPI trusted publisher is registered — on PyPI,
+`interscript` still resolves to the old 0.1.0.
 
 == One kernel
 
-The engine is the `interscript` crate: `.isc` maps are parsed with
-the canonical parsanol `.parg` grammar, compiled once, and executed
-by a backtracking VM. The same source is compiled to a
-wasm32-unknown-unknown module behind a C ABI, so the wasm hosts —
-wasmtime in Python, the browser in TypeScript — run the same binary
+The engine is the `interscript` crate: the parsanol `.parg` grammar,
+compiled-rule matcher, stage executor, the source-string engine, the C ABI,
+and the IMF v1 neural-model runtime. `.isc` maps are parsed, compiled once,
+and executed by a backtracking VM. The same source is compiled to a
+wasm32 module behind the C ABI, so the wasm hosts — wasmtime in Python, the
+browser in TypeScript, and the Ruby opt-in `WasmEngine` — run the same binary
 the Rust CLI and the native extensions link.
 
-Parity is no longer a property we police but the structure we ship:
-the golden capture — 16,322 rows over 453 maps — replays byte-exact
-through the native engine and the wasm engine, and the embedded tests
-pass 16,322 / 0 failures through both.
+Parity is the structure, not a promise: the golden capture — 16,322 rows
+across the corpus — replays byte-exact through the native engine and the wasm
+engine, and the embedded tests pass 16,322 / 0 through both.
 
-== Ruby: native, 169× the executor
+== What shipped
+
+[cols="1,2"]
+|===
+|Release |What changed
+
+|crates.io `interscript` 0.4.4
+|The core engine; 0.4.4 adds the plane model kind (K-pass mask-predict
+decode), the index-v20 pin, and reverse-name lookup with the detector.
+
+|Ruby gem `interscript` 3.9.3
+|The native engine is the default (`Interscript::NativeEngine`, since 3.9.0).
+Platform gems ship one binary per Ruby minor — 3.3, 3.4, 4.0 and 4.1 on
+Linux (glibc and musl), macOS and Windows. Ractor-safe extension with
+per-Ractor state (3.9.2). BSD-3-Clause.
+
+|Python `interscript` 0.3.1
+|A PyO3 extension over the same crate is the default engine, with the
+WebAssembly engine as fallback; the regex executor is removed. 0.3.1 ships
+the full wheel matrix: macOS universal2, manylinux2014 (x86_64, aarch64,
+armv7l, i686, ppc64le, s390x), musllinux_1_2 (x86_64, aarch64, armv7l,
+i686), Windows (win32, win_amd64, win_arm64), plus the sdist.
+
+|npm `interscript` 6.1.0
+|The WebAssembly engine is the default; the host regex executor is deprecated.
+|===
+
+== Use it
+
+[source,ruby]
+----
+require "interscript"
+
+Interscript.transliterate("iso-rus-Cyrl-Latn-9-2026", "Кириллица")
+# => "Kirillica"
+----
+
+[source,python]
+----
+import interscript
+
+interscript.add_load_path("maps/maps")
+interscript.transliterate("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")
+----
+
+[source,typescript]
+----
+import { transliterateAsync } from "interscript"
+
+const out = await transliterateAsync("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")
+----
+
+[source,rust]
+----
+use interscript_rs::Runtime;
+
+let rt = Runtime::new(vec!["maps/maps".into(), "maps/libs".into()]);
+let out = rt.transliterate("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")?;
+----
+
+A map the Ruby native engine cannot load natively is handed to
+`Interscript::Interpreter` automatically — legacy `.imp` maps, ML funcalls,
+reversed map names, enumerating alternatives — so nothing that worked before
+stops working.
+
+== Performance
 
 Measured on Apple M1 Max, Ruby 4.0.7, 465 maps, 16,322 golden rows
 (interscript-rs#67):
@@ -71,52 +119,19 @@ Measured on Apple M1 Max, Ruby 4.0.7, 465 maps, 16,322 golden rows
 |Native extension |21.3 s |76 ms |541 MB
 |===
 
-Parse is a tie — both run parsanol. The native binding replays the
-golden capture 2.1× faster than wasm-in-Ruby and starts 7.6× faster
-(50 ms cold against 380 ms); memory is the one axis where wasm wins
-(about 100 MB). Against the executor it replaced: 169× the replay
-speed.
+Parse is a tie — both run parsanol. The native binding replays the golden
+capture 2.1× faster than wasm-in-Ruby and starts 7.6× faster (50 ms cold
+against 380 ms); memory is the one axis where wasm wins (about 100 MB).
+Against the executor it replaced: 169× the replay speed.
 
-A map the engine cannot load natively is handed to `Interscript::Interpreter`
-automatically — legacy `.imp` maps, ML funcalls, reversed map names,
-enumerating alternatives — so nothing that worked before stops
-working.
+In Python a short transliteration is 2.3 µs native against 157 µs through
+the wasm host — the wasm cost is the host's (about 17 µs per export call) —
+and the whole corpus loads in 12.0 s against 16.3 s. Live, reproducible
+numbers for every runtime are on https://interscript.org/benchmarks[/benchmarks].
 
-== Python: go native
+== Known gaps
 
-interscript-py 0.3.0 makes the PyO3 extension the default engine (abi3
-— one wheel per platform, every CPython 3.10 and newer) with the
-wasm engine as fallback. The regex executor is gone: it was removed
-after a strict zero-delta gate over the whole golden capture.
-
-The flat numbers: a short transliteration is 2.3 µs native against
-157 µs through the wasm host — the wasm cost is the host's (about 17 µs
-per export call); the whole corpus loads in 12.0 s against 16.3 s.
-
-== TypeScript: wasm by default
-
-npm `interscript` 6.1.0 ships the wasm engine as its default and
-routes the constructs the core does not cover yet through the
-deprecated host executor. The packaged engine is a single
-`engine_bg.wasm` alongside the JS glue.
-
-== Still open
-
-The runtimes are not yet feature-identical: the Rust crate lacks the
-plane model kind (port under review), and the Ruby runtime keeps the
-regex executor as its fallback for the constructs above. The grammar
-single-source consolidation (interscript-rs#60) is open. These are
-recorded, tracked gaps — not silent drift.
-
-== Getting it
-
-[cols="1,2"]
-|===
-|Runtime |Install
-
-|Ruby |`gem install interscript` (3.9.1)
-|TypeScript |`npm install interscript` (6.1.0)
-|Rust |`cargo add interscript` (0.4.3)
-|Python |`pip install interscript` — 0.3.0 installs from the v0.3.0
-GitHub release until the PyPI trusted publisher is registered
-|===
+The runtimes are not yet feature-identical: the grammar single-source
+consolidation (interscript-rs#60) is open, and the constructs the core does
+not cover — `each:` enumeration, ML funcalls — still route to the Ruby
+interpreter. These are tracked gaps, not silent drift.
