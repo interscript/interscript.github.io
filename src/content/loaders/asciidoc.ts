@@ -105,13 +105,22 @@ function extractSummary(raw: string): string | undefined {
   const lines = raw.split("\n")
   const bodyStart = lines.findIndex((l, i) => i > 0 && l.trim() === "")
   if (bodyStart < 0) return undefined
-  const firstPara = lines
-    .slice(bodyStart + 1)
-    .filter((l) => l.trim() && !l.startsWith(":"))
-    .slice(0, 3)
+  const para: string[] = []
+  for (const l of lines.slice(bodyStart + 1)) {
+    const t = l.trim()
+    if (!t) {
+      if (para.length > 0) break
+      continue
+    }
+    // Skip headings, block attributes and attribute entries before the lead paragraph.
+    if (t.startsWith("=") || t.startsWith(":") || t.startsWith("[")) continue
+    para.push(t)
+  }
+  const summary = para
     .join(" ")
     .replace(/https?:\/\/\S+\[([^\]]+)\]/g, "$1")
     .replace(/\*+/g, "")
-  if (firstPara.length === 0) return undefined
-  return firstPara.slice(0, 200) + (firstPara.length > 200 ? "…" : "")
+    .replace(/`/g, "")
+  if (summary.length === 0) return undefined
+  return summary.slice(0, 200) + (summary.length > 200 ? "…" : "")
 }

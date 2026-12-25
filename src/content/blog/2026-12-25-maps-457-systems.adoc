@@ -1,0 +1,95 @@
+= 457 transliteration systems, 37 authorities, one map format
+Ronald Tse
+v1.0, 2026-12-25
+:doctype: book
+:docinfo:
+
+Interscript now ships 457 transliteration systems from 37 authorities —
+BGN/PCGN, ISO, ALA-LC, ODNI, UN, DIN, ICAO, UNGEGN and more — in one map
+format, with every system backed by its published standard and its embedded
+tests. The catalogue also carries the 2026 edition wave: 23 map ids for
+standards revised this year, including ISO 9:2026 and the ISO 15919:2026
+Indic series.
+
+== The catalogue in numbers
+
+[cols="1,1"]
+|===
+|Numbers |Value
+
+|Systems |457
+|Authorities |37
+|Source scripts |54
+
+|ALA-LC |93 systems
+|DIN |79 systems
+|BGN/PCGN |70 systems
+|ISO |58 systems
+|ODNI |32 systems
+|UN |32 systems
+|===
+
+Browse all 457 at https://interscript.org/maps[/maps], by issuing body at
+https://interscript.org/authorities[/authorities], or compare two authorities
+on the same name at https://interscript.org/compare[/compare].
+
+== The 2026 edition wave
+
+23 map ids track standards revised this year:
+
+[cols="1,3"]
+|===
+|System |Standard
+
+|`iso-rus-Cyrl-Latn-9-2026` |ISO/FDIS 9:2026 — Cyrillic into Latin
+|`iso-*-15919-2026` (16 ids) |ISO/DIS 15919:2026 — Indic scripts into
+Latin (Bengali, Gujarati, Kannada, Malayalam, Odia, Punjabi, Sinhala, Tamil,
+Telugu, and more)
+|`iso-ara-Arab-Latn-233-2026` and `-modified` |ISO 233-1:2026 — Arabic
+|`iso-prs-Arab-Latn-233-3-2026` |ISO 233-3:2026 — Persian
+|`iso-kat-Geor-Latn-9984-2026` |ISO 9984:2026 — Georgian
+|`iso-hye-Armn-Latn-9985-2026` |ISO 9985:2026 — Armenian
+|===
+
+Where the source is a committee draft (ISO/FDIS, ISO/DIS), the map says so
+in its metadata.
+
+== Use a system
+
+[source,ruby]
+----
+require "interscript"
+
+Interscript.transliterate("iso-rus-Cyrl-Latn-9-2026", "Кириллица")
+# => "Kirillica"
+----
+
+[source,typescript]
+----
+import { transliterateAsync } from "interscript"
+
+await transliterateAsync("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")
+----
+
+The same systems are available with no install: on the
+https://interscript.org/demo[/demo] page, in the three-line
+https://interscript.org/api[API playground], or through
+`POST https://api.interscript.org/v1/transliterate`:
+
+[source,bash]
+----
+curl -X POST 'https://api.interscript.org/v1/transliterate' \
+  -H 'Content-Type: application/json' \
+  -d '{"system": "bgnpcgn-ukr-Cyrl-Latn-2019", "input": "Антон"}'
+# → {"system":"bgnpcgn-ukr-Cyrl-Latn-2019","input":"Антон","output":"Anton"}
+----
+
+== How a map works
+
+Every system is a single ISC source file: a metadata block (authority, id,
+language, scripts, source URL) and an ordered set of rules, with its embedded
+tests in the same file. The same `.isc` source is compiled by one engine and
+run identically in Ruby, Python, TypeScript and Rust. Want to add an
+authority's system? Start at https://interscript.org/contributing[/contributing]
+and the
+https://interscript.org/docs/Map_Editing_Guide[map editing guide].
