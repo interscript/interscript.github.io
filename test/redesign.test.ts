@@ -143,8 +143,15 @@ describe("map catalogue page redesign", () => {
 
 describe("attribution on every page", () => {
   // Embed widget is chrome-free — excluded from "every page" assertions.
+  // Prerendered redirect stubs (legacy routes, renamed post slugs) are bare
+  // meta-refresh pages by design.
   const mainPages = () =>
-    allBuiltHtmlFiles().filter((p) => !p.includes("/embed") && !p.includes("/offline.html"))
+    allBuiltHtmlFiles().filter(
+      (p) =>
+        !p.includes("/embed") &&
+        !p.includes("/offline.html") &&
+        !readFileSync(p, "utf8").includes('http-equiv="refresh"'),
+    )
 
   it("every page links to Ribose Inc. as maintainer", () => {
     expect(mainPages().length).toBeGreaterThan(50)

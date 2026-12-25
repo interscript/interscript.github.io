@@ -21,6 +21,10 @@ function readAllCss(): string {
     .join("\n")
 }
 
+function isRedirectPage(file: string): boolean {
+  return readFileSync(file, "utf8").includes('http-equiv="refresh"')
+}
+
 function allBuiltHtmlFiles(): string[] {
   if (!existsSync(DIST)) return []
   const topLevel = readdirSync(DIST)
@@ -102,9 +106,14 @@ describe("design system — typography (in compiled CSS)", () => {
 })
 
 describe("partners and attribution", () => {
-  // Embed widget is intentionally chrome-free — excluded from "every page"
+  // Embed widget is intentionally chrome-free — excluded from "every page".
+  // Prerendered redirect stubs (legacy routes, renamed post slugs) are bare
+  // meta-refresh pages by design.
   const mainPages = () =>
-    allBuiltHtmlFiles().filter((p) => !p.includes("/embed") && !p.includes("/offline.html"))
+    allBuiltHtmlFiles().filter(
+      (p) =>
+        !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
+    )
 
   it("credits Ribose Inc. on every page footer", () => {
     for (const file of mainPages()) {
@@ -156,7 +165,7 @@ describe("navigation", () => {
 
   it("every page (except /embed) links to all primary destinations", () => {
     const pages = allBuiltHtmlFiles().filter(
-      (p) => !p.includes("/embed") && !p.includes("/offline.html"),
+      (p) => !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
     )
     expect(pages.length).toBeGreaterThan(0)
     for (const page of pages) {
@@ -170,7 +179,7 @@ describe("navigation", () => {
 
   it("GitHub pill is present on every page (except /embed)", () => {
     const pages = allBuiltHtmlFiles().filter(
-      (p) => !p.includes("/embed") && !p.includes("/offline.html"),
+      (p) => !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
     )
     for (const page of pages) {
       const html = readFileSync(page, "utf8")
