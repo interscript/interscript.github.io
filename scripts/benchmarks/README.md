@@ -132,3 +132,61 @@ node scripts/benchmarks/generate.mjs
 Then commit `src/data/benchmarks.json` together with the runtime
 changes it measures. CI runs `astro check` + build, which fail if the
 page references data that does not exist.
+
+## Competitor benchmark (ICU, unidecode, AnyAscii)
+
+`scripts/benchmarks/competitors/` measures Interscript's native engine
+against general-purpose transliteration libraries on the same script's
+text. The generated data is `src/data/benchmarks-competitors.json`
+(schema 1; never hand-edited — regenerate it).
+
+What is compared, per script group (`competitors/groups.mjs` — Cyrillic,
+Greek, Devanagari, Arabic, Hebrew, Thai, Han, Hangul, Georgian, Armenian):
+
+| column | library | call |
+| ------ | ------- | ---- |
+| interscript | Interscript (Ruby native engine, the installed gem) | `Interscript.transliterate(map, text)` — the group's map is the one with the most golden rows for its script pair |
+| icu | ICU (`uconv`) | `uconv -x <ICU transform>` (the generic script-level transform, e.g. `Cyrillic-Latin`) |
+| unidecode | Python `unidecode` | `unidecode.unidecode(text)` |
+| anyascii | Python `anyascii` | `anyascii.anyascii(text)` |
+
+The input is the golden capture's own text for that script pair: every
+`src` of the pair's rows, unique, concatenated with newlines, repeated to
+`BENCH_TARGET_CHARS` (default 300 000) characters.
+
+- **throughput** — chars/sec, median of 3 measured passes after a warm-up
+  pass. In-process for ruby/python; ICU is `uconv` wall clock for the
+  whole text (includes ~20 ms process startup).
+- **coldStartMs** — wall clock of a fresh process: start the interpreter
+  or CLI, load the library, transliterate the first sample (median of 3).
+- **samples** — each library's output for the group's word-length golden
+  rows (the `sampleMap` rows); the outputs differ because the libraries
+  encode different rules.
+- **coverage** — Interscript's system/authority counts (from
+  `src/data/maps-catalogue.json`), ICU's transliterator count (`uconv -L`),
+  and what the two ASCII folders are.
+
+**Fairness.** The comparison is script-level: Interscript maps are
+per-authority standards (ISO, BGN/PCGN, ALA-LC, UN, ODNI, …) — one map
+per standard and language; ICU ships script-level transliterators (plus
+a few authority variants such as `Russian-Latin/BGN`); unidecode and
+anyascii are lossy ASCII-folding tables. Throughput says nothing about
+output equality — see the samples and `/compare` for the standards.
+
+Requirements: node, a `ruby` with `gem install interscript`, a `python3`
+with `unidecode` and `anyascii` installed, `uconv` (Debian/Ubuntu
+`icu-devtools`, macOS `brew install icu4c`), and an interscript-rs
+checkout for the golden capture (`../interscript-rs` by default, or
+`INTERSCRIPT_RS`). Overrides: `RUBY_BIN`, `PYTHON_BIN`, `UCONV_BIN`,
+`INTERSCRIPT_RUBY_LIB` (run Interscript from a checkout's `lib/` instead
+of the installed gem), `BENCH_TARGET_CHARS`.
+
+Run it on a quiet machine (clean serial runs) or use the CI workflow:
+
+```sh
+node scripts/benchmarks/competitors/generate.mjs
+
+# or: dispatch .github/workflows/bench-competitors.yml on a branch/ref,
+# download the `benchmarks-competitors` artifact, commit
+# src/data/benchmarks-competitors.json
+```
