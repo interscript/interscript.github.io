@@ -1,0 +1,654 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-26T10:34:33.584Z",
+  "methodology": {
+    "runs": 3,
+    "aggregation": "median",
+    "serial": true,
+    "targetChars": 300000,
+    "throughput": "chars/sec on the same script's text: in-process for ruby/python (3 measured passes after a warm-up); ICU is the uconv wall clock for the whole file (includes ~20 ms process startup)",
+    "coldStartMs": "wall clock of a fresh process: start the interpreter/CLI, load the library, transliterate the first sample (median of 3)",
+    "comparison": "script-level only: Interscript maps are per-authority standards (ISO, BGN/PCGN, ALA-LC, UN, ODNI, …); ICU, unidecode and anyascii are generic per-script transliterators. Throughput says nothing about output equality — see the samples"
+  },
+  "machine": {
+    "os": "Linux 7.0.0-1021-aws",
+    "arch": "x64",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "cores": 4,
+    "memoryGb": 15,
+    "node": "v22.24.0",
+    "toolchains": {
+      "ruby": "3.4.13",
+      "python": "3.12.16"
+    }
+  },
+  "golden": {
+    "repo": "interscript/interscript-rs",
+    "path": "tests/golden/isc-wf0.jsonl",
+    "rows": 16322,
+    "sha": "37f24f29b60718efed2f51c43b03eabb398db148"
+  },
+  "libraries": {
+    "interscript": {
+      "name": "Interscript",
+      "runtime": "Ruby 3.4.13 native engine",
+      "version": "3.9.5",
+      "note": "Interscript.transliterate(map, text) — the gem's default engine"
+    },
+    "icu": {
+      "name": "ICU",
+      "runtime": "uconv",
+      "version": "ICU 78.2",
+      "note": "uconv -x <transliterator>"
+    },
+    "unidecode": {
+      "name": "Unidecode",
+      "runtime": "Python 3.12.16",
+      "version": "1.4.0",
+      "note": "unidecode.unidecode(text)"
+    },
+    "anyascii": {
+      "name": "AnyAscii",
+      "runtime": "Python 3.12.16",
+      "version": "0.3.3",
+      "note": "anyascii.anyascii(text)"
+    }
+  },
+  "coverage": {
+    "interscript": {
+      "systems": 457,
+      "authorities": 37,
+      "note": "authority-standard maps (ISO, BGN/PCGN, ALA-LC, UN, ODNI, …) — one map per standard and language"
+    },
+    "icu": {
+      "transliterators": 758,
+      "bgnVariants": 71,
+      "unegnVariants": 6,
+      "note": "script-level transliterators (plus a few authority variants)"
+    },
+    "unidecode": {
+      "note": "one ASCII-folding table per script/block — no authority standards"
+    },
+    "anyascii": {
+      "note": "one ASCII-folding table per script — no authority standards"
+    }
+  },
+  "groups": [
+    {
+      "id": "cyrl",
+      "label": "Cyrillic",
+      "pair": "Cyrl → Latn",
+      "rows": 5080,
+      "uniqueRows": 1825,
+      "chars": 314047,
+      "interscriptMap": "iso-rus-Cyrl-Latn-9-2026",
+      "interscriptSampleMap": "alalc-rus-Cyrl-Latn-2012",
+      "interscriptNative": true,
+      "icuTransform": "Cyrillic-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 26505744,
+          "medianMs": 11.8
+        },
+        "icu": {
+          "charsPerSec": 5593286,
+          "medianMs": 56.1
+        },
+        "unidecode": {
+          "charsPerSec": 6779457,
+          "medianMs": 46.3
+        },
+        "anyascii": {
+          "charsPerSec": 12019363,
+          "medianMs": 26.1
+        }
+      },
+      "coldStartMs": {
+        "interscript": 108.4,
+        "icu": 9.4,
+        "unidecode": 18.4,
+        "anyascii": 38.1
+      },
+      "samples": [
+        {
+          "src": "Азов",
+          "interscript": "Azov",
+          "icu": "Azov",
+          "unidecode": "Azov",
+          "anyascii": "Azov"
+        },
+        {
+          "src": "Тамбов",
+          "interscript": "Tambov",
+          "icu": "Tambov",
+          "unidecode": "Tambov",
+          "anyascii": "Tambov"
+        },
+        {
+          "src": "Барнаул",
+          "interscript": "Barnaul",
+          "icu": "Barnaul",
+          "unidecode": "Barnaul",
+          "anyascii": "Barnaul"
+        }
+      ]
+    },
+    {
+      "id": "grek",
+      "label": "Greek",
+      "pair": "Grek → Latn",
+      "rows": 2672,
+      "uniqueRows": 423,
+      "chars": 305808,
+      "interscriptMap": "din-grc-Grek-Latn-31634-2011-t1",
+      "interscriptSampleMap": "din-grc-Grek-Latn-31634-2011-t1",
+      "interscriptNative": true,
+      "icuTransform": "Greek-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 12588697,
+          "medianMs": 24.3
+        },
+        "icu": {
+          "charsPerSec": 3123260,
+          "medianMs": 97.9
+        },
+        "unidecode": {
+          "charsPerSec": 6882058,
+          "medianMs": 44.4
+        },
+        "anyascii": {
+          "charsPerSec": 12002943,
+          "medianMs": 25.5
+        }
+      },
+      "coldStartMs": {
+        "interscript": 93.6,
+        "icu": 9.9,
+        "unidecode": 18.6,
+        "anyascii": 37.4
+      },
+      "samples": [
+        {
+          "src": "Ένα πράμα μόνον με παρακίνησε κι εμένα να γράψω ότι τούτην την πατρίδα την έχομεν όλοι μαζί, και σοφοί κι αμαθείς και πλούσιοι και φτωχοί και πολιτικοί και στρατιωτικοί και οι πλέον μικρότεροι άνθρωποι· όσοι αγωνιστήκαμεν, αναλόγως ο καθείς, έχομεν να ζήσομεν εδώ. Το λοιπόν δουλέψαμεν όλοι μαζί, να την φυλάμεν κι όλοι μαζί και να μην λέγει ούτε ο δυνατός «εγώ» ούτε ο αδύνατος. Ξέρετε πότε να λέγει ο καθείς «εγώ»; Όταν αγωνιστεί μόνος του και φκιάσει ή χαλάσει, να λέγει «εγώ»· όταν όμως αγωνίζονται πολλοί και φκιάνουν, τότε να λένε «εμείς». Είμαστε εις το «εμείς» κι όχι εις το «εγώ». Και εις το εξής να μάθομεν γνώση, αν θέλομεν να φκιάσομεν χωριόν, να ζήσομεν όλοι μαζί.\n\nΓιάννης Μακρυγιάννης.",
+          "interscript": "Ena prama monon me parakinēse ki emena na grapsō oti toutēn tēn patrida tēn echomen oloi mazi, kai sophoi ki amatheis kai plousioi kai phtōchoi kai politikoi kai stratiōtikoi kai oi pleon mikroteroi anthrōpoi; osoi agōnistēkamen, analogōs o katheis, echomen na zēsomen edō. To loipon doulepsamen oloi mazi, na tēn phylamen ki oloi mazi kai na mēn legei oute o dynatos «egō» oute o adynatos. Xerete pote na legei o katheis «egō»? Otan agōnistei monos tou kai phkiasei ē chalasei, na legei «egō»; otan omōs agōnizontai polloi kai phkianoun, tote na lene «emeis». Eimaste eis to «emeis» ki ochi eis to «egō». Kai eis to exēs na mathomen gnōsē, an thelomen na phkiasomen chōrion, na zēsomen oloi mazi.\n\nGiannēs Makrygiannēs.",
+          "icu": "Éna práma mónon me parakínēse ki eména na grápsō óti toútēn tēn patrída tēn échomen óloi mazí, kai sophoí ki amatheís kai ploúsioi kai phtōchoí kai politikoí kai stratiōtikoí kai oi pléon mikróteroi ánthrōpoi: ósoi agōnistḗkamen, analógōs o katheís, échomen na zḗsomen edṓ. To loipón doulépsamen óloi mazí, na tēn phylámen ki óloi mazí kai na mēn légei oúte o dynatós «egṓ» oúte o adýnatos. Xérete póte na légei o katheís «egṓ»? Ótan agōnisteí mónos tou kai phkiásei ḗ chalásei, na légei «egṓ»: ótan ómōs agōnízontai polloí kai phkiánoun, tóte na léne «emeís». Eímaste eis to «emeís» ki óchi eis to «egṓ». Kai eis to exḗs na máthomen gnṓsē, an thélomen na phkiásomen chōrión, na zḗsomen óloi mazí.\n\nGiánnēs Makrygiánnēs.",
+          "unidecode": "Ena prama monon me parakinese ki emena na grapso oti touten ten patrida ten ekhomen oloi mazi, kai sophoi ki amatheis kai plousioi kai phtokhoi kai politikoi kai stratiotikoi kai oi pleon mikroteroi anthropoi* osoi agonistekamen, analogos o katheis, ekhomen na zesomen edo. To loipon doulepsamen oloi mazi, na ten phulamen ki oloi mazi kai na men legei oute o dunatos <<ego>> oute o adunatos. Kserete pote na legei o katheis <<ego>>; Otan agonistei monos tou kai phkiasei e khalasei, na legei <<ego>>* otan omos agonizontai polloi kai phkianoun, tote na lene <<emeis>>. Eimaste eis to <<emeis>> ki okhi eis to <<ego>>. Kai eis to exes na mathomen gnose, an thelomen na phkiasomen khorion, na zesomen oloi mazi.\n\nGiannes Makrugiannes.",
+          "anyascii": "Ena prama monon me parakinise ki emena na grapso oti toytin tin patrida tin echomen oloi mazi, kai sofoi ki amatheis kai ploysioi kai ftochoi kai politikoi kai stratiotikoi kai oi pleon mikroteroi anthropoi- osoi agonistikamen, analogos o katheis, echomen na zisomen edo. To loipon doylepsamen oloi mazi, na tin fylamen ki oloi mazi kai na min legei oyte o dynatos <<ego>> oyte o adynatos. Xerete pote na legei o katheis <<ego>>; Otan agonistei monos toy kai fkiasei i chalasei, na legei <<ego>>- otan omos agonizontai polloi kai fkianoyn, tote na lene <<emeis>>. Eimaste eis to <<emeis>> ki ochi eis to <<ego>>. Kai eis to exis na mathomen gnosi, an thelomen na fkiasomen chorion, na zisomen oloi mazi.\n\nGiannis Makrygiannis."
+        },
+        {
+          "src": "Ἐμὲ οὖν νῦν τραχηλοκοπεῖσθαι μόνον;\" τί οὖν; ἤθελες πάντας τραχηλοκοπηθῆναι, ἵνα σὺ παραμυθίαν ἔχῃς; οὐ θέλεις οὕτως ἐκτεῖναι τὸν τράχηλον, ὡς Λατερανός τις ἐν τῇ Ῥώμῃ κελευσθεὶς ὑπὸ τοῦ Νέρωνος ἀποκεφαλισθῆναι; ἐκτείνας γὰρ τὸν τράχηλον καὶ πληγεὶς καὶ πρὸς αὐτὴν τὴν πληγὴν ἀσθενῆ γενομένην ἐπ' ὀλίγον συνελκυσθεὶς πάλιν ἐξέτεινεν. ἀλλὰ καὶ ἔτι πρότερον προσελθόντι τις Ἐπαφροδίτῳ τῷ κυρίῳ τοῦ Νέρωνος καὶ ἀνακρίνοντι αὐτὸν ὑπὲρ τοῦ συγκρουσθῆναι \"Ἄν τί θέλω,\" φησίν, \"ἐρῶ σου τῷ κυρίῳ\".\n\n\"Τί οὖν δεῖ πρόχειρον ἔχειν ἐν τοῖς τοιούτοις;\" τί γὰρ ἄλλο ἢ τί ἐμὸν καὶ τί οὐκ ἐμὸν καὶ τί μοι ἔξεστιν καὶ τί μοι οὐκ ἔξεστιν; ἀποθανεῖν με δεῖ: μή τι οὖν καὶ στένοντα; δεθῆναι: μή τι καὶ θρηνοῦντα; φυγαδευθῆναι: μή τις οὖν κωλύει γελῶντα καὶ εὐθυμοῦντα καὶ εὐροοῦντα; \"εἰπὲ τὰ ἀπόῤῥητα.\" οὐ λέγω: τοῦτο γὰρ ἐπ' ἐμοί ἐστιν. \"ἀλλὰ δήσω σε.\" ἄνθρωπε. τί λέγεις; ἐμέ; τὸ σκέλος μου δήσεις, τὴν προαίρεσιν δὲ οὐδ' ὁ Ζεὺς νικῆσαι δύναται. \"εἰς φυλακήν σε βαλῶ.\" τὸ σωμάτιον. \"ἀποκεφαλίσω σε.\" πότε οὖν σοὶ εἶπον, ὅτι μόνου ἐμοῦ ὁ τράχηλος ἀναπότμητός ἐστιν; ταῦτα ἔδει μελετᾶν τοὺς φιλοσοφοῦντας, ταῦτα καθ' ἡμέραν γράφειν, ἐν τούτοις γυμνάζεσθαι.",
+          "interscript": "Eme oun nyn trachēlokopeisthai monon?\" ti oun? ētheles pantas trachēlokopēthēnai, hina sy paramythian echēs? ou theleis houtōs ekteinai ton trachēlon, hōs Lateranos tis en tē Rhōmē keleustheis hypo tou Nerōnos apokephalisthēnai? ekteinas gar ton trachēlon kai plēgeis kai pros autēn tēn plēgēn asthenē genomenēn ep' oligon synelkystheis palin exeteinen. alla kai eti proteron proselthonti tis Epaphroditō tō kyriō tou Nerōnos kai anakrinonti auton hyper tou synkrousthēnai \"An ti thelō,\" phēsin, \"erō sou tō kyriō\".\n\n\"Ti oun dei procheiron echein en tois toioutois?\" ti gar allo ē ti emon kai ti ouk emon kai ti moi exestin kai ti moi ouk exestin? apothanein me dei: mē ti oun kai stenonta? dethēnai: mē ti kai thrēnounta? phygadeuthēnai: mē tis oun kōlyei gelōnta kai euthymounta kai euroounta? \"eipe ta aporrhēta.\" ou legō: touto gar ep' emoi estin. \"alla dēsō se.\" anthrōpe. ti legeis? eme? to skelos mou dēseis, tēn proairesin de oud' ho Zeus nikēsai dynatai. \"eis phylakēn se balō.\" to sōmation. \"apokephalisō se.\" pote oun soi eipon, hoti monou emou ho trachēlos anapotmētos estin? tauta edei meletan tous philosophountas, tauta kath' hēmeran graphein, en toutois gymnazesthai.",
+          "icu": "Emè oûn nŷn trachēlokopeîsthai mónon?\" tí oûn? ḗtheles pántas trachēlokopēthē̂nai, hína sỳ paramythían échēis? ou théleis hoútōs ekteînai tòn tráchēlon, hōs Lateranós tis en tē̂i Rhṓmēi keleustheìs hypò toû Nérōnos apokephalisthē̂nai? ekteínas gàr tòn tráchēlon kaì plēgeìs kaì pròs autḕn tḕn plēgḕn asthenē̂ genoménēn ep' olígon synelkystheìs pálin exéteinen. allà kaì éti próteron proselthónti tis Epaphrodítōi tō̂i kyríōi toû Nérōnos kaì anakrínonti autòn hypèr toû synkrousthē̂nai \"Án tí thélō,\" phēsín, \"erō̂ sou tō̂i kyríōi\".\n\n\"Tí oûn deî prócheiron échein en toîs toioútois?\" tí gàr állo ḕ tí emòn kaì tí ouk emòn kaì tí moi éxestin kaì tí moi ouk éxestin? apothaneîn me deî: mḗ ti oûn kaì sténonta? dethē̂nai: mḗ ti kaì thrēnoûnta? phygadeuthē̂nai: mḗ tis oûn kōlýei gelō̂nta kaì euthymoûnta kaì eurooûnta? \"eipè tà apórrhēta.\" ou légō: toûto gàr ep' emoí estin. \"allà dḗsō se.\" ánthrōpe. tí légeis? emé? tò skélos mou dḗseis, tḕn proaíresin dè oud' ho Zeùs nikē̂sai dýnatai. \"eis phylakḗn se balō̂.\" tò sōmátion. \"apokephalísō se.\" póte oûn soì eîpon, hóti mónou emoû ho tráchēlos anapótmētós estin? taûta édei meletân toùs philosophoûntas, taûta kath' hēméran gráphein, en toútois gymnázesthai.",
+          "unidecode": "Eme oun nun trakhelokopeisthai monon;\" ti oun; etheles pantas trakhelokopethenai, ina su paramuthian ekhes; ou theleis outos ekteinai ton trakhelon, os Lateranos tis en te Rome keleustheis upo tou Neronos apokephalisthenai; ekteinas gar ton trakhelon kai plegeis kai pros auten ten plegen asthene genomenen ep' oligon sunelkustheis palin exeteinen. alla kai eti proteron proselthonti tis Epaphrodito to kurio tou Neronos kai anakrinonti auton uper tou sugkrousthenai \"An ti thelo,\" phesin, \"ero sou to kurio\".\n\n\"Ti oun dei prokheiron ekhein en tois toioutois;\" ti gar allo e ti emon kai ti ouk emon kai ti moi exestin kai ti moi ouk exestin; apothanein me dei: me ti oun kai stenonta; dethenai: me ti kai threnounta; phugadeuthenai: me tis oun koluei gelonta kai euthumounta kai euroounta; \"eipe ta apoRReta.\" ou lego: touto gar ep' emoi estin. \"alla deso se.\" anthrope. ti legeis; eme; to skelos mou deseis, ten proairesin de oud' o Zeus nikesai dunatai. \"eis phulaken se balo.\" to somation. \"apokephaliso se.\" pote oun soi eipon, oti monou emou o trakhelos anapotmetos estin; tauta edei meletan tous philosophountas, tauta kath' emeran graphein, en toutois gumnazesthai.",
+          "anyascii": "Eme oyn nyn trachilokopeisthai monon;\" ti oyn; itheles pantas trachilokopithinai, hina sy paramythian echis; oy theleis ohytos ekteinai ton trachilon, hos Lateranos tis en ti Rhomi keleystheis hypo toy Neronos apokefalisthinai; ekteinas gar ton trachilon kai pligeis kai pros aytin tin pligin astheni genomenin ep' oligon synelkystheis palin exeteinen. alla kai eti proteron proselthonti tis Epafrodito to kyrio toy Neronos kai anakrinonti ayton hyper toy sygkroysthinai \"An ti thelo,\" fisin, \"ero soy to kyrio\".\n\n\"Ti oyn dei procheiron echein en tois toioytois;\" ti gar allo i ti emon kai ti oyk emon kai ti moi exestin kai ti moi oyk exestin; apothanein me dei: mi ti oyn kai stenonta; dethinai: mi ti kai thrinoynta; fygadeythinai: mi tis oyn kolyei gelonta kai eythymoynta kai eyrooynta; \"eipe ta aporrhita.\" oy lego: toyto gar ep' emoi estin. \"alla diso se.\" anthrope. ti legeis; eme; to skelos moy diseis, tin proairesin de oyd' ho Zeys nikisai dynatai. \"eis fylakin se valo.\" to somation. \"apokefaliso se.\" pote oyn soi eipon, hoti monoy emoy ho trachilos anapotmitos estin; tayta edei meletan toys filosofoyntas, tayta kath' himeran grafein, en toytois gymnazesthai."
+        },
+        {
+          "src": "ΑΘΗΝΑ",
+          "interscript": "ATHĒNA",
+          "icu": "ATHĒNA",
+          "unidecode": "AThENA",
+          "anyascii": "AThINA"
+        }
+      ]
+    },
+    {
+      "id": "deva",
+      "label": "Devanagari",
+      "pair": "Deva → Latn",
+      "rows": 487,
+      "uniqueRows": 279,
+      "chars": 302590,
+      "interscriptMap": "iso-san-Deva-Latn-15919-2026",
+      "interscriptSampleMap": "bgnpcgn-nep-Deva-Latn-2011",
+      "interscriptNative": true,
+      "icuTransform": "Devanagari-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 17641602,
+          "medianMs": 17.2
+        },
+        "icu": {
+          "charsPerSec": 3643211,
+          "medianMs": 83.1
+        },
+        "unidecode": {
+          "charsPerSec": 6812844,
+          "medianMs": 44.4
+        },
+        "anyascii": {
+          "charsPerSec": 12055202,
+          "medianMs": 25.1
+        }
+      },
+      "coldStartMs": {
+        "interscript": 70,
+        "icu": 8.8,
+        "unidecode": 18.1,
+        "anyascii": 36.5
+      },
+      "samples": [
+        {
+          "src": "लेखन",
+          "interscript": "lekhn",
+          "icu": "lēkhana",
+          "unidecode": "lekhn",
+          "anyascii": "lekhn"
+        },
+        {
+          "src": "मुद्रा",
+          "interscript": "mudarā",
+          "icu": "mudrā",
+          "unidecode": "mudraa",
+          "anyascii": "mudra"
+        },
+        {
+          "src": "प्रशंसा",
+          "interscript": "parshṃsā",
+          "icu": "praśansā",
+          "unidecode": "prshNsaa",
+          "anyascii": "prsmsa"
+        }
+      ]
+    },
+    {
+      "id": "arab",
+      "label": "Arabic",
+      "pair": "Arab → Latn",
+      "rows": 1594,
+      "uniqueRows": 819,
+      "chars": 300083,
+      "interscriptMap": "alalc-ara-Arab-Latn-1997",
+      "interscriptSampleMap": "alalc-ara-Arab-Latn-1997",
+      "interscriptNative": true,
+      "icuTransform": "Arabic-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 14719641,
+          "medianMs": 20.4
+        },
+        "icu": {
+          "charsPerSec": 4729605,
+          "medianMs": 63.4
+        },
+        "unidecode": {
+          "charsPerSec": 6610114,
+          "medianMs": 45.4
+        },
+        "anyascii": {
+          "charsPerSec": 11395034,
+          "medianMs": 26.3
+        }
+      },
+      "coldStartMs": {
+        "interscript": 117.2,
+        "icu": 9.2,
+        "unidecode": 18.5,
+        "anyascii": 37.1
+      },
+      "samples": [
+        {
+          "src": "وَضعْ",
+          "interscript": "waḍ‘",
+          "icu": "waḍʿ̊",
+          "unidecode": "waD`",
+          "anyascii": "wad`"
+        },
+        {
+          "src": "عِوَضْ",
+          "interscript": "‘iwaḍ",
+          "icu": "ʿiwaḍ̊",
+          "unidecode": "`iwaD",
+          "anyascii": "`iwad"
+        },
+        {
+          "src": "دَلو",
+          "interscript": "dalw",
+          "icu": "dalw",
+          "unidecode": "dalw",
+          "anyascii": "dalw"
+        }
+      ]
+    },
+    {
+      "id": "hebr",
+      "label": "Hebrew",
+      "pair": "Hebr → Latn",
+      "rows": 465,
+      "uniqueRows": 241,
+      "chars": 300979,
+      "interscriptMap": "iso-heb-Hebr-Latn-259-2-1994",
+      "interscriptSampleMap": "din-heb-Hebr-Latn-31636-2018",
+      "interscriptNative": true,
+      "icuTransform": "Hebrew-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 9659901,
+          "medianMs": 31.2
+        },
+        "icu": {
+          "charsPerSec": 5109372,
+          "medianMs": 58.9
+        },
+        "unidecode": {
+          "charsPerSec": 7071335,
+          "medianMs": 42.6
+        },
+        "anyascii": {
+          "charsPerSec": 12691033,
+          "medianMs": 23.7
+        }
+      },
+      "coldStartMs": {
+        "interscript": 77.4,
+        "icu": 9.1,
+        "unidecode": 19.3,
+        "anyascii": 37.3
+      },
+      "samples": [
+        {
+          "src": "יִשְׂרָאֵל",
+          "interscript": "yiśraʾel",
+          "icu": "yişĕ̂ráʼél",
+          "unidecode": "yiSHraAel",
+          "anyascii": "yisera'el"
+        },
+        {
+          "src": "קְרִיאָה",
+          "interscript": "ḳeriʾah",
+          "icu": "qĕriyʼáh",
+          "unidecode": "kriyAah",
+          "anyascii": "keriy'ah"
+        },
+        {
+          "src": "תְּקוּפָה",
+          "interscript": "teḳufah",
+          "icu": "ţĕ̇qẇpáh",
+          "unidecode": "tkvpah",
+          "anyascii": "tekvfah"
+        }
+      ]
+    },
+    {
+      "id": "thai",
+      "label": "Thai",
+      "pair": "Thai → Latn",
+      "rows": 120,
+      "uniqueRows": 118,
+      "chars": 301377,
+      "interscriptMap": "iso-tha-Thai-Latn-11940-1998",
+      "interscriptSampleMap": "iso-tha-Thai-Latn-11940-1998",
+      "interscriptNative": true,
+      "icuTransform": "Thai-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 21605584,
+          "medianMs": 13.9
+        },
+        "icu": {
+          "charsPerSec": 2834074,
+          "medianMs": 106.3
+        },
+        "unidecode": {
+          "charsPerSec": 7227501,
+          "medianMs": 41.7
+        },
+        "anyascii": {
+          "charsPerSec": 12703470,
+          "medianMs": 23.7
+        }
+      },
+      "coldStartMs": {
+        "interscript": 65.9,
+        "icu": 9.1,
+        "unidecode": 18,
+        "anyascii": 35.5
+      },
+      "samples": [
+        {
+          "src": "ภาษาไทย",
+          "interscript": "p̣hās̛̄āịthy",
+          "icu": "p̣hās̄ʹā thịy",
+          "unidecode": "phaasaaaithy",
+          "anyascii": "phasaaithy"
+        },
+        {
+          "src": "เชียงใหม่",
+          "interscript": "echīyngıh̄m̀",
+          "icu": "cheīyngh̄ım̀",
+          "unidecode": "echiiyngaihm",
+          "anyascii": "echiyngaihm"
+        }
+      ]
+    },
+    {
+      "id": "hani",
+      "label": "Han",
+      "pair": "Hani → Latn",
+      "rows": 229,
+      "uniqueRows": 225,
+      "chars": 300644,
+      "interscriptMap": "odni-zho-Hani-Latn-2015",
+      "interscriptSampleMap": "alalc-zho-Hani-Latn-2012",
+      "interscriptNative": true,
+      "icuTransform": "Han-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 21201592,
+          "medianMs": 14.2
+        },
+        "icu": {
+          "charsPerSec": 220799,
+          "medianMs": 1361.6
+        },
+        "unidecode": {
+          "charsPerSec": 8505952,
+          "medianMs": 35.3
+        },
+        "anyascii": {
+          "charsPerSec": 16193596,
+          "medianMs": 18.6
+        }
+      },
+      "coldStartMs": {
+        "interscript": 91.6,
+        "icu": 77.1,
+        "unidecode": 19.1,
+        "anyascii": 36.8
+      },
+      "samples": [
+        {
+          "src": "一九九八年",
+          "interscript": "yi jiu jiu ba nian",
+          "icu": "yī jiǔ jiǔ bā nián",
+          "unidecode": "Yi Jiu Jiu Ba Nian ",
+          "anyascii": "YiJiuJiuBaNian"
+        },
+        {
+          "src": "一九九零年",
+          "interscript": "yi jiu jiu ling nian",
+          "icu": "yī jiǔ jiǔ líng nián",
+          "unidecode": "Yi Jiu Jiu Ling Nian ",
+          "anyascii": "YiJiuJiuLingNian"
+        }
+      ]
+    },
+    {
+      "id": "hang",
+      "label": "Hangul",
+      "pair": "Hang → Latn",
+      "rows": 328,
+      "uniqueRows": 260,
+      "chars": 300897,
+      "interscriptMap": "var-kor-Hang-Latn-mr-1939",
+      "interscriptSampleMap": "alalc-kor-Hang-Latn-1997",
+      "interscriptNative": true,
+      "icuTransform": "Hangul-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 499877,
+          "medianMs": 601.9
+        },
+        "icu": {
+          "charsPerSec": 2599626,
+          "medianMs": 115.7
+        },
+        "unidecode": {
+          "charsPerSec": 6953835,
+          "medianMs": 43.3
+        },
+        "anyascii": {
+          "charsPerSec": 13255917,
+          "medianMs": 22.7
+        }
+      },
+      "coldStartMs": {
+        "interscript": 620,
+        "icu": 8.4,
+        "unidecode": 18.4,
+        "anyascii": 37.2
+      },
+      "samples": [
+        {
+          "src": "은하-리",
+          "interscript": "Ŭnha-ri",
+          "icu": "eunha-li",
+          "unidecode": "eunha-ri",
+          "anyascii": "EunHa-Li"
+        },
+        {
+          "src": "은중-리",
+          "interscript": "Ŭnjung-ni",
+          "icu": "eunjung-li",
+          "unidecode": "eunjung-ri",
+          "anyascii": "EunJung-Li"
+        },
+        {
+          "src": "은장-령",
+          "interscript": "Ŭnjang-nyŏng",
+          "icu": "eunjang-lyeong",
+          "unidecode": "eunjang-ryeong",
+          "anyascii": "EunJang-Lyeong"
+        }
+      ]
+    },
+    {
+      "id": "geor",
+      "label": "Georgian",
+      "pair": "Geor → Latn",
+      "rows": 218,
+      "uniqueRows": 121,
+      "chars": 300509,
+      "interscriptMap": "iso-kat-Geor-Latn-9984-2026",
+      "interscriptSampleMap": "iso-kat-Geor-Latn-9984-2026",
+      "interscriptNative": true,
+      "icuTransform": "Georgian-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 30326290,
+          "medianMs": 9.9
+        },
+        "icu": {
+          "charsPerSec": 10538440,
+          "medianMs": 28.5
+        },
+        "unidecode": {
+          "charsPerSec": 6464052,
+          "medianMs": 46.5
+        },
+        "anyascii": {
+          "charsPerSec": 11878535,
+          "medianMs": 25.3
+        }
+      },
+      "coldStartMs": {
+        "interscript": 68.5,
+        "icu": 7.9,
+        "unidecode": 18.5,
+        "anyascii": 36.4
+      },
+      "samples": [
+        {
+          "src": "ამბროლაური",
+          "interscript": "ambrolauri",
+          "icu": "ambrolauri",
+          "unidecode": "ambrolauri",
+          "anyascii": "ambrolauri"
+        },
+        {
+          "src": "ბათუმი",
+          "interscript": "batumi",
+          "icu": "batumi",
+          "unidecode": "bat`umi",
+          "anyascii": "batumi"
+        },
+        {
+          "src": "გორი",
+          "interscript": "gori",
+          "icu": "gori",
+          "unidecode": "gori",
+          "anyascii": "gori"
+        }
+      ]
+    },
+    {
+      "id": "armn",
+      "label": "Armenian",
+      "pair": "Armn → Latn",
+      "rows": 326,
+      "uniqueRows": 144,
+      "chars": 301049,
+      "interscriptMap": "alalc-hye-Armn-Latn-2022",
+      "interscriptSampleMap": "alalc-hye-Armn-Latn-2022",
+      "interscriptNative": true,
+      "icuTransform": "Armenian-Latin",
+      "throughput": {
+        "interscript": {
+          "charsPerSec": 32175568,
+          "medianMs": 9.4
+        },
+        "icu": {
+          "charsPerSec": 5704684,
+          "medianMs": 52.8
+        },
+        "unidecode": {
+          "charsPerSec": 7623550,
+          "medianMs": 39.5
+        },
+        "anyascii": {
+          "charsPerSec": 13671615,
+          "medianMs": 22
+        }
+      },
+      "coldStartMs": {
+        "interscript": 74.8,
+        "icu": 8.9,
+        "unidecode": 19.2,
+        "anyascii": 37.3
+      },
+      "samples": [
+        {
+          "src": "Երևան",
+          "interscript": "Erevan",
+          "icu": "Erevan",
+          "unidecode": "Erewan",
+          "anyascii": "Erevan"
+        },
+        {
+          "src": "Հայաստան",
+          "interscript": "Hayastan",
+          "icu": "Hayastan",
+          "unidecode": "Hayastan",
+          "anyascii": "Hayastan"
+        },
+        {
+          "src": "Կարդա՛, գրի՛ր տարին բոլոր",
+          "interscript": "Karda, grir tarin bolor",
+          "icu": "Karda՛, gri՛r tarin bolor",
+          "unidecode": "Karda/, gri/r tarin bolor",
+          "anyascii": "Karda*, gri*r tarin bolor"
+        }
+      ]
+    }
+  ]
+}
