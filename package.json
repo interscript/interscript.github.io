@@ -59,7 +59,7 @@
     "happy-dom": "^21.0.4",
     "js-yaml": "^5.5.1",
     "marked": "^18.4.1",
-    "newsmlg2": "^0.2.1",
+    "newsmlg2": "^0.3.1",
     "playwright": "^1.65.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.0.1",

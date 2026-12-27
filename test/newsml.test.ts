@@ -51,7 +51,7 @@ describe("NewsML-G2 spoke feed", () => {
       const slugWithDate = `${post.date}-${post.slug}`
       expect(articleDirs).toContain(slugWithDate)
 
-      const expectedCanonical = `https://interscript.org/blog/${slugWithDate}`
+      const expectedCanonical = `https://interscript.org/blog/${slugWithDate}/`
       const indexItem = msg.items.find((i) => i.itemMeta?.canonical === expectedCanonical)
       expect(indexItem).toBeDefined()
 
@@ -71,9 +71,13 @@ describe("NewsML-G2 spoke feed", () => {
       id: string
       name: string
       base: string
+      guidPrefix?: string
       contentDir: string
     }
-    const posts = loadMarkdownPosts({ contentDir: resolve(ROOT, cfg.contentDir) })
+    const posts = loadMarkdownPosts({ contentDir: resolve(ROOT, cfg.contentDir) }).map((post) => ({
+      ...post,
+      canonical: `${cfg.base}/blog/${post.date}-${post.slug}/`,
+    }))
     const renderedAdoc = new Map(
       await Promise.all(
         posts
@@ -85,7 +89,13 @@ describe("NewsML-G2 spoke feed", () => {
     const tmp = mkdtempSync(join(tmpdir(), "interscript-newsml-"))
     try {
       emitNewsml({
-        spoke: { id: cfg.id, name: cfg.name, base: cfg.base },
+        spoke: {
+          id: cfg.id,
+          name: cfg.name,
+          base: cfg.base,
+          guidPrefix: cfg.guidPrefix,
+          postsPath: "blog",
+        },
         posts,
         outDir: tmp,
         renderBody: (body, post) =>
