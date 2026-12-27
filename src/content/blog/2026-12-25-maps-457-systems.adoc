@@ -29,9 +29,72 @@ Indic series.
 |UN |32 systems
 |===
 
-Browse all 457 at https://interscript.org/maps[/maps], by issuing body at
-https://interscript.org/authorities[/authorities], or compare two authorities
-on the same name at https://interscript.org/compare[/compare].
+The long tail matters as much as the head: `var` (the various-systems
+authority) carries 18, BSI 11, BIS 10, ICAO 9, ELOT 4 and MVD 4, and the
+remaining authorities one to three systems each. By script the catalogue is
+dominated by Cyrillic — 174 systems — followed by Arabic (48), Devanagari
+(36), Greek (16), Hangul (11), Bengali and the Japanese syllabaries (10
+each) and Ethiopic (9), with the rest spread across the 54 ISO 15924 source
+codes the registry covers.
+
+Every number in that table is derived from the map registry at build time,
+not typed into a page. The same derivation drives the system pages, the
+authority index and the public status dashboard, so a map added to the
+registry appears everywhere at once and the counts cannot drift from the
+artefacts they describe.
+
+== What a system page shows
+
+Each of the 457 systems has its own page: the authority and the standard it
+comes from, the language code, the source and destination scripts, the
+mapping counts, the invertibility class, a live in-browser preview of the
+map running on your own text, and the full rule chart of the system. A
+cataloguer checking a doubtful romanization can read the rule that produced
+it; a developer can see exactly which code points a system touches.
+
+The rule chart is the map itself, rendered: the ordered rules the engine
+executes, in the order it executes them. That is the difference between a
+transliteration *library* and a transliteration *standard* — a library gives
+you an output, a standard gives you the output *and* the clause that
+produced it.
+
+== Invertibility is measured, not asserted
+
+Can you get back from the Latin form to the original script? The catalogue
+answers that per system, and the answer is a measurement rather than a
+claim. Systems are classed as lossless one-to-one (reversible), lossy
+many-to-one, or context-only, with the pair counts and the number of
+context-dependent rules recorded beside the class in the coverage ledger.
+
+Across today's registry, 102 systems are lossless one-to-one and 214 are
+lossy many-to-one; one is context-only, and the remainder carry no class in
+the catalogue yet. The practical reading is important: a many-to-one system
+is not a defective system. A romanization that writes many characters with
+the same syllable is many-to-one by nature — the Academia Sinica Tongyong
+Pinyin system (`acadsin-zho-Hani-Latn-2002`) records 22,411 rule pairs and
+396 many-to-one collisions, and no reversible encoding of it could exist.
+The class tells you that the round trip is not free, not that the map is
+wrong.
+
+== Where the maps come from
+
+The registry is built from https://github.com/interscript/maps[the maps
+repository], where every map is an executable, test-carrying source file
+with a named authority and a source document — 16,325 embedded tests drawn
+from those documents, all green.
+
+Provenance is recorded per map, and where the project had to work from a
+draft it says so. The six ISO 2026-edition systems added in maps v3.3.2 are
+the clearest example: three are encoded from purchased published editions
+acquired from the ISO Store (`iso-kat-Geor-Latn-9984-2026`,
+`iso-hye-Armn-Latn-9985-2026` and `iso-prs-Arab-Latn-233-3-2026`), each
+carrying exhaustive per-row embedded tests generated from its row-sources
+provenance artifact; three are encoded from FDIS ballot copies and await
+verification against the published editions (`iso-rus-Cyrl-Latn-9-2026`,
+ballot N127, and the ISO/FDIS 233-1:2026 Arabic pair, ballot N129). The
+metadata of each of those maps names the ballot, the document date and the
+stage, so a reader can tell a published-edition map from a ballot-stage one
+without asking.
 
 == The 2026 edition wave
 
@@ -42,7 +105,7 @@ on the same name at https://interscript.org/compare[/compare].
 |System |Standard
 
 |`iso-rus-Cyrl-Latn-9-2026` |ISO/FDIS 9:2026 — Cyrillic into Latin
-|`iso-*-15919-2026` (16 ids) |ISO/DIS 15919:2026 — Indic scripts into
+|`iso-*-15919-2026` (17 ids) |ISO/DIS 15919:2026 — Indic scripts into
 Latin (Bengali, Gujarati, Kannada, Malayalam, Odia, Punjabi, Sinhala, Tamil,
 Telugu, and more)
 |`iso-ara-Arab-Latn-233-2026` and `-modified` |ISO 233-1:2026 — Arabic
@@ -89,7 +152,50 @@ curl -X POST 'https://api.interscript.org/v1/transliterate' \
 Every system is a single ISC source file: a metadata block (authority, id,
 language, scripts, source URL) and an ordered set of rules, with its embedded
 tests in the same file. The same `.isc` source is compiled by one engine and
-run identically in Ruby, Python, TypeScript and Rust. Want to add an
-authority's system? Start at https://interscript.org/contributing[/contributing]
-and the
+run identically in Ruby, Python, TypeScript and Rust.
+
+The shape is small enough to read on one screen. A `system` header names the
+authority, the language, the script pair and the year; the `metadata` block
+carries the authority id, the standard's name, the URL it was published at,
+the creation date, a description and any number of `note` lines recording
+what the encoder had to decide; the `tests` block holds the input/output
+pairs the map must reproduce; and `stage main` holds the rules themselves —
+`sub` calls that replace a pattern with a string, grouped in `parallel`
+blocks where the rules must all see the same input string rather than each
+other's output, with `any(...)`, `maybe` and capture items for the cases a
+plain pair cannot express.
+
+Three properties of that shape do most of the work:
+
+* *The tests live with the rules.* A map that cannot reproduce its own
+  embedded tests does not load, so the standard's worked examples are the
+  regression suite — not documentation that drifts.
+* *Rulesets are shared.* Maps that implement the same clause of the same
+  standard can run from a common ruleset library — the ISO 233-1:2026 Arabic
+  pair, the strict clause-4 system and the clause-5 modified system, share
+  the `ara-latn-233-2026` library — so a correction lands once.
+* *Reversibility is a per-rule decision.* Every command takes a
+  `reverse_run` keyword, so a map can be run backwards where the standard
+  allows it and refuse where it does not, and two maps compose under a
+  `map1|map2` name.
+
+Want to add an authority's system? Start at
+https://interscript.org/contributing[/contributing] and the
 https://interscript.org/docs/Map_Editing_Guide[map editing guide].
+
+== What is not covered yet
+
+The gap list is tracked, not hidden. On the ISO side the open items are the
+ISO 9 non-Russian Cyrillic coverage check, ISO 7089/7098 Chinese pinyin and
+the remaining ISO 15919 Indic scripts — the source documents are not yet in
+the project's reference collection, and acquisition is owner-held. On the
+ALA-LC side the batch campaigns landed through 2026-11-09; the systems still
+recorded without a source document in the collection (moghol, bashkir,
+chuvash, udmurt, komi, yakut/sakha, N'Ko, tod-oirat) are recorded in the
+campaign ledger rather than encoded from memory. For ICAO and UNGEGN the
+source-document diff against the registry is complete and the UNGEGN
+editions are in the reference library.
+
+Browse all 457 at https://interscript.org/maps[/maps], by issuing body at
+https://interscript.org/authorities[/authorities], or compare two authorities
+on the same name at https://interscript.org/compare[/compare].

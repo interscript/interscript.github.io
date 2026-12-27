@@ -15,7 +15,7 @@ deprecated.
 |===
 |Runtime |Release |Install
 
-|Ruby |`interscript` 3.9.3 |`gem install interscript`
+|Ruby |`interscript` 3.9.5 |`gem install interscript`
 |Python |`interscript` 0.3.1 |`pip install interscript`
 |TypeScript |`interscript` 6.1.0 |`npm install interscript`
 |Rust |`interscript` 0.4.4 |`cargo add interscript`
@@ -40,6 +40,31 @@ Parity is the structure, not a promise: the golden capture — 16,322 rows
 across the corpus — replays byte-exact through the native engine and the wasm
 engine, and the embedded tests pass 16,322 / 0 through both.
 
+== Why one engine
+
+The alternative — one engine per runtime, each kept in step by hand — is what
+the project had, and its cost was not speed but doubt. When Ruby and
+TypeScript disagreed about a string, "which one is right?" had no structural
+answer: both were the implementation, so the tie was broken by reading two
+code bases and choosing. With one kernel the question disappears. The
+runtimes execute the same compiled rules, so a difference between them is a
+build failure rather than a judgement call.
+
+What a user gets from that is narrower than "faster" and more useful: the
+same input yields the same bytes in a Ruby rake task, a Python data pipeline,
+a browser widget and a Rust CLI. A conformance suite written against one
+runtime is evidence about all four, a bug reported against one is a bug in
+one place, and the documentation stops needing a per-runtime footnote for
+every edge case. The measured version of that claim is public — the
+https://interscript.org/status[/status dashboard] runs every map's test
+directive through both Ruby and TypeScript and compares the outputs byte for
+byte, and https://interscript.org/benchmarks[/benchmarks] replays the same
+golden capture through each runtime.
+
+The same discipline is why the gaps in the last section are listed as gaps:
+with one engine, an unimplemented construct has exactly one place to be
+unimplemented, and it can be named.
+
 == What shipped
 
 [cols="1,2"]
@@ -50,11 +75,13 @@ engine, and the embedded tests pass 16,322 / 0 through both.
 |The core engine; 0.4.4 adds the plane model kind (K-pass mask-predict
 decode), the index-v20 pin, and reverse-name lookup with the detector.
 
-|Ruby gem `interscript` 3.9.3
+|Ruby gem `interscript` 3.9.5
 |The native engine is the default (`Interscript::NativeEngine`, since 3.9.0).
 Platform gems ship one binary per Ruby minor — 3.3, 3.4, 4.0 and 4.1 on
 Linux (glibc and musl), macOS and Windows. Ractor-safe extension with
-per-Ractor state (3.9.2). BSD-3-Clause.
+per-Ractor state (3.9.2); Ruby 4.1.0 is certified (3.9.4), and 3.9.5 runs the
+Regexp executor and ISC parsing on parsanol's native tier there, so a plain
+`gem install` on 4.1 no longer lands on the FFI tier. BSD-3-Clause.
 
 |Python `interscript` 0.3.1
 |A PyO3 extension over the same crate is the default engine, with the
