@@ -44,7 +44,7 @@ https://interscript.org/ml[/ml]:
 |`fas-vocalized-base-1.0` |Persian vocalization |clean-docs CER 0.6527% (int8, 1.6 GiB)
 |`fas-vocalized-poetry-1.0` |Persian poetry register |poetry CER 14.84% (int8, 1.6 GiB)
 |`ara-vocalized-2.0` |Arabic vocalization |DER 2.2864 (fp32, 2.6 GiB)
-|`ara-vocalized-small-2.1` |Arabic vocalization |DER 4.57 full-set (int8, 256 MiB)
+|`ara-vocalized-small-2.1-int8` |Arabic vocalization |DER 4.5701 full-set (int8, 256 MiB)
 |`tha-phonemic-small-1.0` |Thai G2P |PER 2.85 (int8, 246 MiB)
 |`tha-phonemic-small-1.0-int4` |Thai G2P, 4-bit |PER 2.85 — same decode as int8 (int4, 193 MiB)
 |`fas-phonemic-1.0` |Persian G2P |CER 1.6 (fp32, 2.6 GiB)
@@ -55,6 +55,44 @@ Two tiers serve two clients: full-precision (fp32) server models for quality,
 and quantized (int8, int4) client models small enough for the browser —
 `tha-phonemic-small-1.0-int4` is 193 MiB and its 4-bit decode is
 byte-identical to the int8 artifact.
+
+== The shape of the catalogue
+
+The 43 entries split 34 diacritization, 8 grapheme-to-phoneme and 1
+transliteration, and by language 18 Arabic, 7 Hebrew, 7 Urdu, 4 Thai, 3
+Persian, 2 Khmer and 2 joint Hebrew+Urdu folds. By precision the split is 18
+full-precision (fp32) artifacts in the server tier and 25 distilled or
+quantized ones in the client tier — 21 int8, 2 int4 and 2 fp16. Seven
+artifacts are too big for a single GitHub release asset and ship as two
+sha256-verified parts each instead: `heb-vocalized-1.0`, `heb-vocalized-1.1`,
+`ara-vocalized-1.0`, `ara-vocalized-2.0`, `tha-phonemic-base-1.0`,
+`fas-phonemic-1.0` and `urd-ipa-base-1.0`.
+
+Reading an entry takes four fields. *Task* says what conversion the model
+performs; *precision* says which tier it is in and therefore what it costs to
+run; *size* is the download; and *metrics* carries the measured numbers with
+their names — a model is not published without a metric beside its teacher's
+on the same harness. The parity figure on each entry is the sample count
+behind its cross-runtime parity gate, so even that claim has a sample size
+attached.
+
+== What the byte-identical promise covers
+
+The neural layer ships byte-identical output from Ruby, Python and
+TypeScript, and the boundary is measured rather than assumed. Full-precision
+artifacts (fp32, fp16) are byte-identical on every machine tested.
+Quantized artifacts (int8, int4) run smaller and faster, but on different CPU
+types their outputs can differ slightly — tiny numerical differences flip
+decisions the model was nearly undecided on anyway — so for those the
+guarantee is quality-level, and each artifact carries its measured difference
+from the full-precision version in its metadata.
+
+The same honesty applies to the numbers themselves. Every shipped student is
+distilled from a frozen teacher and gated on a pre-agreed error budget, and
+the results log behind every metric is public — including the corrections:
+an earlier Arabic model was published with a score of 4.82, two independent
+re-measurements of the released files agreed on 5.08, and the original number
+was withdrawn rather than quietly left standing.
 
 == Use a model, in three lines per runtime
 

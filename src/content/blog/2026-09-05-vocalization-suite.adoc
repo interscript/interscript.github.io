@@ -35,6 +35,75 @@ champions, with zero interference. Arabic vocalization models
 `ara-vocalized-layerdrop-1.0-int4`) sit beside the suite in
 https://interscript.org/ml[the neural layer catalogue].
 
+== What the numbers mean
+
+Two metrics carry this family. *DER* — diacritization error rate — counts how
+much of the restored marking is wrong; *CER* — character error rate — counts
+wrong characters. Both are lower-is-better, both are quoted from the release
+records, and each release is scored on the metric its gate was written
+against: the Hebrew and Arabic lines report DER, the Urdu and Persian lines
+CER. A number without its protocol is a slogan, so the protocol ships beside
+it — greedy decoding, on the shipped artifact, at the size printed next to
+the model.
+
+The gate comes before the training, not after. A release names the error
+budget it must meet, then reports the measured value against it:
+`fas-vocalized-poetry-1.0` clears a 15.1375% gate at 14.84% poetry CER,
+`urd-vocalized-2.1` clears a 3.77% gate at 3.632%, and the joint
+Hebrew+Urdu model was gated on the same per-language test sets as the
+champions it beats — 0.995207 teacher-forced agreement over 17,108 positions,
+with the int8 fold's CER 6.7019pp against a 7.2398 bound.
+
+Quantization is measured too, which is the part most model catalogues skip.
+Every int8 or int4 artifact carries its measured delta from the
+full-precision original on a fixed sample: `fas-vocalized-base-1.0` moves
+0.0769pp of CER over 600 samples, the poetry specialist 0.0184pp over 600.
+That is the difference between "we also ship a small one" and a claim you can
+check.
+
+== The boundary of the byte-identical claim
+
+The suite ships byte-identical output from Ruby, Python and TypeScript, and
+the boundary of that claim is measured rather than vague. Models stored at
+full precision — fp32, fp16 — produce byte-identical output on every machine
+tested. Quantized models (int8, int4) run smaller and faster, but on
+different CPU types their outputs can differ slightly: tiny numerical
+differences flip decisions the model was nearly undecided on anyway. For
+those artifacts the guarantee is quality-level, not byte-level, and the
+measured difference from full precision is in the artifact's metadata.
+
+Saying so costs a little and buys the important part: a team choosing the
+1.65 GiB int8 Persian model for a server knows exactly what the choice buys
+and what it does not.
+
+== How to re-derive a number
+
+Each figure above can be re-derived from public pieces: the evaluation
+protocol and the results log
+(https://github.com/interscript/interscript-ml/blob/main/docs/RESULTS.md[docs/RESULTS.md]),
+the raw predictions for every published run
+(https://github.com/interscript/interscript-ml/releases/tag/frontier-predictions-v1[frontier-predictions-v1]),
+and the reference inputs and outputs the three runtimes are pinned against
+(https://github.com/interscript/interscript-ml/releases/tag/golden-v1[golden-v1]).
+For the Arabic lines the benchmark itself is public —
+https://huggingface.co/datasets/Misraj/SadeedDiac-25[SadeedDiac-25] — and the
+scoring tool installs with `pip install interscript-ml-tools[sadeed]`.
+
+That loop has already been used against us, which is the point of publishing
+it. An earlier Arabic model was released with a score of 4.82; two
+independent re-measurements of the released files agreed on 5.08 instead, and
+the original number was withdrawn with a correction entry explaining what
+changed. A metric you cannot check is a slogan.
+
+== What did not work
+
+Not every approach paid off, and the failures are recorded next to the
+successes. Attempts to close the quality gap between the small student models
+and their teachers by adding more classical training text, changing the text
+mixture, or training on the model's own mistakes all failed, with
+measurements in the results log. They are published because they define what
+the current models are, and what has already been ruled out.
+
 == Vocalize, in three lines per runtime
 
 A model id resolves against the models index, downloads once, and is
