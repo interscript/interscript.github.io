@@ -825,6 +825,14 @@ const firstBaselines = [
           {Math.round(competitorColdMedians.unidecode)} ms, AnyAscii{" "}
           {Math.round(competitorColdMedians.anyascii)} ms.
         </p>
+        <p class="fine-print">
+          The Hangul group is the outlier: <code>var-kor-Hang-Latn-mr-1939</code> is a 343-rule
+          contextual McCune–Reischauer pipeline rather than a syllable table. Its throughput is
+          tracked in{" "}
+          <a href="https://github.com/interscript/interscript-rs/issues/86">interscript-rs#86</a>{" "}
+          and the first-result cost in{" "}
+          <a href="https://github.com/interscript/interscript-rs/issues/87">interscript-rs#87</a>.
+        </p>
         <p>
           This is a script-level comparison, not a like-for-like rule set. Interscript maps are
           per-authority standards — {comp.coverage.interscript.systems} systems from{" "}
