@@ -1,0 +1,48 @@
+---
+/**
+ * /standards/ics-630-01 — the ICS 630-01 reference collection page.
+ *
+ * Rendered from AsciiDoc (src/content/standards/ics-630-01.adoc) with the
+ * site's prose and table styles; static HTML, readable without JavaScript.
+ */
+import Base from "../../layouts/Base.astro"
+import { renderAsciiDocFile } from "../../content/loaders/asciidoc"
+
+const doc = renderAsciiDocFile("src/content/standards/ics-630-01.adoc")
+const { data, body } = doc
+---
+
+<Base title={`${data.title} — Interscript`} description={data.summary}>
+  <div class="container standards-page">
+    <article class="doc">
+      <a href="/authorities" class="back">← Authorities</a>
+      <p class="eyebrow eyebrow-accent">Standards collection</p>
+      <h1>{data.title}</h1>
+      <div class="adoc-body prose" set:html={body} />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .standards-page {
+    padding-block: 2rem 5rem;
+  }
+  .doc {
+    max-width: 52rem;
+    min-width: 0;
+  }
+  .back {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    color: var(--color-stone);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .back:hover {
+    color: var(--color-highlight);
+  }
+  .doc h1 {
+    margin: 0.75rem 0 1rem;
+    font-size: var(--text-h1);
+  }
+</style>

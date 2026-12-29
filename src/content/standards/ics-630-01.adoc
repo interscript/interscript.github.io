@@ -1,0 +1,546 @@
+= ICS 630-01 — Foreign Language Transliteration Standards
+
+[.lead]
+Intelligence Community Standard 630-01, _Foreign Language Transliteration Standards_, is the
+U.S. Intelligence Community's standard for transliterating personal names from non-Roman scripts
+into the Roman alphabet. The Director of National Intelligence issued the standard on 10 August
+2015; its language-specific tables are promulgated as Annexes A to W.
+
+This page describes the standard and its annexes, their provenance and legal basis, the project's
+corpus coverage, and how to obtain and cite each document in the reference collection.
+
+== Identity and scope
+
+ICS 630-01 is a one-page standard issued by the Office of the Director of National Intelligence
+(ODNI) as an Intelligence Community Standard. It is signed by Deborah A. Kircher, ADNI for Human
+Capital, and dated 10 August 2015. Its authority clause cites the National Security Act of 1947,
+as amended; the Intelligence Reform and Terrorism Prevention Act of 2004; Executive Order 12333,
+as amended; the Intelligence Authorization Act of 2003; and Intelligence Community Directive 630,
+_Intelligence Community Foreign Language Capability_.
+
+The stated purpose of the standard (B. PURPOSE):
+
+[quote, ICS 630-01, p. 1]
+____
+Provide standard methods to the Intelligence Community (IC) for transliterating into the Roman
+alphabet personal and place names originally rendered in any language that uses an alphabet
+other than the Roman alphabet.
+____
+
+Policy D.2 delegates the language-specific tables to the Senior Language Authority (SLA) of each
+IC element, promulgated as annexes to the standard:
+
+[quote, ICS 630-01, p. 1]
+____
+Separate Foreign Language Transliteration Standards (FLTS) for individual languages shall be
+developed and reviewed by each IC element's Senior Language Authority (SLA), and promulgated as
+annexes to this IC Standard. FLTS shall be entitled, _Standards for the Transliteration of
+Personal Names in Written Reports and Products._
+____
+
+The annexes are issued by the ADNI for Human Capital through the Foreign Language Program Office
+(FLPO) and are reviewed annually (E.1); each IC element is responsible for compliance (E.2). The
+standard takes effect on the date of signature (F).
+
+== How an annex works
+
+Each of Annexes A to W is a single-language table of consonants, vowels, remarks, and example
+rows applied to names in written reports and products. Annex D (Chinese) has three appendices:
+an IC transliteration table, a conversion table of common Chinese romanization systems, and a
+list of common Chinese surnames.
+
+An annex fixes the IC spelling first and keeps the other spellings alongside it. Annex G
+(Kurdish), for example:
+
+[quote, ICS 630-01, Annex G, p. G-1]
+____
+In cases where an individual's name has already been transliterated in a variant spelling, that
+variant is to be indicated as found in parentheses immediately following its rendition in the
+transliteration standard (e.g., Nawshirwan Mustafa (also seen as Nushirwan Mustafa, Noshirwan
+Mustafa or Anoshirwan Mustafa); Mala Bakhtiyar (also seen as Mullah Bakhtiar, Malla Baxtiar)).
+In addition, if the original Cyrillic or Perso-Arabic-script spelling is known, that spelling
+should also appear in parentheses following the name...
+____
+
+The same convention is stated in the other annexes: the standard rendition comes first, a
+previously transliterated form may follow in parentheses, and the original-script spelling is
+given where it is known. The annexes say they are "not intended to eliminate variations of a
+name that can contribute forensic information"; the convention is "designed to ensure that vital
+forensic information is not lost".
+
+== What the standards are used for
+
+The policy states why the IC standardises transliteration (D.1):
+
+[quote, ICS 630-01, p. 1]
+____
+Standardized transliteration within the IC on all finished analytical reports and products
+eliminates, or at a minimum dramatically mitigates the effects of, variation, thereby reducing
+issues associated with populating, indexing, and searching databases and other informational
+repositories; targeting of individuals and locations; and pursuing forensic analysis.
+____
+
+The aim of each annex is a "consistent Romanized (English) transliteration" — a romanized
+transcription readable to the non-specialist — for identity resolution and name matching in IC
+reporting, with variant spellings preserved for forensic comparison.
+
+=== Relationship to geographic-name romanization
+
+Geographic names are romanized under a separate system of authorities. The annexes that name an
+outside authority name the Board on Geographic Names:
+
+* Annex A (Arabic): "This system, adapted from the Board on Geographic Names, is the Intelligence
+  Community (IC) standard for the transliteration of Arabic names ..."
+* Annex K (Russian): "This system, adapted from the Board of Geographic Names (BGN) Romanization
+  system for Russian (1947), is the Intelligence Community (IC) standard ..."
+* Annex O (Bulgarian): "This standard matches both the Bulgarian national standard adopted in
+  2009 and the Board of Geographic Names / Permanent Committee on Geographic Names standard
+  adopted in 2013."
+
+BGN/PCGN — the United States Board on Geographic Names (BGN) and the Permanent Committee on
+Geographical Names for British Official Use (PCGN) — is the geographic-name romanization
+authority; the project encodes its tables separately under the BGN/PCGN authority. ICS and
+BGN/PCGN are separate authorities with separate outputs: a language can have both an ICS
+personal-name table and a BGN/PCGN geographic-name table, and their romanizations can differ.
+(Annex O is a case where the Bulgarian IC standard matches the 2013 BGN/PCGN standard.)
+
+[NOTE]
+====
+A recorded claim attributes the systems to NGA and describes the use of romanization for
+geographic names at NGA; neither is documented in the collection (see <<open-questions>>).
+====
+
+[#documents]
+== Documents
+
+The reference collection holds 29 PDF documents for ICS 630-01: the standard, the 23 annexes (A
+to W), the three appendices to Annex D, the 2018 Revision of Annex J, and v2 of Annex M. Every
+document is listed below with its annex, edition or date, page count, format, SHA-256 checksum,
+and a download link.
+
+The documents are distributed from the `ics-630-01` GitHub Release of the public reference
+repository:
+https://github.com/interscript/interscript-references/releases/tag/ics-630-01[interscript/interscript-references].
+Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS` manifest.
+
+[#documents-table,cols="4,1,2,1,1,4,1",options="header"]
+|===
+| Document | Annex | Edition / date | Pages | Format | SHA-256 | Download
+
+| Foreign Language Transliteration Standards
+| —
+| 10 August 2015
+| 1
+| PDF
+| `e20a7cf0b4dd6f56a3a6b8b819d7a7b865a61fbbbdb8b43d2a254d97720c6dd3`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/ics-630-01-foreign-language-transliteration-standards.pdf[Download]
+
+| Standards for the Transliteration of Arabic Personal Names in Written Reports and Products
+| A
+| 2015-08-12
+| 4
+| PDF
+| `6c57f45bcbffa9609a6391b233b2c64065deb8691c36ed03485ddc9f6b81c591`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-a-arabic-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Belarusian Personal Names in Written Reports and Products
+| B
+| 2015-08-12
+| 2
+| PDF
+| `c60328fb5dd032cc0c67f83805c75ed6b87ae0ae196cb89bdaa7006a3de8845d`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-b-belarusian-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Chechen Personal Names in Written Reports and Products
+| C
+| 2015-08-12
+| 3
+| PDF
+| `153e3ebc3f2b1e10c5b36986e054ca79a92e0991db96b256dcf460a250842bc8`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-c-chechen-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Chinese Personal Names in Written Reports and Products
+| D
+| 2015-08-12
+| 3
+| PDF
+| `2f7d4c671def11f411eaabc88fbe5642340a58dd4fc76978480ba773bf3bb047`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-chinese-personal-names.pdf[Download]
+
+| Appendix A: IC Transliteration Table
+| D, Appendix A
+| 2015-08-12
+| 1
+| PDF
+| `07c13cb1507303c3165a5b2eb45893c2008ec8b7cd750ce2ad3c9d9b91c11b87`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-appendix-a-ic-transliteration-table.pdf[Download]
+
+| Appendix B: Conversion Table of Common Chinese Romanization Systems
+| D, Appendix B
+| 2015-08-12
+| 14
+| PDF
+| `d364d627a19c3350874388a1c09660c9af579f76b15366736f91974a6594bf40`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-appendix-b-common-chinese-romanization-systems.pdf[Download]
+
+| Appendix C: List of Common Chinese Surnames
+| D, Appendix C
+| 2015-08-12
+| 4
+| PDF
+| `76dbf4958c1f1bd2f7edc5e179be17cfa9241692d89d366faecc52ef0d48cb68`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-appendix-c-common-chinese-surnames.pdf[Download]
+
+| Standards for the Transliteration of Georgian Personal Names in Written Reports and Products
+| E
+| 2015-08-12
+| 2
+| PDF
+| `81cabc47efb321f20ec76632e1cd20c390eb787630333f28f3c070eacd90a280`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-e-georgian-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Hindi and Urdu Personal Names in Written Reports and Products
+| F
+| 2015-08-12
+| 10
+| PDF
+| `a0726ba5af7f5c6b2bb0268e975f0dadfd02228954d55d6272e137a68dbfba52`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-f-hindi-urdu-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Kurdish Personal Names in Written Reports and Products
+| G
+| 2015-08-12
+| 13
+| PDF
+| `582b33b032c0ccbe4f0e690a6852f8dd823f72450d6923c07f0eebd13c9c102b`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-g-kurdish-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Macedonian Personal Names in Written Reports and Products
+| H
+| 2015-08-13
+| 2
+| PDF
+| `f7fc1f714cbe3137a0b664a8126cd33f775e95a59551e8b7783c2f21ff15888d`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-h-macedonian-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Pashto Personal Names in Written Reports and Products
+| I
+| 2015-08-13
+| 11
+| PDF
+| `c1f373566cd725f87716b25a6eb2988eca26973a52f8edb2a5cf82c3ab98d219`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-i-pashto-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Persian (Farsi) and Dari Personal Names in Written Reports and Products
+| J
+| 2015-08-20
+| 7
+| PDF
+| `693f418c251b36aebb42b5789d9e0534c9c2b6c83e7f2afab74f2827e54779ae`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-j-persian-dari-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Persian (Farsi) and Dari Personal Names in Written Reports and Products
+| J
+| 2018 Revision, 2018-11-29
+| 12
+| PDF
+| `2906ce44a61dabe4c9e1f09de26c3b7d903283133004d59339c354ed09b8a5a1`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-j-persian-dari-personal-names-2018-revision.pdf[Download]
+
+| Standards for the Transliteration of Russian Personal Names in Written Reports and Products
+| K
+| 2015-08-20
+| 2
+| PDF
+| `8dfb09f390ce7a6066e04b317c37ea04d64ab8712b0ac2350a8cd44b6509060d`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-k-russian-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Serbian Personal Names in Written Reports and Products
+| L
+| 2015-08-20
+| 2
+| PDF
+| `e685c7fdd86991ea3780f97b868111a27dab4d910cf290d55f6afca095a57003`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-l-serbian-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Ukrainian Personal Names in Written Reports and Products
+| M
+| 2015-08-20
+| 2
+| PDF
+| `0144354f5c2d0e81ea2ecc461568dde209cac4c87f29d76098f631ad67fdecb6`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-m-ukrainian-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Ukrainian Personal Names in Written Reports and Products
+| M
+| v2, 2017-12-30
+| 2
+| PDF
+| `4e0ad2914f8d94dc625274d038bd443d29e34d729af348ecb4de627000af63dd`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-m-ukrainian-personal-names-v2.pdf[Download]
+
+| Standards for the Transliteration of Tajik Personal Names in Written Reports and Products
+| N
+| 2017-07-17
+| 2
+| PDF
+| `507116ca68620a5040dc01998de8d052007ab60cb2b703ccfd5733183b62f7f1`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-n-tajik-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Bulgarian Personal Names in Written Reports and Products
+| O
+| 2017-07-17
+| 2
+| PDF
+| `3b810874d995c72f225f104280b39b91a0f1fa9eadd953c1f5b49c0551b876f1`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-o-bulgarian-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Azeri Personal Names in Written Reports and Products
+| P
+| 2018-03-03
+| 2
+| PDF
+| `a0f5cff290245e2ede94cb9fe9ac72f0b532b57c8deb022c2dc372fd251b3542`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-p-azeri-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Kazakh Personal Names in Written Reports and Products
+| Q
+| 2018-03-03
+| 3
+| PDF
+| `4c5af27877b620de11e3002a12d111d0daab0c04b88f0cc850815bce37d736de`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-q-kazakh-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Kyrgyz Personal Names in Written Reports and Products
+| R
+| 2018-03-03
+| 2
+| PDF
+| `f66d8b53a0d4dac7f42b3d0fb72c35061c28eeb3d6d9631ea2305499a4840b99`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-r-kyrgyz-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Tatar Personal Names in Written Reports and Products
+| S
+| 2018-03-03
+| 3
+| PDF
+| `00e5a7d8ab056ebb55a2fb4dcb473ee5152ec482dbc86ba21c61c97baf5e6adc`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-s-tatar-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Turkmen Personal Names in Written Reports and Products
+| T
+| 2018-03-03
+| 3
+| PDF
+| `df4d5684c856cf00ce06d53341019e21a8b020a16f40435aa655d42954505bdf`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-t-turkmen-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Uyghur Personal Names in Written Reports and Products
+| U
+| 2018-03-03
+| 2
+| PDF
+| `b116410701972c637c7baf3c98d1de02a4a8cd25ffe9250c65c661d2103b52fd`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-u-uyghur-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Uzbek Personal Names in Written Reports and Products
+| V
+| 2018-03-03
+| 2
+| PDF
+| `2cfb421e056a315968e1de5a86d0d2452f6fb77572f45f8280ea5086c5cf8169`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-v-uzbek-personal-names.pdf[Download]
+
+| Standards for the Transliteration of Korean Personal Names in Written Reports and Products
+| W
+| 2018-01-04
+| 7
+| PDF
+| `4a4666d1b0f90bde7bd311273f540d6cc8641ac9b8dd7277a88ca36a9217cbc2`
+| https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-w-korean-personal-names.pdf[Download]
+|===
+
+Edition or date: the standard's date is the date on its face (10 August 2015). For the other
+documents the date is the creation date recorded in the PDF's metadata, YYYY-MM-DD. The
+collection holds two revised documents — the 2018 Revision of Annex J and v2 of Annex M — named
+in the edition column.
+
+The SHA-256 checksum is of the downloadable file. Each distributed copy carries a per-page
+watermark footer, added by Interscript —
+"Distributed by the Interscript reference collection · https://interscript.org/standards/ics-630-01"
+— and the document text is otherwise unchanged. The original scans in the collection are
+unchanged.
+
+[#legal-basis]
+== Legal basis and use
+
+ICS 630-01 is issued by ODNI as an Intelligence Community Standard; the annexes are promulgated
+under it. The documents are works of the United States Government and are not subject to
+copyright in the United States (17 U.S.C. § 105).
+
+The collection is recorded as obtained by Ribose through a Freedom of Information Act (FOIA)
+request to the U.S. Federal Government; the FOIA response letter and the request details are
+not part of the collection (see <<open-questions>>).
+
+The documents that print a classification line are marked UNCLASSIFIED. Annexes N through V
+print no classification line. No other restriction is printed on any document: there is no
+FOUO, NOFORN, LIMDIS or CUI marking and no copyright notice.
+
+Interscript distributes these copies through the GitHub Release linked from <<documents>>; each
+is the collection's document with the watermark footer added.
+
+[#coverage]
+== Corpus coverage
+
+The project's map corpus encodes 32 ODNI systems covering all 23 annexes (A to W). Each map page
+carries the map's source document, description, rule chart, and reference test vectors; the
+authority page lists every ODNI system: link:/authorities/odni[/authorities/odni].
+
+[#annex-coverage,cols="1,1,4",options="header"]
+|===
+| Annex | Language | Maps in the corpus
+
+| A
+| Arabic
+| link:/maps/odni-ara-Arab-Latn-2004[odni-ara-Arab-Latn-2004], link:/maps/odni-ara-Arab-Latn-2015[odni-ara-Arab-Latn-2015]
+
+| B
+| Belarusian
+| link:/maps/odni-bel-Cyrl-Latn-2015[odni-bel-Cyrl-Latn-2015]
+
+| C
+| Chechen
+| link:/maps/odni-che-Cyrl-Latn-2015[odni-che-Cyrl-Latn-2015]
+
+| D
+| Chinese
+| link:/maps/odni-zho-Hani-Latn-2015[odni-zho-Hani-Latn-2015]
+
+| E
+| Georgian
+| link:/maps/odni-kat-Geor-Latn-2015[odni-kat-Geor-Latn-2015]
+
+| F
+| Hindi and Urdu
+| link:/maps/odni-hin-Deva-Latn-2004[odni-hin-Deva-Latn-2004], link:/maps/odni-hin-Deva-Latn-2015[odni-hin-Deva-Latn-2015], link:/maps/odni-urd-Arab-Latn-2015[odni-urd-Arab-Latn-2015]
+
+| G
+| Kurdish
+| link:/maps/odni-kur-Arab-Latn-2011[odni-kur-Arab-Latn-2011]
+
+| H
+| Macedonian
+| link:/maps/odni-mkd-Cyrl-Latn-2005[odni-mkd-Cyrl-Latn-2005], link:/maps/odni-mkd-Cyrl-Latn-2015[odni-mkd-Cyrl-Latn-2015]
+
+| I
+| Pashto
+| link:/maps/odni-pus-Arab-Latn-2011[odni-pus-Arab-Latn-2011]
+
+| J
+| Persian (Farsi) and Dari
+| link:/maps/odni-fas-Arab-Latn-2004[odni-fas-Arab-Latn-2004], link:/maps/odni-fas-Arab-Latn-2015[odni-fas-Arab-Latn-2015], link:/maps/odni-prs-Arab-Latn-2004[odni-prs-Arab-Latn-2004], link:/maps/odni-prs-Arab-Latn-2015[odni-prs-Arab-Latn-2015]
+
+| K
+| Russian
+| link:/maps/odni-rus-Cyrl-Latn-2015[odni-rus-Cyrl-Latn-2015]
+
+| L
+| Serbian
+| link:/maps/odni-srp-Cyrl-Latn-2005[odni-srp-Cyrl-Latn-2005], link:/maps/odni-srp-Cyrl-Latn-2015[odni-srp-Cyrl-Latn-2015]
+
+| M
+| Ukrainian
+| link:/maps/odni-ukr-Cyrl-Latn-2015[odni-ukr-Cyrl-Latn-2015]
+
+| N
+| Tajik
+| link:/maps/odni-tgk-Cyrl-Latn-2015[odni-tgk-Cyrl-Latn-2015]
+
+| O
+| Bulgarian
+| link:/maps/odni-bul-Cyrl-Latn-2005[odni-bul-Cyrl-Latn-2005], link:/maps/odni-bul-Cyrl-Latn-2015[odni-bul-Cyrl-Latn-2015]
+
+| P
+| Azeri
+| link:/maps/odni-aze-Cyrl-Latn-2015[odni-aze-Cyrl-Latn-2015]
+
+| Q
+| Kazakh
+| link:/maps/odni-kaz-Cyrl-Latn-2015[odni-kaz-Cyrl-Latn-2015]
+
+| R
+| Kyrgyz
+| link:/maps/odni-kir-Cyrl-Latn-2015[odni-kir-Cyrl-Latn-2015]
+
+| S
+| Tatar
+| link:/maps/odni-tat-Cyrl-Latn-2015[odni-tat-Cyrl-Latn-2015]
+
+| T
+| Turkmen
+| link:/maps/odni-tuk-Cyrl-Latn-2015[odni-tuk-Cyrl-Latn-2015]
+
+| U
+| Uyghur
+| link:/maps/odni-uig-Cyrl-Latn-2015[odni-uig-Cyrl-Latn-2015]
+
+| V
+| Uzbek
+| link:/maps/odni-uzb-Cyrl-Latn-2015[odni-uzb-Cyrl-Latn-2015]
+
+| W
+| Korean
+| link:/maps/odni-kor-Hang-Latn-2015[odni-kor-Hang-Latn-2015]
+|===
+
+All 23 annexes have at least one map. Map coverage is separate from neural-model coverage: the
+neural models (the phonological layer, https://interscript.org/ml[/ml]) are a separate catalogue,
+and the counts above say nothing about neural-model coverage.
+
+[#citation]
+== Citation
+
+Suggested citation for the standard:
+
+----
+Office of the Director of National Intelligence. Intelligence Community Standard 630-01,
+Foreign Language Transliteration Standards. Washington, DC: ODNI, 10 August 2015.
+----
+
+An annex is cited with its letter and title, for example:
+
+----
+Office of the Director of National Intelligence. ICS 630-01, Annex A: Standards for the
+Transliteration of Arabic Personal Names in Written Reports and Products. 2015.
+----
+
+This collection:
+
+----
+Interscript. ICS 630-01 — Foreign Language Transliteration Standards (reference collection).
+https://interscript.org/standards/ics-630-01
+----
+
+A citation for the FOIA release would cite the releasing agency, request date and request number;
+those details are not recorded in the collection (see <<open-questions>>).
+
+[#open-questions]
+== Provenance and open questions
+
+Two provenance statements recorded for the collection could not be verified against the
+documents, and are recorded here as open questions rather than as fact:
+
+* *FOIA request.* The collection is recorded as obtained by Ribose through a Freedom of
+  Information Act (FOIA) request to the U.S. Federal Government. The collection contains no FOIA
+  response letter and records no releasing agency, request date, or request number; none can be
+  cited.
+* *NGA attribution.* The systems are recorded as originating with NGA. No document in the
+  collection names NGA, and the collection contains no document on the use of romanization for
+  geographic names at NGA. The annexes that credit an outside source name the Board on
+  Geographic Names (Annexes A and K) and the Board of Geographic Names / Permanent Committee on
+  Geographic Names (Annex O).
+
+Verified against the documents: the standard is ICS 630-01, signed 10 August 2015 by Deborah A.
+Kircher, ADNI for Human Capital; the annexes are lettered A to W and titled _Standards for the
+Transliteration of ... Personal Names in Written Reports and Products_; the classification
+markings are as stated in <<legal-basis>>.

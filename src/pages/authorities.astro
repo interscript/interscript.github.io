@@ -104,6 +104,13 @@ const totalSystems = Object.values(authorityCounts).reduce((a, b) => a + b, 0)
     </table>
   </section>
 
+  <section class="container standards-link">
+    <p class="eyebrow">Standards collection</p>
+    <p>
+      The ODNI Intelligence Community Standard 630-01 and its Foreign Language Transliteration Standards annexes are documented, with every document's checksum and download, at <a href="/standards/ics-630-01">ICS 630-01 standards →</a>.
+    </p>
+  </section>
+
   <section class="container curated">
     <p class="eyebrow">Curated samples</p>
     <h2>Featured authorities</h2>
@@ -167,6 +174,12 @@ const totalSystems = Object.values(authorityCounts).reduce((a, b) => a + b, 0)
   .auth-table a {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
+  }
+  .standards-link {
+    padding-block: 0 4rem;
+  }
+  .standards-link p:last-child {
+    max-width: 60ch;
   }
   .curated {
     padding-block: 0 4rem;
