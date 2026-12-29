@@ -132,7 +132,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 10 August 2015
 | 1
 | PDF
-| `e20a7cf0b4dd6f56a3a6b8b819d7a7b865a61fbbbdb8b43d2a254d97720c6dd3`
+| `5d050835fd6bde373833f3cc597a1a0545ff303053da1dcdf2f844bcbc8f0213`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/ics-630-01-foreign-language-transliteration-standards.pdf[Download]
 
 | Standards for the Transliteration of Arabic Personal Names in Written Reports and Products
@@ -140,7 +140,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 4
 | PDF
-| `6c57f45bcbffa9609a6391b233b2c64065deb8691c36ed03485ddc9f6b81c591`
+| `89d62dd0a6eb9c5febaa919fb891e8425010eca4ece268fa831e35a113e07205`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-a-arabic-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Belarusian Personal Names in Written Reports and Products
@@ -148,7 +148,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 2
 | PDF
-| `c60328fb5dd032cc0c67f83805c75ed6b87ae0ae196cb89bdaa7006a3de8845d`
+| `53b5925fc8286a624be34f4915b1a698f8c490d436cc9d9a06910ab70e5317d8`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-b-belarusian-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Chechen Personal Names in Written Reports and Products
@@ -156,7 +156,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 3
 | PDF
-| `153e3ebc3f2b1e10c5b36986e054ca79a92e0991db96b256dcf460a250842bc8`
+| `f302b44d888496e5d6c2360db597582d6df4837f175045394340ad7d4171fad0`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-c-chechen-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Chinese Personal Names in Written Reports and Products
@@ -164,7 +164,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 3
 | PDF
-| `2f7d4c671def11f411eaabc88fbe5642340a58dd4fc76978480ba773bf3bb047`
+| `6a41534a96cb596d257b8423803031c3978a4e008beee3c2d85f3e48996e2175`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-chinese-personal-names.pdf[Download]
 
 | Appendix A: IC Transliteration Table
@@ -172,7 +172,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 1
 | PDF
-| `07c13cb1507303c3165a5b2eb45893c2008ec8b7cd750ce2ad3c9d9b91c11b87`
+| `67f54e6065d0013c42bf2e506d84bc015bff9d1631f5482776393bdb5f905a86`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-appendix-a-ic-transliteration-table.pdf[Download]
 
 | Appendix B: Conversion Table of Common Chinese Romanization Systems
@@ -180,7 +180,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 14
 | PDF
-| `d364d627a19c3350874388a1c09660c9af579f76b15366736f91974a6594bf40`
+| `1956805f7fa2db08a4b5b70f3f25ec91ff3db24fe67c1e7eaab300c5582cff57`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-appendix-b-common-chinese-romanization-systems.pdf[Download]
 
 | Appendix C: List of Common Chinese Surnames
@@ -188,7 +188,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 4
 | PDF
-| `76dbf4958c1f1bd2f7edc5e179be17cfa9241692d89d366faecc52ef0d48cb68`
+| `a1e80ed81d1ca9ad034368c792876ca08b8f1c17de9f9985d489db97751ac700`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-d-appendix-c-common-chinese-surnames.pdf[Download]
 
 | Standards for the Transliteration of Georgian Personal Names in Written Reports and Products
@@ -196,7 +196,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 2
 | PDF
-| `81cabc47efb321f20ec76632e1cd20c390eb787630333f28f3c070eacd90a280`
+| `2d9ec081f092802b7bb23cc5a74235fce2fdb5e9b577e2dc4966ba842b765642`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-e-georgian-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Hindi and Urdu Personal Names in Written Reports and Products
@@ -204,7 +204,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 10
 | PDF
-| `a0726ba5af7f5c6b2bb0268e975f0dadfd02228954d55d6272e137a68dbfba52`
+| `09d59da673107d10fc59b9b7880e2298642fe288e865e450967c2bf4ad424365`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-f-hindi-urdu-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Kurdish Personal Names in Written Reports and Products
@@ -212,7 +212,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-12
 | 13
 | PDF
-| `582b33b032c0ccbe4f0e690a6852f8dd823f72450d6923c07f0eebd13c9c102b`
+| `ae8bd30985e1cd7e6609122908397884e1e3f55a5c30ce7e4d57e9694b36d6e9`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-g-kurdish-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Macedonian Personal Names in Written Reports and Products
@@ -220,7 +220,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-13
 | 2
 | PDF
-| `f7fc1f714cbe3137a0b664a8126cd33f775e95a59551e8b7783c2f21ff15888d`
+| `50c73c725dc2fb3c45dca1220022abf90c1d6b3bf8fcb3eadb6fedbf6984a832`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-h-macedonian-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Pashto Personal Names in Written Reports and Products
@@ -228,7 +228,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-13
 | 11
 | PDF
-| `c1f373566cd725f87716b25a6eb2988eca26973a52f8edb2a5cf82c3ab98d219`
+| `ada9e3d3b1cc62bf795df4732c4b34b14c5ed1c4830bb4a2da3117808313b49f`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-i-pashto-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Persian (Farsi) and Dari Personal Names in Written Reports and Products
@@ -236,7 +236,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-20
 | 7
 | PDF
-| `693f418c251b36aebb42b5789d9e0534c9c2b6c83e7f2afab74f2827e54779ae`
+| `12edb0c835c7e88274c746b6dd17bf83c349d59661d90f125aa65ba08a9e025a`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-j-persian-dari-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Persian (Farsi) and Dari Personal Names in Written Reports and Products
@@ -244,7 +244,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018 Revision, 2018-11-29
 | 12
 | PDF
-| `2906ce44a61dabe4c9e1f09de26c3b7d903283133004d59339c354ed09b8a5a1`
+| `f9a24c96f98e2ada59bac693bc2fabaa07726f5d8ac8a95f042874fa8b1ada0d`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-j-persian-dari-personal-names-2018-revision.pdf[Download]
 
 | Standards for the Transliteration of Russian Personal Names in Written Reports and Products
@@ -252,7 +252,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-20
 | 2
 | PDF
-| `8dfb09f390ce7a6066e04b317c37ea04d64ab8712b0ac2350a8cd44b6509060d`
+| `ea6bb9ca0fb1a4f86596a46cea792113905b466e987d84f7fafe2bae9cce8618`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-k-russian-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Serbian Personal Names in Written Reports and Products
@@ -260,7 +260,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-20
 | 2
 | PDF
-| `e685c7fdd86991ea3780f97b868111a27dab4d910cf290d55f6afca095a57003`
+| `e7e357978b6586a8c9cedf6ec11d902ea301be48fe6a3686df40d88d9ac709ad`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-l-serbian-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Ukrainian Personal Names in Written Reports and Products
@@ -268,7 +268,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2015-08-20
 | 2
 | PDF
-| `0144354f5c2d0e81ea2ecc461568dde209cac4c87f29d76098f631ad67fdecb6`
+| `7350016a9ff92b99e0dc3bd2096d2931346499468ed75745c579b41a3da0203c`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-m-ukrainian-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Ukrainian Personal Names in Written Reports and Products
@@ -276,7 +276,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | v2, 2017-12-30
 | 2
 | PDF
-| `4e0ad2914f8d94dc625274d038bd443d29e34d729af348ecb4de627000af63dd`
+| `b9c8804307fd06aa7bff4e24c17ddcc8756191812dea493907510aa9381e2000`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-m-ukrainian-personal-names-v2.pdf[Download]
 
 | Standards for the Transliteration of Tajik Personal Names in Written Reports and Products
@@ -284,7 +284,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2017-07-17
 | 2
 | PDF
-| `507116ca68620a5040dc01998de8d052007ab60cb2b703ccfd5733183b62f7f1`
+| `27e2e2e4a5c1008bb834567222a9e416a22fc6131d08cff779ddfb11740782c0`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-n-tajik-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Bulgarian Personal Names in Written Reports and Products
@@ -292,7 +292,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2017-07-17
 | 2
 | PDF
-| `3b810874d995c72f225f104280b39b91a0f1fa9eadd953c1f5b49c0551b876f1`
+| `d944be7facc4edd4c01dbc753d44c73a645bab53ef714eb1004833270c01cb2f`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-o-bulgarian-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Azeri Personal Names in Written Reports and Products
@@ -300,7 +300,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-03-03
 | 2
 | PDF
-| `a0f5cff290245e2ede94cb9fe9ac72f0b532b57c8deb022c2dc372fd251b3542`
+| `21d35ce1784240eef64ffb4e0aa7f5e4c4b2a59f08ea6fb57192556bd09e41f6`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-p-azeri-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Kazakh Personal Names in Written Reports and Products
@@ -308,7 +308,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-03-03
 | 3
 | PDF
-| `4c5af27877b620de11e3002a12d111d0daab0c04b88f0cc850815bce37d736de`
+| `f9cc915b0f6b0c7902dbdc0ff41d738093df8746b58db5fc78de505348030ac0`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-q-kazakh-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Kyrgyz Personal Names in Written Reports and Products
@@ -316,7 +316,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-03-03
 | 2
 | PDF
-| `f66d8b53a0d4dac7f42b3d0fb72c35061c28eeb3d6d9631ea2305499a4840b99`
+| `d239315abd7b3e423f872acd68cccfd825e78a15f89616d0e54fef04155dc716`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-r-kyrgyz-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Tatar Personal Names in Written Reports and Products
@@ -324,7 +324,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-03-03
 | 3
 | PDF
-| `00e5a7d8ab056ebb55a2fb4dcb473ee5152ec482dbc86ba21c61c97baf5e6adc`
+| `0898a618cbbbb872ba6974b0e5e40db6579ef511aa92058cde026573eaef69dc`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-s-tatar-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Turkmen Personal Names in Written Reports and Products
@@ -332,7 +332,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-03-03
 | 3
 | PDF
-| `df4d5684c856cf00ce06d53341019e21a8b020a16f40435aa655d42954505bdf`
+| `1177ddce01b8b746873591fedb22eb7b4552f79622ac2d2667d07fbc50086ab7`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-t-turkmen-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Uyghur Personal Names in Written Reports and Products
@@ -340,7 +340,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-03-03
 | 2
 | PDF
-| `b116410701972c637c7baf3c98d1de02a4a8cd25ffe9250c65c661d2103b52fd`
+| `23ddaabe0f97c7723b4c05d73c255ef2eade952c96c26227738e51c4a8d810a3`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-u-uyghur-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Uzbek Personal Names in Written Reports and Products
@@ -348,7 +348,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-03-03
 | 2
 | PDF
-| `2cfb421e056a315968e1de5a86d0d2452f6fb77572f45f8280ea5086c5cf8169`
+| `2fd7941bcc16406065e76237aa5de5f7f9d083a879faf6ce0c156dba7d4db104`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-v-uzbek-personal-names.pdf[Download]
 
 | Standards for the Transliteration of Korean Personal Names in Written Reports and Products
@@ -356,7 +356,7 @@ Each PDF has a `.sha256` sidecar file in the release, and a combined `SHA256SUMS
 | 2018-01-04
 | 7
 | PDF
-| `4a4666d1b0f90bde7bd311273f540d6cc8641ac9b8dd7277a88ca36a9217cbc2`
+| `19f681e457cdfd810fa617d448488dec8e82b082f0bb0f93c8b8131c3885577b`
 | https://github.com/interscript/interscript-references/releases/download/ics-630-01/annex-w-korean-personal-names.pdf[Download]
 |===
 
@@ -367,7 +367,7 @@ in the edition column.
 
 The SHA-256 checksum is of the downloadable file. Each distributed copy carries a per-page
 watermark footer, added by Interscript —
-"Distributed by the Interscript reference collection · https://interscript.org/standards/ics-630-01"
+"Distributed by the Interscript reference collection · https://www.interscript.org/standards/ics-630-01"
 — and the document text is otherwise unchanged. The original scans in the collection are
 unchanged.
 
@@ -494,7 +494,7 @@ authority page lists every ODNI system: link:/authorities/odni[/authorities/odni
 |===
 
 All 23 annexes have at least one map. Map coverage is separate from neural-model coverage: the
-neural models (the phonological layer, https://interscript.org/ml[/ml]) are a separate catalogue,
+neural models (the phonological layer, https://www.interscript.org/ml[/ml]) are a separate catalogue,
 and the counts above say nothing about neural-model coverage.
 
 [#citation]
@@ -518,7 +518,7 @@ This collection:
 
 ----
 Interscript. ICS 630-01 — Foreign Language Transliteration Standards (reference collection).
-https://interscript.org/standards/ics-630-01
+https://www.interscript.org/standards/ics-630-01
 ----
 
 A citation for the FOIA release would cite the releasing agency, request date and request number;
