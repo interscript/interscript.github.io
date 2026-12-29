@@ -2205,8 +2205,8 @@
       "nonstandard": {}
     },
     "test": [
-      null,
-      null,
+      "Автономна Республіка Крим",
+      "Avtonomna Respublika Krym",
       null
     ],
     "skip_js": false,
@@ -3297,8 +3297,8 @@
       "nonstandard": {}
     },
     "test": [
-      null,
-      null,
+      "پارس",
+      "pars",
       null
     ],
     "skip_js": false,
@@ -4422,6 +4422,27 @@
       "many_to_one": 6,
       "one_to_many": 0
     }
+  },
+  "bgnpcgn-uig-Arab-Latn-2023": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "bgnpcgn",
+      "id": "2023",
+      "language": "iso-639-2:uig",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "Romanization of Uyghur (BGN/PCGN 2023)",
+      "description": "BGN/PCGN 2023 Romanization Agreement for Uyghur\n    (geographic names in the Uyghur Perso-Arabic script). The agreement\n    reflects the New Uyghur Latin Romanization System (NUL), published\n    by the Xinjiang Language and Writing Systems Committee on 11\n    January 2008, which is based on the Latin Script for Uyghur (LSU).\n    Uyghur is fully alphabetic: all vowels are written.",
+      "url": "https://geonames.nga.mil/geonames/GNSSearch/GNSDocs/romanization/ROMANIZATION_OF_UYGHUR.pdf",
+      "creation_date": "2023",
+      "nonstandard": {}
+    },
+    "test": [
+      "بۇلاقتاغ",
+      "bulaqtagh",
+      null
+    ],
+    "skip_js": false
   },
   "bgnpcgn-ukr-Cyrl-Latn-1965": {
     "class": "Interscript::Node::MetaData",
@@ -7063,8 +7084,8 @@
       "nonstandard": {}
     },
     "test": [
-      null,
-      null,
+      "ΑΘΗΝΑ",
+      "ATHĪNA",
       null
     ],
     "skip_js": false,
@@ -11730,6 +11751,27 @@
       "many_to_one": 1,
       "one_to_many": 0
     }
+  },
+  "var-pan-Arab-Guru-malik-2006": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "var",
+      "id": "malik-2006",
+      "language": "iso-639-2:pan",
+      "source_script": "Arab",
+      "destination_script": "Guru",
+      "name": "Punjabi Machine Transliteration (PMT): Shahmukhi to Gurmukhi (Malik, 2006)",
+      "description": "M. G. Abbas Malik, \"Punjabi Machine Transliteration\"\n    (COLING/ACL 2006, P06-1143): the rule-based Punjabi Machine\n    Transliteration (PMT) system between the Shahmukhi (Arabic script)\n    and Gurmukhi scripts — the character mapping tables 1-3, 5-7 and the\n    dependency rules of section 4.6. The system is deterministic and\n    needs no lexicon; its one requirement is that the input carries the\n    necessary diacritical marks (zabar, zer, pesh, shadda, sukun). The\n    paper reports 98.95% word accuracy on 45,420 words of fully\n    diacritized text.",
+      "url": "https://aclanthology.org/P06-1143.pdf",
+      "creation_date": "2006",
+      "nonstandard": {}
+    },
+    "test": [
+      "آدمی",
+      "ਆਦਮੀ",
+      null
+    ],
+    "skip_js": false
   },
   "var-pra-Deva-Latn-iast-1912": {
     "class": "Interscript::Node::MetaData",

@@ -7,15 +7,23 @@ check.
 
 == What is covered
 
-The map registry contains **457 systems** drawn from
+The map registry contains **459 systems** drawn from
 https://github.com/interscript/maps[the maps repository] — each an
 executable, test-carrying transliteration map with a named authority
-and source document, 16,325 embedded tests from those documents, all
+and source document, 19,186 embedded tests from those documents, all
 green. Browse them on the
 https://interscript.org/maps[map catalogue]; every system has its own
 page with its description, source document, scripts, mapping counts,
 invertibility class, a live in-browser preview, and its full rule
 chart.
+
+The two systems added in maps v3.3.3 are
+`bgnpcgn-uig-Arab-Latn-2023` (the BGN/PCGN 2023 Uyghur agreement,
+built on the New Uyghur Latin romanization) and
+`var-pan-Arab-Guru-malik-2006` (Punjabi Machine Transliteration,
+Shahmukhi to Gurmukhi, from Malik's 2006 paper: tables 1-3, 5-7 and
+the section 4.6 dependency rules; its limits on undiacritized input
+are recorded in the map notes).
 
 Invertibility is measured per system and recorded in the
 https://github.com/interscript/maps/tree/main/docs/coverage[coverage
