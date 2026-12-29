@@ -75,17 +75,32 @@ function iscCode(doc: IscDocument): string {
   return [m["authority_id"], lang, m["source_script"], m["destination_script"], m["id"]].join("-")
 }
 
+// The first four fields of a system code: authority-language-sourceScript-
+// destinationScript. Some corpus maps carry a disambiguating metadata id
+// that extends the file stem (the DIN 1460-2 table rows: `...-1460-2-2011-2`
+// for stem `...-1460-2-2011`; Lepcha `...-2012-09` for `...-2012`) or names
+// the source document instead of the year (`icao-mul-Latn-Latn-9303` for
+// `icao-mul-Latn-Latn-2015`), so the code and its metadata must share the
+// four-field prefix rather than be identical.
+function systemPrefix(doc: IscDocument): string {
+  const m = doc.metadata as Record<string, unknown>
+  const lang = String(m["language"]).split(":").pop()
+  return [m["authority_id"], lang, m["source_script"], m["destination_script"]].join("-")
+}
+
 describe("bundled maps integration", { timeout: 120_000 }, () => {
   it("loads every map in public/maps", () => {
     const maps = loadAllMaps()
     expect(Object.keys(maps).length).toBeGreaterThan(5)
   })
 
-  it("every ISC document parses with a matching system code", () => {
+  it("every ISC document parses with a matching system prefix", () => {
     const maps = loadAllMaps()
     for (const [code, doc] of Object.entries(maps)) {
       if (LIBRARY_STEMS.has(code)) continue // ruleset library, no metadata
-      expect(iscCode(doc), `${code} systemCode`).toBe(code)
+      const prefix = systemPrefix(doc)
+      expect(code.startsWith(`${prefix}-`), `${code} system code prefix (${prefix})`).toBe(true)
+      expect(iscCode(doc).startsWith(`${prefix}-`), `${code} metadata system prefix`).toBe(true)
     }
   })
 
