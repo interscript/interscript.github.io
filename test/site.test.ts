@@ -331,6 +331,50 @@ describe("about page", () => {
   })
 })
 
+describe("live copy — system count drift guard", () => {
+  // Live pages must not hardcode a corpus count that drifts from the
+  // catalogue (the 457→459 refresh #306 left about/api/ml stale).
+  // Blog posts are dated snapshots; benchmarks.astro numbers are dated
+  // measurement records. Dynamic {totalSystems} expressions are
+  // derived at build time and are not literal digits.
+  const catalogue = JSON.parse(
+    readFileSync(resolve(process.cwd(), "src/data/maps-catalogue.json"), "utf8"),
+  ) as Record<string, unknown>
+  const catalogueCount = Object.keys(catalogue).length
+
+  const pageFiles: string[] = []
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir)) {
+      const full = resolve(dir, entry)
+      if (statSync(full).isDirectory()) walk(full)
+      else if (entry.endsWith(".astro") && entry !== "benchmarks.astro") pageFiles.push(full)
+    }
+  }
+  walk(resolve(process.cwd(), "src/pages"))
+
+  it("no live page hardcodes a stale systems/maps count", () => {
+    const patterns = [
+      /\b(\d{2,})[\s-]+systems?\b/gi,
+      /\b(\d{2,})[\s-]+(?:authority-backed\s+)?maps?\b/gi,
+    ]
+    const offenders: string[] = []
+    for (const file of pageFiles) {
+      const src = readFileSync(file, "utf8")
+      for (const pattern of patterns) {
+        for (const match of src.matchAll(pattern)) {
+          if (Number(match[1]) === catalogueCount) continue
+          const line = src.slice(0, match.index).split("\n").length
+          offenders.push(
+            `${relative(process.cwd(), file)}:${line} ${JSON.stringify(match[0])} ` +
+              `(catalogue: ${catalogueCount})`,
+          )
+        }
+      }
+    }
+    expect(offenders).toEqual([])
+  })
+})
+
 describe("Astro whitespace collapse guard", () => {
   // Astro drops the space between text and an inline element when they
   // sit on different source lines ("the\n<a>x</a>" renders "thex").
