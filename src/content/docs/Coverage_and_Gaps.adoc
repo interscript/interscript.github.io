@@ -7,15 +7,28 @@ check.
 
 == What is covered
 
-The map registry contains **459 systems** drawn from
+The map registry contains **473 systems** drawn from
 https://github.com/interscript/maps[the maps repository] — each an
 executable, test-carrying transliteration map with a named authority
-and source document, 19,186 embedded tests from those documents, all
+and source document, 21,515 embedded tests from those documents, all
 green. Browse them on the
 https://interscript.org/maps[map catalogue]; every system has its own
 page with its description, source document, scripts, mapping counts,
 invertibility class, a live in-browser preview, and its full rule
 chart.
+
+The fourteen systems added in maps v3.3.4 are five BGN/PCGN maps —
+`bgnpcgn-mya-Mymr-Latn-1970` (Burmese), `bgnpcgn-heb-Hebr-Latn-1962`
+(Hebrew), `bgnpcgn-khm-Khmr-Latn-1972` (Khmer),
+`bgnpcgn-lao-Laoo-Latn-1966` (Lao) and `bgnpcgn-shn-Shan-Latn-2011`
+(Shan) — and nine ALA-LC maps: ADLaM Fula
+(`alalc-ful-Adlm-Latn-2023`), Hebrew and Yiddish
+(`alalc-heb-Hebr-Latn-2011`, `alalc-yid-Hebr-Latn-2011`), Kashmiri
+(`alalc-kas-Arab-Latn-2012`), Moplah (`alalc-mop-Arab-Latn-2012`),
+Romanian in Cyrillic (`alalc-ron-Cyrl-Latn-2014`) and Uzbek
+(`alalc-uzb-Arab-Latn-2017-1920s`, `alalc-uzb-Arab-Latn-2017-afghanistan`,
+`alalc-uzb-Cyrl-Latn-2017`). The same release expands the embedded
+tests of five ODNI maps.
 
 The two systems added in maps v3.3.3 are
 `bgnpcgn-uig-Arab-Latn-2023` (the BGN/PCGN 2023 Uyghur agreement,
@@ -68,7 +81,7 @@ source:
   provenance are likewise owner-held acquisitions.
 * *ALA-LC* — the batch campaigns landed through 2026-11-09 (Brahmic/
   SE-Asian, Arabic-script, Cyrillic, East Asian, and misc-script
-  systems; 93 ALA-LC maps in the registry). The systems listed in the
+  systems; 102 ALA-LC maps in the registry). The systems listed in the
   campaign ledger without a source document in the collection —
   moghol, bashkir, chuvash, udmurt, komi, yakut/sakha, N'Ko,
   tod-oirat — are recorded there, not encodable until a source is

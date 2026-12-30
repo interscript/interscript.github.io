@@ -21,10 +21,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 22411,
-      "context_rules": 5081,
-      "many_to_one": 396,
-      "one_to_many": 0
+      "pairs": 33755,
+      "context_rules": 0,
+      "many_to_one": 409,
+      "one_to_many": 5081
     }
   },
   "alalc-amh-Ethi-Latn-1997": {
@@ -49,10 +49,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 268,
-      "context_rules": 32,
-      "many_to_one": 7,
-      "one_to_many": 0
+      "pairs": 332,
+      "context_rules": 0,
+      "many_to_one": 9,
+      "one_to_many": 32
     }
   },
   "alalc-amh-Ethi-Latn-2011": {
@@ -76,11 +76,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 332,
       "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "many_to_one": 9,
+      "one_to_many": 32
     }
   },
   "alalc-ara-Arab-Latn-1997": {
@@ -105,10 +105,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 360,
-      "context_rules": 22,
-      "many_to_one": 41,
-      "one_to_many": 39
+      "pairs": 362,
+      "context_rules": 25,
+      "many_to_one": 38,
+      "one_to_many": 1
     }
   },
   "alalc-asm-Deva-Latn-1997": {
@@ -160,10 +160,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 78,
+      "context_rules": 39,
+      "many_to_one": 12,
       "one_to_many": 0
     }
   },
@@ -189,9 +189,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 95,
-      "context_rules": 19,
-      "many_to_one": 9,
+      "pairs": 104,
+      "context_rules": 25,
+      "many_to_one": 12,
       "one_to_many": 1
     }
   },
@@ -217,10 +217,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 67,
+      "pairs": 83,
       "context_rules": 0,
       "many_to_one": 2,
-      "one_to_many": 1
+      "one_to_many": 0
     }
   },
   "alalc-ban-Bali-Latn-2025": {
@@ -242,7 +242,14 @@
       "ka",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 128,
+      "context_rules": 73,
+      "many_to_one": 12,
+      "one_to_many": 0
+    }
   },
   "alalc-bel-Cyrl-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -295,7 +302,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 76,
-      "context_rules": 40,
+      "context_rules": 41,
       "many_to_one": 9,
       "one_to_many": 0
     }
@@ -322,10 +329,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 53,
-      "context_rules": 0,
-      "many_to_one": 1,
-      "one_to_many": 1
+      "pairs": 4484,
+      "context_rules": 43,
+      "many_to_one": 63,
+      "one_to_many": 36
     }
   },
   "alalc-bod-Tibt-Latn-2015": {
@@ -347,7 +354,14 @@
       "ka",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 2178,
+      "context_rules": 0,
+      "many_to_one": 150,
+      "one_to_many": 0
+    }
   },
   "alalc-btk-Batk-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -368,7 +382,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 252,
+      "context_rules": 0,
+      "many_to_one": 106,
+      "one_to_many": 0
+    }
   },
   "alalc-bul-Cyrl-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -417,7 +438,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 85,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "alalc-chu-Cyrl-Latn-2022": {
     "class": "Interscript::Node::MetaData",
@@ -438,7 +466,14 @@
       "A",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 98,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "alalc-cjm-Cham-Latn-2015": {
     "class": "Interscript::Node::MetaData",
@@ -459,7 +494,14 @@
       "tikuh",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 18086,
+      "context_rules": 0,
+      "many_to_one": 2606,
+      "one_to_many": 0
+    }
   },
   "alalc-cop-Copt-Latn-2014": {
     "class": "Interscript::Node::MetaData",
@@ -480,7 +522,14 @@
       "mntʹhllo",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 132,
+      "context_rules": 0,
+      "many_to_one": 4,
+      "one_to_many": 0
+    }
   },
   "alalc-div-Thaa-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -505,7 +554,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 48,
-      "context_rules": 28,
+      "context_rules": 29,
       "many_to_one": 1,
       "one_to_many": 0
     }
@@ -531,10 +580,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 48,
+      "context_rules": 29,
+      "many_to_one": 1,
       "one_to_many": 0
     }
   },
@@ -616,9 +665,37 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 88,
-      "context_rules": 20,
-      "many_to_one": 7,
+      "pairs": 100,
+      "context_rules": 23,
+      "many_to_one": 11,
+      "one_to_many": 0
+    }
+  },
+  "alalc-ful-Adlm-Latn-2023": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2023",
+      "language": "iso-639-2:ful",
+      "source_script": "Adlm",
+      "destination_script": "Latn",
+      "name": "Fula Language in Adlam Script Romanization Table (2023)",
+      "description": "ALA-LC Fula Language in Adlam Script Romanization Table, 2023\n    version (no earlier versions), 17 pp. The table gives the Adlam\n    character repertoire with its Unicode codepoints and the romanization\n    of each character: the primary character range (pp. 2-6), long vowels,\n    geminate consonants and other combinations (pp. 6-9), combinations\n    involving the right single quotation mark U+2019 (pp. 10-11),\n    nasalizations in word-initial position with no nyondal (pp. 11-12),\n    sample consonants with glottal stop (p. 12), additional consonants\n    using the consonant modifier U+1E948, the geminate consonant modifier\n    U+1E949 and the nukta U+1E94A (pp. 13-15), Adlam numbers (p. 16), and\n    Adlam punctuation (pp. 16-17). Transcribed from the loc.gov\n    document's complete text layer and rendered pages.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/adlam-script-fula-language.pdf",
+      "creation_date": "2023",
+      "nonstandard": {}
+    },
+    "test": [
+      "𞤀",
+      "A",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 217,
+      "context_rules": 0,
+      "many_to_one": 8,
       "one_to_many": 0
     }
   },
@@ -671,10 +748,38 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 77,
+      "context_rules": 39,
+      "many_to_one": 13,
+      "one_to_many": 0
+    }
+  },
+  "alalc-heb-Hebr-Latn-2011": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2011",
+      "language": "iso-639-2:heb",
+      "source_script": "Hebr",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Hebrew (2011)",
+      "description": "ALA-LC Hebrew and Yiddish romanization table (2011; the PDF\n    is titled \"Hebrew and Yiddish romanization table\" and carries no\n    earlier versions). This map encodes the Hebrew half: the consonant\n    table (with the Hebrew readings) and the \"In Hebrew\" vowel column.\n    The Yiddish half (the \"in Yiddish\" consonant readings and the \"In\n    Yiddish\" vowel column) is alalc-yid-Hebr-Latn-2011. The table\n    approximates the modern Israeli, primarily Sephardic, pronunciation\n    for Hebrew. Transcribed from the loc.gov document's complete text\n    layer and rendered pages.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/hebrew.pdf",
+      "creation_date": "2011",
+      "nonstandard": {}
+    },
+    "test": [
+      "א",
+      "ʼ",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 106,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 20,
       "one_to_many": 0
     }
   },
@@ -701,7 +806,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 91,
-      "context_rules": 5,
+      "context_rules": 49,
       "many_to_one": 20,
       "one_to_many": 0
     }
@@ -727,10 +832,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 91,
+      "context_rules": 49,
+      "many_to_one": 20,
       "one_to_many": 0
     }
   },
@@ -753,7 +858,14 @@
       "Erevan",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 135,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "alalc-jav-Arab-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -774,7 +886,14 @@
       "b",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 57,
+      "context_rules": 6,
+      "many_to_one": 12,
+      "one_to_many": 0
+    }
   },
   "alalc-jav-Java-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -795,7 +914,14 @@
       "panca",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 3827,
+      "context_rules": 0,
+      "many_to_one": 1139,
+      "one_to_many": 0
+    }
   },
   "alalc-jba-Hebr-Latn-2011": {
     "class": "Interscript::Node::MetaData",
@@ -816,7 +942,14 @@
       "ʼ",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 51,
+      "context_rules": 0,
+      "many_to_one": 10,
+      "one_to_many": 0
+    }
   },
   "alalc-jpn-Hrkt-Latn-2022": {
     "class": "Interscript::Node::MetaData",
@@ -837,7 +970,14 @@
       "kya",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 376,
+      "context_rules": 4,
+      "many_to_one": 158,
+      "one_to_many": 0
+    }
   },
   "alalc-kan-Kana-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -888,10 +1028,38 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 83,
+      "context_rules": 40,
+      "many_to_one": 15,
+      "one_to_many": 0
+    }
+  },
+  "alalc-kas-Arab-Latn-2012": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2012",
+      "language": "iso-639-2:kas",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Kashmiri (in Perso-Arabic Script) (2012)",
+      "description": "ALA-LC Romanization table for Kashmiri in Perso-Arabic script\n    (2012 version, earlier version 1997): consonants, aspirate digraphs,\n    vowels, Note 1, the Rules of Application and the foreign-word\n    rules, with the printed examples.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/kashmiri.pdf",
+      "creation_date": "2012",
+      "nonstandard": {}
+    },
+    "test": [
+      "ب",
+      "b",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 892,
+      "context_rules": 52,
+      "many_to_one": 229,
       "one_to_many": 0
     }
   },
@@ -945,7 +1113,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "pairs": 76,
       "context_rules": 0,
       "many_to_one": 0,
       "one_to_many": 0
@@ -1001,7 +1169,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "pairs": 41,
       "context_rules": 0,
       "many_to_one": 0,
       "one_to_many": 0
@@ -1026,7 +1194,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 137,
+      "context_rules": 0,
+      "many_to_one": 32,
+      "one_to_many": 0
+    }
   },
   "alalc-khm-Khmr-Latn-2013": {
     "class": "Interscript::Node::MetaData",
@@ -1047,7 +1222,14 @@
       "kak",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 3368,
+      "context_rules": 69,
+      "many_to_one": 45,
+      "one_to_many": 0
+    }
   },
   "alalc-kor-Hang-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1070,10 +1252,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11199,
+      "context_rules": 318,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -1096,7 +1278,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 93,
+      "context_rules": 12,
+      "many_to_one": 18,
+      "one_to_many": 0
+    }
   },
   "alalc-lad-Hebr-Latn-2025": {
     "class": "Interscript::Node::MetaData",
@@ -1117,7 +1306,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 69,
+      "context_rules": 7,
+      "many_to_one": 20,
+      "one_to_many": 0
+    }
   },
   "alalc-lao-Laoo-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -1138,7 +1334,14 @@
       "vat",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 2063,
+      "context_rules": 34,
+      "many_to_one": 490,
+      "one_to_many": 0
+    }
   },
   "alalc-lep-Lepc-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -1159,7 +1362,14 @@
       "ka",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 10140,
+      "context_rules": 0,
+      "many_to_one": 1238,
+      "one_to_many": 0
+    }
   },
   "alalc-lif-Limb-Latn-2011": {
     "class": "Interscript::Node::MetaData",
@@ -1180,7 +1390,14 @@
       "ka",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 211,
+      "context_rules": 0,
+      "many_to_one": 26,
+      "one_to_many": 0
+    }
   },
   "alalc-mal-Mlym-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1231,10 +1448,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 99,
+      "context_rules": 41,
+      "many_to_one": 16,
       "one_to_many": 0
     }
   },
@@ -1287,10 +1504,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 73,
+      "context_rules": 4,
+      "many_to_one": 8,
       "one_to_many": 0
     }
   },
@@ -1317,7 +1534,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 66,
-      "context_rules": 0,
+      "context_rules": 8,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -1345,7 +1562,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 64,
-      "context_rules": 0,
+      "context_rules": 8,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -1369,7 +1586,14 @@
       "manju",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 39,
+      "context_rules": 0,
+      "many_to_one": 6,
+      "one_to_many": 0
+    }
   },
   "alalc-mni-Mtei-Latn-2022": {
     "class": "Interscript::Node::MetaData",
@@ -1390,7 +1614,14 @@
       "se",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 227,
+      "context_rules": 0,
+      "many_to_one": 7,
+      "one_to_many": 0
+    }
   },
   "alalc-mon-Cyrl-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1420,6 +1651,34 @@
       "one_to_many": 0
     }
   },
+  "alalc-mop-Arab-Latn-2012": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2012",
+      "language": "iso-639-2:mop",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Moplah (in Arabic script) (2012)",
+      "description": "ALA-LC Romanization table for Moplah (Arabi-Malayalam) in Arabic\n    script (2012 version, earlier version 1997): consonants, aspirate\n    digraphs, vowels and diphthongs, the non-Malayalam consonants and\n    the rules of application with the printed examples.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/moplah.pdf",
+      "creation_date": "2012",
+      "nonstandard": {}
+    },
+    "test": [
+      "ک",
+      "k",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 613,
+      "context_rules": 3,
+      "many_to_one": 118,
+      "one_to_many": 0
+    }
+  },
   "alalc-mya-Mymr-Latn-2011": {
     "class": "Interscript::Node::MetaData",
     "data": {
@@ -1439,7 +1698,14 @@
       "mva",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 2574,
+      "context_rules": 0,
+      "many_to_one": 424,
+      "one_to_many": 0
+    }
   },
   "alalc-ori-Orya-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1490,10 +1756,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 81,
+      "context_rules": 44,
+      "many_to_one": 11,
       "one_to_many": 0
     }
   },
@@ -1516,7 +1782,14 @@
       "b",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 93,
+      "context_rules": 5,
+      "many_to_one": 11,
+      "one_to_many": 0
+    }
   },
   "alalc-pan-Guru-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1567,10 +1840,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 108,
+      "context_rules": 8,
+      "many_to_one": 14,
       "one_to_many": 0
     }
   },
@@ -1623,10 +1896,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 66,
+      "context_rules": 38,
+      "many_to_one": 12,
       "one_to_many": 0
     }
   },
@@ -1649,7 +1922,42 @@
       "b",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 107,
+      "context_rules": 4,
+      "many_to_one": 15,
+      "one_to_many": 0
+    }
+  },
+  "alalc-ron-Cyrl-Latn-2014": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2014",
+      "language": "iso-639-2:ron",
+      "source_script": "Cyrl",
+      "destination_script": "Latn",
+      "name": "Romanian (in Cyrillic) Romanization Table (2014)",
+      "description": "ALA-LC Romanian (in Cyrillic) Romanization Table, 2014\n    (PDF metadata: Approved by CC:DA 2014-05-02; the PDF carries no\n    in-document version year). Two letter tables (upper and lower case)\n    for Romanian written in the Cyrillic alphabet or in a mixture of\n    Cyrillic and roman letters before the official adoption of the roman\n    alphabet in the 1860s, with four notes and printed examples.\n    Transcribed from the loc.gov document's complete text layer and\n    rendered pages.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/romanian.pdf",
+      "creation_date": "2014",
+      "nonstandard": {}
+    },
+    "test": [
+      "А",
+      "A",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 225,
+      "context_rules": 20,
+      "many_to_one": 14,
+      "one_to_many": 0
+    }
   },
   "alalc-rue-Cyrl-Latn-2013": {
     "class": "Interscript::Node::MetaData",
@@ -1670,7 +1978,14 @@
       "A",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 78,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "alalc-rus-Cyrl-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1721,10 +2036,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 8,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 75,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -1775,7 +2090,14 @@
       "k",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 35,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "alalc-shn-Shan-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -1796,7 +2118,14 @@
       "kā",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 855,
+      "context_rules": 0,
+      "many_to_one": 144,
+      "one_to_many": 35
+    }
   },
   "alalc-sin-Sinh-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1847,10 +2176,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 89,
+      "context_rules": 43,
+      "many_to_one": 18,
       "one_to_many": 0
     }
   },
@@ -1873,7 +2202,14 @@
       "b",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 127,
+      "context_rules": 21,
+      "many_to_one": 15,
+      "one_to_many": 0
+    }
   },
   "alalc-srp-Cyrl-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -1898,7 +2234,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 66,
-      "context_rules": 0,
+      "context_rules": 8,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -1926,7 +2262,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 60,
-      "context_rules": 0,
+      "context_rules": 2,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -1952,11 +2288,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 1,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 86,
+      "context_rules": 23,
+      "many_to_one": 12,
+      "one_to_many": 1
     }
   },
   "alalc-tam-Taml-Latn-2011": {
@@ -1980,11 +2316,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 86,
+      "context_rules": 23,
+      "many_to_one": 12,
+      "one_to_many": 1
     }
   },
   "alalc-tel-Telu-Latn-1997": {
@@ -2036,10 +2372,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 86,
+      "context_rules": 43,
+      "many_to_one": 13,
       "one_to_many": 0
     }
   },
@@ -2062,7 +2398,14 @@
       "kam",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 1715,
+      "context_rules": 60,
+      "many_to_one": 403,
+      "one_to_many": 3
+    }
   },
   "alalc-tir-Ethi-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -2086,10 +2429,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 261,
-      "context_rules": 33,
-      "many_to_one": 6,
-      "one_to_many": 0
+      "pairs": 327,
+      "context_rules": 0,
+      "many_to_one": 8,
+      "one_to_many": 33
     }
   },
   "alalc-tir-Ethi-Latn-2011": {
@@ -2113,11 +2456,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 327,
       "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "many_to_one": 8,
+      "one_to_many": 33
     }
   },
   "alalc-tmh-Tfng-Latn-2013": {
@@ -2139,7 +2482,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 41,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "alalc-uig-Arab-Latn-2015": {
     "class": "Interscript::Node::MetaData",
@@ -2160,7 +2510,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 35,
+      "context_rules": 1,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "alalc-ukr-Cyrl-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -2211,10 +2568,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 66,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 1,
       "one_to_many": 0
     }
   },
@@ -2237,7 +2594,14 @@
       "Ē",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 80,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "alalc-urd-Arab-Latn-2013": {
     "class": "Interscript::Node::MetaData",
@@ -2258,7 +2622,98 @@
       "b",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 104,
+      "context_rules": 23,
+      "many_to_one": 16,
+      "one_to_many": 0
+    }
+  },
+  "alalc-uzb-Arab-Latn-2017-1920s": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2017-1920s",
+      "language": "iso-639-2:uzb",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Uzbek (Arabic script, 1920s) (2017)",
+      "description": "ALA-LC Romanization table for Uzbek (2017), Arabic script (1920s),\n    consonants and vowels, with Note 1 and two printed examples.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/uzbek.pdf",
+      "creation_date": "2017",
+      "nonstandard": {}
+    },
+    "test": [
+      "ئ",
+      "",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 152,
+      "context_rules": 5,
+      "many_to_one": 33,
+      "one_to_many": 0
+    }
+  },
+  "alalc-uzb-Arab-Latn-2017-afghanistan": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2017-afghanistan",
+      "language": "iso-639-2:uzb",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Uzbek (Arabic script, Afghanistan) (2017)",
+      "description": "ALA-LC Romanization table for Uzbek (2017), Arabic script\n    (Afghanistan), consonants and vowels, with Note 2 and the p. 5 note\n    and examples.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/uzbek.pdf",
+      "creation_date": "2017",
+      "nonstandard": {}
+    },
+    "test": [
+      "ب",
+      "b",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 170,
+      "context_rules": 8,
+      "many_to_one": 38,
+      "one_to_many": 0
+    }
+  },
+  "alalc-uzb-Cyrl-Latn-2017": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2017",
+      "language": "iso-639-2:uzb",
+      "source_script": "Cyrl",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Uzbek (Cyrillic script) (2017)",
+      "description": "ALA-LC Romanization table for Uzbek (2017), Cyrillic script,\n    upper-case and lower-case letter rows (p. 6).",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/uzbek.pdf",
+      "creation_date": "2017",
+      "nonstandard": {}
+    },
+    "test": [
+      "А",
+      "A",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 70,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "alalc-vai-Vaii-Latn-2010": {
     "class": "Interscript::Node::MetaData",
@@ -2279,7 +2734,42 @@
       "e",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 240,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
+  },
+  "alalc-yid-Hebr-Latn-2011": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2011",
+      "language": "iso-639-2:yid",
+      "source_script": "Hebr",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Yiddish (2011)",
+      "description": "ALA-LC Hebrew and Yiddish romanization table (2011; the PDF\n    is titled \"Hebrew and Yiddish romanization table\" and carries no\n    earlier versions). This map encodes the Yiddish half: the consonant\n    table with the Yiddish readings and the \"In Yiddish\" vowel column.\n    The Hebrew half is alalc-heb-Hebr-Latn-2011. The table follows the\n    standardized, principally Lithuanian, pronunciation for Yiddish; in\n    romanizing Yiddish, the etymology of the word is ignored. Transcribed\n    from the loc.gov document's complete text layer and rendered pages.",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/hebrew.pdf",
+      "creation_date": "2011",
+      "nonstandard": {}
+    },
+    "test": [
+      "א",
+      "a",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 95,
+      "context_rules": 0,
+      "many_to_one": 21,
+      "one_to_many": 0
+    }
   },
   "alalc-zgh-Tfng-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -2300,7 +2790,14 @@
       "aɣlyas",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 43,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "alalc-zho-Hani-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -2321,7 +2818,14 @@
       "xi bei",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 328,
+      "context_rules": 0,
+      "many_to_one": 76,
+      "one_to_many": 1
+    }
   },
   "alalc-zho-Latn-Latn-2012": {
     "class": "Interscript::Node::MetaData",
@@ -2342,7 +2846,14 @@
       "zhi",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 399,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "alalc-zsm-Arab-Latn-2011": {
     "class": "Interscript::Node::MetaData",
@@ -2363,7 +2874,14 @@
       "b",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 54,
+      "context_rules": 6,
+      "many_to_one": 12,
+      "one_to_many": 0
+    }
   },
   "apcbg-bul-Cyrl-Latn-1995": {
     "class": "Interscript::Node::MetaData",
@@ -2443,10 +2961,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 12,
+      "pairs": 85,
       "context_rules": 0,
-      "many_to_one": 3,
-      "one_to_many": 2
+      "many_to_one": 8,
+      "one_to_many": 10
     }
   },
   "bas-rus-Cyrl-Latn-2017-bss": {
@@ -2499,9 +3017,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 64,
-      "context_rules": 18,
-      "many_to_one": 1,
+      "pairs": 66,
+      "context_rules": 16,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -2527,10 +3045,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 12,
-      "context_rules": 13,
-      "many_to_one": 6,
-      "one_to_many": 0
+      "pairs": 309,
+      "context_rules": 4,
+      "many_to_one": 131,
+      "one_to_many": 13
     }
   },
   "bgn-kor-Hang-Latn-1943": {
@@ -2554,10 +3072,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11199,
+      "context_rules": 318,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -2582,11 +3100,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 70880,
+      "context_rules": 318,
+      "many_to_one": 2375,
+      "one_to_many": 65
     }
   },
   "bgna-bul-Cyrl-Latn-2006": {
@@ -2610,10 +3128,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 64,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 4,
       "one_to_many": 0
     }
   },
@@ -2638,10 +3156,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 64,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 4,
       "one_to_many": 0
     }
   },
@@ -2668,7 +3186,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 134,
-      "context_rules": 0,
+      "context_rules": 2,
       "many_to_one": 4,
       "one_to_many": 0
     }
@@ -2695,10 +3213,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 246,
-      "context_rules": 40,
-      "many_to_one": 21,
-      "one_to_many": 0
+      "pairs": 326,
+      "context_rules": 0,
+      "many_to_one": 27,
+      "one_to_many": 40
     }
   },
   "bgnpcgn-ara-Arab-Latn-1956": {
@@ -2724,7 +3242,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 185,
-      "context_rules": 19,
+      "context_rules": 41,
       "many_to_one": 33,
       "one_to_many": 0
     }
@@ -2808,7 +3326,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 98,
-      "context_rules": 2,
+      "context_rules": 4,
       "many_to_one": 6,
       "one_to_many": 0
     }
@@ -2864,7 +3382,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 84,
-      "context_rules": 2,
+      "context_rules": 8,
       "many_to_one": 4,
       "one_to_many": 0
     }
@@ -2891,8 +3409,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 129,
-      "context_rules": 0,
+      "pairs": 130,
+      "context_rules": 2,
       "many_to_one": 16,
       "one_to_many": 1
     }
@@ -2974,10 +3492,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 1,
-      "context_rules": 2,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 68,
+      "context_rules": 20,
+      "many_to_one": 3,
       "one_to_many": 0
     }
   },
@@ -3003,10 +3521,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 94,
-      "context_rules": 4,
-      "many_to_one": 6,
-      "one_to_many": 3
+      "pairs": 104,
+      "context_rules": 2,
+      "many_to_one": 5,
+      "one_to_many": 6
     }
   },
   "bgnpcgn-chv-Cyrl-Latn-2011": {
@@ -3032,7 +3550,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 76,
-      "context_rules": 4,
+      "context_rules": 8,
       "many_to_one": 6,
       "one_to_many": 0
     }
@@ -3142,10 +3660,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 14,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 49,
+      "context_rules": 50,
+      "many_to_one": 1,
       "one_to_many": 0
     }
   },
@@ -3168,7 +3686,14 @@
       "thimphu",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 63,
+      "context_rules": 54,
+      "many_to_one": 13,
+      "one_to_many": 0
+    }
   },
   "bgnpcgn-ell-Grek-Latn-1962": {
     "class": "Interscript::Node::MetaData",
@@ -3192,10 +3717,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 92,
-      "context_rules": 61,
-      "many_to_one": 17,
-      "one_to_many": 1
+      "pairs": 114,
+      "context_rules": 52,
+      "many_to_one": 21,
+      "one_to_many": 2
     }
   },
   "bgnpcgn-ell-Grek-Latn-1996": {
@@ -3219,10 +3744,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 93,
+      "context_rules": 33,
+      "many_to_one": 15,
       "one_to_many": 0
     }
   },
@@ -3247,11 +3772,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 4,
-      "context_rules": 0,
+      "verdict": "CONTEXT_ONLY",
+      "pairs": 8,
+      "context_rules": 2,
       "many_to_one": 0,
-      "one_to_many": 0
+      "one_to_many": 2
     }
   },
   "bgnpcgn-fao-Latn-Latn-1968": {
@@ -3275,11 +3800,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
+      "verdict": "CONTEXT_ONLY",
+      "pairs": 8,
+      "context_rules": 2,
       "many_to_one": 0,
-      "one_to_many": 0
+      "one_to_many": 2
     }
   },
   "bgnpcgn-fas-Arab-Latn-1956": {
@@ -3310,6 +3835,34 @@
       "one_to_many": 0
     }
   },
+  "bgnpcgn-heb-Hebr-Latn-1962": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "bgnpcgn",
+      "id": "1962",
+      "language": "iso-639-2:heb",
+      "source_script": "Hebr",
+      "destination_script": "Latn",
+      "name": "Romanization System for Hebrew (BGN/PCGN 1962)",
+      "description": "Romanization system for Hebrew: BGN/PCGN 1962 Agreement. The system,\n    adopted jointly by the BGN and the PCGN in 1962, is based on the Hebrew Academy\n    System as used by the Survey of Israel over a period of many years and as published\n    in Transliteration of Geographical Names in the Topographic Maps of Israel\n    (Cartographic Papers No. 4), Survey of Israel, Tel Aviv, 1969. The first two tables\n    and notes 1 through 5 provide for the romanization of Hebrew names, and notes 6 and\n    7 provide for the romanization of non-Hebrew names of two types: commemorative\n    names - most commonly of European origin - and Arabic names written in Hebrew\n    script.\n\n    Transcribed from \"Romanization System for Hebrew, BGN/PCGN 1962 Agreement\"\n    (pages 35-38 of the BGN/PCGN romanization-system reprint; the PDF was created\n    2007-12-02 and carries no printed revision date), held in\n    interscript-references/bgn-pcgn as Romanization_Hebrew.pdf. The PDF draws the\n    vowel points and the line-below marks of rows 9 and 21 as graphics, not as text;\n    the tables were transcribed from the rendered pages.\n\n    The Romanization columns show lowercase forms; uppercase and lowercase are\n    applied as appropriate by the caller. This map outputs lower case and does not\n    apply the capitalization rule of note 4.",
+      "url": "https://www.gov.uk/government/publications/romanization-systems",
+      "creation_date": "1962",
+      "nonstandard": {}
+    },
+    "test": [
+      "בּ",
+      "b",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 132,
+      "context_rules": 56,
+      "many_to_one": 17,
+      "one_to_many": 0
+    }
+  },
   "bgnpcgn-isl-Latn-Latn-1964": {
     "class": "Interscript::Node::MetaData",
     "data": {
@@ -3333,7 +3886,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 4,
-      "context_rules": 0,
+      "context_rules": 2,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -3360,8 +3913,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
+      "pairs": 4,
+      "context_rules": 2,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -3416,9 +3969,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 78,
-      "context_rules": 0,
-      "many_to_one": 37,
+      "pairs": 354,
+      "context_rules": 3,
+      "many_to_one": 168,
       "one_to_many": 0
     }
   },
@@ -3472,7 +4025,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "pairs": 33,
       "context_rules": 0,
       "many_to_one": 0,
       "one_to_many": 0
@@ -3529,8 +4082,36 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 116,
-      "context_rules": 0,
+      "context_rules": 2,
       "many_to_one": 4,
+      "one_to_many": 0
+    }
+  },
+  "bgnpcgn-khm-Khmr-Latn-1972": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "bgnpcgn",
+      "id": "1972",
+      "language": "iso-639-2:khm",
+      "source_script": "Khmr",
+      "destination_script": "Latn",
+      "name": "Romanization of Khmer (Cambodian) (BGN/PCGN 1972)",
+      "description": "BGN/PCGN 1972 Agreement for the romanization of Khmer (Cambodian).\n    This system is based on the modified 1959 Service Géographique Khmère (SGK)\n    system; the distinctions between the systems are listed at the end of the source\n    text. While most Cambodian toponyms consist of Khmer lexical items, word\n    division is not generally indicated, and Khmer diacritical marks are often\n    omitted.\n\n    Transcribed from ROMANIZATION OF KHMER (CAMBODIAN) (BGN/PCGN 1972 Agreement;\n    checked for validity and accuracy October 2017), held in\n    interscript-references/bgn-pcgn. The PDF text layer garbles the subscript\n    consonant glyphs and several two-part vowel glyphs (legacy font codes); they\n    were identified from the rendered pages and the Unicode Khmer block.\n\n    The Romanization columns show lowercase forms; uppercase and lowercase are\n    applied as appropriate by the caller. This map outputs lower case.",
+      "url": "https://www.gov.uk/government/publications/romanization-systems",
+      "creation_date": "1972",
+      "nonstandard": {}
+    },
+    "test": [
+      "០",
+      "0",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 411,
+      "context_rules": 209,
+      "many_to_one": 72,
       "one_to_many": 0
     }
   },
@@ -3583,10 +4164,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 10,
-      "context_rules": 28,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11209,
+      "context_rules": 351,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -3611,10 +4192,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11434,
+      "context_rules": 66,
+      "many_to_one": 59,
       "one_to_many": 0
     }
   },
@@ -3639,11 +4220,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 71115,
+      "context_rules": 66,
+      "many_to_one": 2432,
+      "one_to_many": 65
     }
   },
   "bgnpcgn-krc-Cyrl-Latn-2008": {
@@ -3696,10 +4277,38 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 49,
-      "context_rules": 6,
+      "pairs": 58,
+      "context_rules": 4,
       "many_to_one": 10,
-      "one_to_many": 4
+      "one_to_many": 6
+    }
+  },
+  "bgnpcgn-lao-Laoo-Latn-1966": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "bgnpcgn",
+      "id": "1966",
+      "language": "iso-639-2:lao",
+      "source_script": "Laoo",
+      "destination_script": "Latn",
+      "name": "Romanization of Lao (BGN/PCGN 1966)",
+      "description": "BGN/PCGN 1966 Agreement for the romanization of Lao. This system is\n    based on the Lao Commission Nationale de Toponymie (CNT) system, to which a\n    complete vowel table and supplementary notes have been added.\n\n    Transcribed from ROMANIZATION OF LAO (BGN/PCGN 1966 Agreement; checked for\n    validity and accuracy October 2017), held in interscript-references/bgn-pcgn.\n    Several dependent-vowel glyphs in the PDF (rows 2-4, the ົ sign, and the\n    short forms of rows 8, 9 and 12) are drawn without a text-layer code; they\n    were identified from the rendered pages.\n\n    The Romanization columns show lowercase forms; uppercase and lowercase are\n    applied as appropriate by the caller. This map outputs lower case.",
+      "url": "https://www.gov.uk/government/publications/romanization-systems",
+      "creation_date": "1966",
+      "nonstandard": {}
+    },
+    "test": [
+      "໐",
+      "0",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 1119,
+      "context_rules": 109,
+      "many_to_one": 325,
+      "one_to_many": 0
     }
   },
   "bgnpcgn-mkd-Cyrl-Latn-1981": {
@@ -3725,7 +4334,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 62,
-      "context_rules": 4,
+      "context_rules": 6,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -3753,7 +4362,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 62,
-      "context_rules": 0,
+      "context_rules": 8,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -3784,6 +4393,34 @@
       "context_rules": 4,
       "many_to_one": 1,
       "one_to_many": 0
+    }
+  },
+  "bgnpcgn-mya-Mymr-Latn-1970": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "bgnpcgn",
+      "id": "1970",
+      "language": "iso-639-2:mya",
+      "source_script": "Mymr",
+      "destination_script": "Latn",
+      "name": "Romanization of Burmese (BGN/PCGN 1970)",
+      "description": "BGN/PCGN 1970 Agreement for the romanization of Burmese. This\n    system is an amplified restatement of the 1907 version of the Tables for the\n    Transliteration of Burmese into English, published in 1908 by the Office of the\n    Superintendent, Government Printing, Rangoon, Burma.\n\n    Transcribed from ROMANIZATION OF BURMESE (BGN/PCGN 1970 Agreement; checked\n    October 2017), held in interscript-references/bgn-pcgn. The PDF text layer\n    maps the asat glyph to U+1039 (the virama) and the kinzi to a legacy glyph;\n    the tables were transcribed from the rendered glyphs (the asat is U+103A in\n    standard Unicode and is so encoded here).\n\n    The Romanization columns show lowercase forms; uppercase and lowercase are\n    applied as appropriate by the caller. This map outputs lower case.",
+      "url": "https://www.gov.uk/government/publications/romanization-systems",
+      "creation_date": "1970",
+      "nonstandard": {}
+    },
+    "test": [
+      "ကာ",
+      "ka",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 236,
+      "context_rules": 488,
+      "many_to_one": 48,
+      "one_to_many": 1
     }
   },
   "bgnpcgn-nep-Deva-Latn-2011": {
@@ -3892,9 +4529,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 81,
-      "context_rules": 7,
-      "many_to_one": 9,
+      "pairs": 94,
+      "context_rules": 25,
+      "many_to_one": 12,
       "one_to_many": 0
     }
   },
@@ -3920,10 +4557,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 114,
-      "context_rules": 19,
+      "pairs": 118,
+      "context_rules": 34,
       "many_to_one": 12,
-      "one_to_many": 0
+      "one_to_many": 2
     }
   },
   "bgnpcgn-prs-Arab-Latn-yaghoubi": {
@@ -3948,10 +4585,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 98,
-      "context_rules": 24,
-      "many_to_one": 13,
-      "one_to_many": 4
+      "pairs": 119,
+      "context_rules": 33,
+      "many_to_one": 16,
+      "one_to_many": 9
     }
   },
   "bgnpcgn-pus-Arab-Latn-1968": {
@@ -3976,10 +4613,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 20,
-      "context_rules": 1,
-      "many_to_one": 1,
-      "one_to_many": 0
+      "pairs": 139,
+      "context_rules": 50,
+      "many_to_one": 14,
+      "one_to_many": 4
     }
   },
   "bgnpcgn-ron-Cyrl-Latn-2002": {
@@ -4060,9 +4697,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 64,
-      "context_rules": 24,
-      "many_to_one": 5,
+      "pairs": 66,
+      "context_rules": 32,
+      "many_to_one": 6,
       "one_to_many": 0
     }
   },
@@ -4089,8 +4726,36 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 84,
-      "context_rules": 4,
+      "context_rules": 8,
       "many_to_one": 8,
+      "one_to_many": 0
+    }
+  },
+  "bgnpcgn-shn-Shan-Latn-2011": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "bgnpcgn",
+      "id": "2011",
+      "language": "iso-639-2:shn",
+      "source_script": "Shan",
+      "destination_script": "Latn",
+      "name": "Romanization of Shan (BGN/PCGN 2011)",
+      "description": "The BGN/PCGN system for Shan was developed for use in romanizing names written\n    in the Shan script. Shan, a Tai language spoken in Burma, has an estimated 3.2\n    million speakers in Shan State, and its writing system is derived from Burmese.\n    Modern Shan orthography consists of the characters laid out in the document,\n    though not all Shan dialects use the full inventory of sounds. There are also 5\n    tones, which are not captured by this transliteration system.\n\n    Transcribed from ROMANIZATION OF SHAN (BGN/PCGN 2011 System; checked for\n    validity and accuracy November 2017), held in interscript-references/bgn-pcgn.\n    The source PDF's text layer is unreliable for the vowel signs (Word/Padauk\n    subset ToUnicode maps nearly every Shan vowel glyph to U+103B); the consonant,\n    combination and vowel tables were transcribed from the rendered glyphs (the\n    embedded Padauk subset font's glyph IDs and outlines, cross-checked against the\n    Padauk cmap and the printed romanization columns). The Romanization column\n    shows only lowercase forms; uppercase and lowercase are applied as appropriate\n    by the caller.",
+      "url": "https://www.gov.uk/government/publications/romanization-systems",
+      "creation_date": "2011",
+      "nonstandard": {}
+    },
+    "test": [
+      "ၵ",
+      "ka",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 56,
+      "context_rules": 44,
+      "many_to_one": 9,
       "one_to_many": 0
     }
   },
@@ -4144,8 +4809,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
+      "pairs": 60,
+      "context_rules": 2,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -4173,7 +4838,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 60,
-      "context_rules": 0,
+      "context_rules": 2,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -4199,11 +4864,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 7,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 33,
       "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "many_to_one": 2,
+      "one_to_many": 3
     }
   },
   "bgnpcgn-syr-Syrc-Latn-2011": {
@@ -4225,7 +4890,14 @@
       "",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 30,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "bgnpcgn-tat-Cyrl-Latn-2007": {
     "class": "Interscript::Node::MetaData",
@@ -4249,10 +4921,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 68,
-      "context_rules": 27,
-      "many_to_one": 4,
-      "one_to_many": 0
+      "pairs": 84,
+      "context_rules": 19,
+      "many_to_one": 6,
+      "one_to_many": 8
     }
   },
   "bgnpcgn-tgk-Cyrl-Latn-1994": {
@@ -4305,9 +4977,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 109,
-      "context_rules": 0,
-      "many_to_one": 19,
+      "pairs": 453,
+      "context_rules": 33,
+      "many_to_one": 98,
       "one_to_many": 1
     }
   },
@@ -4333,10 +5005,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 276,
-      "context_rules": 41,
-      "many_to_one": 16,
-      "one_to_many": 0
+      "pairs": 358,
+      "context_rules": 0,
+      "many_to_one": 22,
+      "one_to_many": 41
     }
   },
   "bgnpcgn-tuk-Cyrl-Latn-1979": {
@@ -4361,9 +5033,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 74,
+      "pairs": 76,
       "context_rules": 4,
-      "many_to_one": 5,
+      "many_to_one": 6,
       "one_to_many": 0
     }
   },
@@ -4389,10 +5061,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 30,
-      "context_rules": 2,
-      "many_to_one": 1,
-      "one_to_many": 0
+      "pairs": 104,
+      "context_rules": 8,
+      "many_to_one": 9,
+      "one_to_many": 28
     }
   },
   "bgnpcgn-udm-Cyrl-Latn-2011": {
@@ -4418,7 +5090,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 76,
-      "context_rules": 2,
+      "context_rules": 4,
       "many_to_one": 6,
       "one_to_many": 0
     }
@@ -4442,7 +5114,14 @@
       "bulaqtagh",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 1,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "bgnpcgn-ukr-Cyrl-Latn-1965": {
     "class": "Interscript::Node::MetaData",
@@ -4467,7 +5146,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 67,
-      "context_rules": 0,
+      "context_rules": 1,
       "many_to_one": 3,
       "one_to_many": 0
     }
@@ -4493,11 +5172,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 1,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 72,
+      "context_rules": 13,
+      "many_to_one": 4,
+      "one_to_many": 4
     }
   },
   "bgnpcgn-urd-Arab-Latn-2007": {
@@ -4522,9 +5201,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 107,
-      "context_rules": 19,
-      "many_to_one": 10,
+      "pairs": 120,
+      "context_rules": 36,
+      "many_to_one": 14,
       "one_to_many": 2
     }
   },
@@ -4578,10 +5257,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 14,
-      "context_rules": 2,
-      "many_to_one": 1,
-      "one_to_many": 0
+      "pairs": 83,
+      "context_rules": 20,
+      "many_to_one": 4,
+      "one_to_many": 13
     }
   },
   "bgnpcgn-zho-Hans-Latn-1979": {
@@ -4606,8 +5285,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 7341,
-      "context_rules": 3,
+      "pairs": 7347,
+      "context_rules": 0,
       "many_to_one": 384,
       "one_to_many": 3
     }
@@ -4998,10 +5677,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 49,
-      "context_rules": 68,
-      "many_to_one": 1,
-      "one_to_many": 0
+      "pairs": 88,
+      "context_rules": 16,
+      "many_to_one": 3,
+      "one_to_many": 1
     }
   },
   "bsi-kor-Kore-Latn-6505-1982-t8": {
@@ -5023,7 +5702,14 @@
       "kun-ŏ",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 2662,
+      "context_rules": 0,
+      "many_to_one": 13,
+      "one_to_many": 0
+    }
   },
   "bsi-kor-Kore-Latn-6505-1982": {
     "class": "Interscript::Node::MetaData",
@@ -5044,7 +5730,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11232,
+      "context_rules": 0,
+      "many_to_one": 1222,
+      "one_to_many": 0
+    }
   },
   "bsi-mkd-Cyrl-Latn-1958": {
     "class": "Interscript::Node::MetaData",
@@ -5121,7 +5814,14 @@
       "Byulleten’",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 76,
+      "context_rules": 2,
+      "many_to_one": 4,
+      "one_to_many": 0
+    }
   },
   "bsi-srp-Cyrl-Latn-1958": {
     "class": "Interscript::Node::MetaData",
@@ -5201,10 +5901,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 31,
-      "context_rules": 8,
-      "many_to_one": 1,
-      "one_to_many": 0
+      "pairs": 97,
+      "context_rules": 9,
+      "many_to_one": 9,
+      "one_to_many": 16
     }
   },
   "by-bel-Cyrl-Latn-2007": {
@@ -5228,11 +5928,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 97,
+      "context_rules": 9,
+      "many_to_one": 9,
+      "one_to_many": 16
     }
   },
   "din-ab-Cyrl-Latn-1460-2-2011": {
@@ -5254,7 +5954,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 41,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-abq-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5275,7 +5982,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 26,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-ady-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5296,7 +6010,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 33,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-ara-Arab-Latn-31635-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5320,9 +6041,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 80,
-      "context_rules": 13,
-      "many_to_one": 9,
+      "pairs": 92,
+      "context_rules": 37,
+      "many_to_one": 11,
       "one_to_many": 0
     }
   },
@@ -5345,7 +6066,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 39,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-av-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5366,7 +6094,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-az-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5387,7 +6122,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 41,
+      "context_rules": 0,
+      "many_to_one": 4,
+      "one_to_many": 0
+    }
   },
   "din-ba-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5408,7 +6150,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 42,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-bxr-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5429,7 +6178,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-ce-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5450,7 +6206,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 41,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-cjs-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5471,7 +6234,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 38,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-ckt-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5492,7 +6262,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 33,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-crh-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5513,7 +6290,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 33,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-cv-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5534,7 +6318,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 46,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-dar-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5555,7 +6346,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-dng-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5576,7 +6374,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 38,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-ess-Cyrl-Latn-1460-2-2011-s14": {
     "class": "Interscript::Node::MetaData",
@@ -5597,7 +6402,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 39,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-eve-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5618,7 +6430,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-evn-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5639,7 +6458,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-fas-Arab-Latn-31635-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5660,7 +6486,14 @@
       "ʾ",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 107,
+      "context_rules": 8,
+      "many_to_one": 14,
+      "one_to_many": 0
+    }
   },
   "din-gag-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5681,7 +6514,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 37,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-gld-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5702,7 +6542,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 33,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-grc-Grek-Latn-31634-2011-t1": {
     "class": "Interscript::Node::MetaData",
@@ -5726,10 +6573,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 283,
-      "context_rules": 20,
-      "many_to_one": 36,
-      "one_to_many": 2
+      "pairs": 411,
+      "context_rules": 9,
+      "many_to_one": 59,
+      "one_to_many": 0
     }
   },
   "din-heb-Hebr-Latn-31636-2018": {
@@ -5754,9 +6601,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 59,
-      "context_rules": 39,
-      "many_to_one": 16,
+      "pairs": 92,
+      "context_rules": 5,
+      "many_to_one": 17,
       "one_to_many": 0
     }
   },
@@ -5781,10 +6628,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 20,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 133,
+      "context_rules": 40,
+      "many_to_one": 14,
       "one_to_many": 0
     }
   },
@@ -5809,11 +6656,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSY_MANY_TO_ONE",
+      "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 77,
       "context_rules": 0,
-      "many_to_one": 1,
-      "one_to_many": 1
+      "many_to_one": 0,
+      "one_to_many": 0
     }
   },
   "din-inh-Cyrl-Latn-1460-2-2011": {
@@ -5835,7 +6682,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-jpn-Hrkt-Latn-32708-2014": {
     "class": "Interscript::Node::MetaData",
@@ -5856,7 +6710,14 @@
       "ō",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 1234,
+      "context_rules": 0,
+      "many_to_one": 402,
+      "one_to_many": 0
+    }
   },
   "din-kaa-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -5877,7 +6738,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 41,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-kat-Geor-Latn-32707-2010": {
     "class": "Interscript::Node::MetaData",
@@ -5926,7 +6794,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 35,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-kca-Cyrl-Latn-1460-2-2011-s25": {
     "class": "Interscript::Node::MetaData",
@@ -5947,7 +6822,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 40,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "din-kca-Cyrl-Latn-1460-2-2011-s36": {
     "class": "Interscript::Node::MetaData",
@@ -5968,7 +6850,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-kca-Cyrl-Latn-1460-2-2011-s48": {
     "class": "Interscript::Node::MetaData",
@@ -5989,7 +6878,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-kca-Cyrl-Latn-1460-2-2011-s50": {
     "class": "Interscript::Node::MetaData",
@@ -6010,7 +6906,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 42,
+      "context_rules": 0,
+      "many_to_one": 4,
+      "one_to_many": 0
+    }
   },
   "din-kca-Cyrl-Latn-1460-2-2011-s62": {
     "class": "Interscript::Node::MetaData",
@@ -6031,7 +6934,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 43,
+      "context_rules": 0,
+      "many_to_one": 4,
+      "one_to_many": 0
+    }
   },
   "din-khk-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6052,7 +6962,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 35,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-kjh-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6073,7 +6990,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 48,
+      "context_rules": 0,
+      "many_to_one": 4,
+      "one_to_many": 0
+    }
   },
   "din-kk-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6094,7 +7018,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 42,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "din-koi-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6115,7 +7046,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 37,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-kpy-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6136,7 +7074,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-krc-Cyrl-Latn-1460-2-2011-s23": {
     "class": "Interscript::Node::MetaData",
@@ -6157,7 +7102,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 42,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-krc-Cyrl-Latn-1460-2-2011-s7": {
     "class": "Interscript::Node::MetaData",
@@ -6178,7 +7130,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-ku-Cyrl-Latn-1460-2-2011-s32": {
     "class": "Interscript::Node::MetaData",
@@ -6199,7 +7158,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-kum-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6220,7 +7186,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 37,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-kur-Arab-Latn-31635-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6241,7 +7214,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 54,
+      "context_rules": 2,
+      "many_to_one": 11,
+      "one_to_many": 0
+    }
   },
   "din-kv-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6262,7 +7242,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 37,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-ky-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6283,7 +7270,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-lbe-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6304,7 +7298,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 26,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-lez-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6325,7 +7326,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-mar-Deva-Latn-33904-2018": {
     "class": "Interscript::Node::MetaData",
@@ -6348,10 +7356,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 2,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 115,
+      "context_rules": 40,
+      "many_to_one": 14,
       "one_to_many": 0
     }
   },
@@ -6374,7 +7382,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 38,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-mhr-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6395,7 +7410,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 38,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-mns-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6416,7 +7438,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-mrj-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6437,7 +7466,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 38,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-myv-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6458,7 +7494,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 33,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-nep-Deva-Latn-33904-2018": {
     "class": "Interscript::Node::MetaData",
@@ -6481,10 +7524,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 21,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 134,
+      "context_rules": 40,
+      "many_to_one": 14,
       "one_to_many": 0
     }
   },
@@ -6507,7 +7550,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 40,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "din-nog-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6528,7 +7578,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 33,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-os-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6549,7 +7606,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 48,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "din-pli-Deva-Latn-33904-2018": {
     "class": "Interscript::Node::MetaData",
@@ -6572,10 +7636,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 113,
+      "context_rules": 40,
+      "many_to_one": 12,
       "one_to_many": 0
     }
   },
@@ -6600,10 +7664,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 113,
+      "context_rules": 40,
+      "many_to_one": 12,
       "one_to_many": 0
     }
   },
@@ -6626,7 +7690,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 31,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-sah-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6647,7 +7718,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 48,
+      "context_rules": 0,
+      "many_to_one": 5,
+      "one_to_many": 0
+    }
   },
   "din-san-Deva-Latn-33904-2018": {
     "class": "Interscript::Node::MetaData",
@@ -6696,7 +7774,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 41,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-tab-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6717,7 +7802,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 34,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-tam-Taml-Latn-33903-2016": {
     "class": "Interscript::Node::MetaData",
@@ -6766,7 +7858,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 42,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "din-tk-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6787,7 +7886,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 38,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-tt-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6808,7 +7914,14 @@
       "d",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 13,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-tyv-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6829,7 +7942,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "din-udm-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6850,7 +7970,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 38,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "din-ug-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6871,7 +7998,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 41,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
   },
   "din-urd-Arab-Latn-31635-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6892,7 +8026,14 @@
       "",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 116,
+      "context_rules": 7,
+      "many_to_one": 14,
+      "one_to_many": 0
+    }
   },
   "din-uz-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6913,7 +8054,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 36,
+      "context_rules": 0,
+      "many_to_one": 2,
+      "one_to_many": 0
+    }
   },
   "din-xal-Cyrl-Latn-1460-2-2011": {
     "class": "Interscript::Node::MetaData",
@@ -6934,7 +8082,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 42,
+      "context_rules": 0,
+      "many_to_one": 5,
+      "one_to_many": 0
+    }
   },
   "din-yid-Hebr-Latn-31636-2018": {
     "class": "Interscript::Node::MetaData",
@@ -6958,9 +8113,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 63,
-      "context_rules": 10,
-      "many_to_one": 16,
+      "pairs": 71,
+      "context_rules": 0,
+      "many_to_one": 19,
       "one_to_many": 0
     }
   },
@@ -6983,7 +8138,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 37,
+      "context_rules": 0,
+      "many_to_one": 1,
+      "one_to_many": 0
+    }
   },
   "dos-nep-Deva-Latn-1997": {
     "class": "Interscript::Node::MetaData",
@@ -7006,11 +8168,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 1,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 76,
+      "context_rules": 4,
+      "many_to_one": 14,
+      "one_to_many": 1
     }
   },
   "elot-ell-Grek-Latn-743-1982-tl": {
@@ -7035,10 +8197,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 81,
-      "context_rules": 40,
-      "many_to_one": 6,
-      "one_to_many": 1
+      "pairs": 87,
+      "context_rules": 39,
+      "many_to_one": 8,
+      "one_to_many": 0
     }
   },
   "elot-ell-Grek-Latn-743-1982-ts": {
@@ -7063,9 +8225,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 87,
-      "context_rules": 34,
-      "many_to_one": 12,
+      "pairs": 93,
+      "context_rules": 33,
+      "many_to_one": 15,
       "one_to_many": 0
     }
   },
@@ -7090,10 +8252,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 78,
+      "context_rules": 5,
+      "many_to_one": 4,
       "one_to_many": 0
     }
   },
@@ -7118,10 +8280,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 99,
+      "context_rules": 33,
+      "many_to_one": 17,
       "one_to_many": 0
     }
   },
@@ -7174,11 +8336,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 10,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 74,
+      "context_rules": 1,
+      "many_to_one": 4,
+      "one_to_many": 4
     }
   },
   "gki-bel-Cyrl-Latn-2000": {
@@ -7231,9 +8393,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 64,
-      "context_rules": 3,
-      "many_to_one": 1,
+      "pairs": 66,
+      "context_rules": 1,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -7259,9 +8421,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 64,
-      "context_rules": 2,
-      "many_to_one": 1,
+      "pairs": 66,
+      "context_rules": 0,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -7287,10 +8449,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 24932,
-      "context_rules": 4212,
-      "many_to_one": 376,
-      "one_to_many": 0
+      "pairs": 34221,
+      "context_rules": 0,
+      "many_to_one": 489,
+      "one_to_many": 4212
     }
   },
   "icao-bel-Cyrl-Latn-9303": {
@@ -7315,9 +8477,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 91,
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 12,
+      "many_to_one": 19,
       "one_to_many": 0
     }
   },
@@ -7343,10 +8505,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 89,
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 12,
-      "one_to_many": 1
+      "many_to_one": 19,
+      "one_to_many": 0
     }
   },
   "icao-fas-Arab-Latn-9303": {
@@ -7371,9 +8533,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 75,
+      "pairs": 76,
       "context_rules": 0,
-      "many_to_one": 9,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -7399,7 +8561,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 115,
+      "pairs": 116,
       "context_rules": 0,
       "many_to_one": 29,
       "one_to_many": 1
@@ -7427,9 +8589,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 89,
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 12,
+      "many_to_one": 19,
       "one_to_many": 0
     }
   },
@@ -7452,7 +8614,14 @@
       "A",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 187,
+      "context_rules": 0,
+      "many_to_one": 36,
+      "one_to_many": 0
+    }
   },
   "icao-rus-Cyrl-Latn-9303": {
     "class": "Interscript::Node::MetaData",
@@ -7476,9 +8645,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 89,
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 12,
+      "many_to_one": 19,
       "one_to_many": 0
     }
   },
@@ -7504,9 +8673,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 89,
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 20,
+      "many_to_one": 27,
       "one_to_many": 0
     }
   },
@@ -7532,9 +8701,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 90,
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 14,
+      "many_to_one": 19,
       "one_to_many": 0
     }
   },
@@ -7560,10 +8729,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 160,
-      "context_rules": 3,
-      "many_to_one": 30,
-      "one_to_many": 0
+      "pairs": 162,
+      "context_rules": 18,
+      "many_to_one": 31,
+      "one_to_many": 1
     }
   },
   "iso-ara-Arab-Latn-233-2-1993": {
@@ -7589,7 +8758,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 153,
-      "context_rules": 6,
+      "context_rules": 12,
       "many_to_one": 29,
       "one_to_many": 0
     }
@@ -7613,7 +8782,14 @@
       "aẖ",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 111,
+      "context_rules": 68,
+      "many_to_one": 10,
+      "one_to_many": 0
+    }
   },
   "iso-ara-Arab-Latn-233-2026": {
     "class": "Interscript::Node::MetaData",
@@ -7634,7 +8810,14 @@
       "ʾˈalš̄am̊su",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 72,
+      "context_rules": 0,
+      "many_to_one": 6,
+      "one_to_many": 0
+    }
   },
   "iso-asm-Beng-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -7657,10 +8840,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 2,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 85,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 14,
       "one_to_many": 0
     }
   },
@@ -7686,7 +8869,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 81,
+      "pairs": 83,
       "context_rules": 0,
       "many_to_one": 13,
       "one_to_many": 0
@@ -7711,7 +8894,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 101,
+      "context_rules": 0,
+      "many_to_one": 17,
+      "one_to_many": 16
+    }
   },
   "iso-doi-Takr-Latn-15919-2026": {
     "class": "Interscript::Node::MetaData",
@@ -7732,7 +8922,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 78,
+      "context_rules": 0,
+      "many_to_one": 10,
+      "one_to_many": 12
+    }
   },
   "iso-ell-Grek-Latn-843-1997-t1": {
     "class": "Interscript::Node::MetaData",
@@ -7757,7 +8954,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 78,
-      "context_rules": 3,
+      "context_rules": 5,
       "many_to_one": 4,
       "one_to_many": 0
     }
@@ -7784,9 +8981,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 6,
-      "context_rules": 0,
-      "many_to_one": 1,
+      "pairs": 99,
+      "context_rules": 33,
+      "many_to_one": 17,
       "one_to_many": 0
     }
   },
@@ -7809,7 +9006,14 @@
       "Agamémnōn",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 305,
+      "context_rules": 2,
+      "many_to_one": 80,
+      "one_to_many": 0
+    }
   },
   "iso-guj-Gujr-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -7858,7 +9062,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 105,
+      "context_rules": 0,
+      "many_to_one": 16,
+      "one_to_many": 18
+    }
   },
   "iso-heb-Hebr-Latn-259-1984": {
     "class": "Interscript::Node::MetaData",
@@ -7879,7 +9090,14 @@
       "ʾ̲",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 173,
+      "context_rules": 0,
+      "many_to_one": 31,
+      "one_to_many": 0
+    }
   },
   "iso-heb-Hebr-Latn-259-2-1994": {
     "class": "Interscript::Node::MetaData",
@@ -7900,7 +9118,14 @@
       "ʾ̲",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 174,
+      "context_rules": 0,
+      "many_to_one": 29,
+      "one_to_many": 0
+    }
   },
   "iso-hin-Deva-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -7923,10 +9148,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 16,
       "one_to_many": 0
     }
   },
@@ -7949,7 +9174,14 @@
       "ew",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 85,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "iso-inc-Deva-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -7972,10 +9204,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 16,
       "one_to_many": 0
     }
   },
@@ -7998,7 +9230,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 43,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "iso-inc-Kthi-Latn-15919-2026": {
     "class": "Interscript::Node::MetaData",
@@ -8019,7 +9258,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 85,
+      "context_rules": 0,
+      "many_to_one": 11,
+      "one_to_many": 13
+    }
   },
   "iso-jpn-Hrkt-Latn-3602-1989": {
     "class": "Interscript::Node::MetaData",
@@ -8042,10 +9288,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 2,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 312,
+      "context_rules": 3,
+      "many_to_one": 131,
       "one_to_many": 0
     }
   },
@@ -8071,7 +9317,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 97,
+      "pairs": 98,
       "context_rules": 0,
       "many_to_one": 16,
       "one_to_many": 0
@@ -8096,7 +9342,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 104,
+      "context_rules": 0,
+      "many_to_one": 16,
+      "one_to_many": 18
+    }
   },
   "iso-kas-Shrd-Latn-15919-2026": {
     "class": "Interscript::Node::MetaData",
@@ -8117,7 +9370,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 93,
+      "context_rules": 0,
+      "many_to_one": 14,
+      "one_to_many": 16
+    }
   },
   "iso-kat-Geor-Latn-9984-1996": {
     "class": "Interscript::Node::MetaData",
@@ -8166,7 +9426,14 @@
       "ambrolauri",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 53,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "iso-kor-Hang-Latn-1996-method1": {
     "class": "Interscript::Node::MetaData",
@@ -8189,10 +9456,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 38,
-      "context_rules": 1,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11250,
+      "context_rules": 3,
+      "many_to_one": 20,
       "one_to_many": 0
     }
   },
@@ -8217,10 +9484,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 23,
-      "context_rules": 1,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11250,
+      "context_rules": 2,
+      "many_to_one": 20,
       "one_to_many": 0
     }
   },
@@ -8271,7 +9538,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 100,
+      "context_rules": 0,
+      "many_to_one": 16,
+      "one_to_many": 17
+    }
   },
   "iso-mar-Deva-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8294,10 +9568,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 16,
       "one_to_many": 0
     }
   },
@@ -8320,7 +9594,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 91,
+      "context_rules": 0,
+      "many_to_one": 14,
+      "one_to_many": 16
+    }
   },
   "iso-nep-Deva-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8343,10 +9624,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 16,
       "one_to_many": 0
     }
   },
@@ -8369,7 +9650,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 98,
+      "context_rules": 0,
+      "many_to_one": 15,
+      "one_to_many": 16
+    }
   },
   "iso-ori-Orya-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8418,7 +9706,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 99,
+      "context_rules": 0,
+      "many_to_one": 16,
+      "one_to_many": 16
+    }
   },
   "iso-pan-Guru-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8467,7 +9762,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 99,
+      "context_rules": 0,
+      "many_to_one": 16,
+      "one_to_many": 19
+    }
   },
   "iso-pli-Beng-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8490,10 +9792,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 85,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 14,
       "one_to_many": 0
     }
   },
@@ -8518,10 +9820,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 16,
       "one_to_many": 0
     }
   },
@@ -8575,7 +9877,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "pairs": 86,
       "context_rules": 0,
       "many_to_one": 0,
       "one_to_many": 0
@@ -8600,7 +9902,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 106,
+      "context_rules": 0,
+      "many_to_one": 18,
+      "one_to_many": 19
+    }
   },
   "iso-pra-Deva-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8623,10 +9932,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 100,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 16,
       "one_to_many": 0
     }
   },
@@ -8652,10 +9961,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 72,
-      "context_rules": 17,
-      "many_to_one": 16,
-      "one_to_many": 35
+      "pairs": 108,
+      "context_rules": 31,
+      "many_to_one": 13,
+      "one_to_many": 34
     }
   },
   "iso-prs-Arab-Latn-233-3-2026": {
@@ -8677,7 +9986,14 @@
       "âẕar",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSLESS_ONE_TO_ONE",
+      "pairs": 61,
+      "context_rules": 0,
+      "many_to_one": 0,
+      "one_to_many": 0
+    }
   },
   "iso-rus-Cyrl-Latn-9-1995": {
     "class": "Interscript::Node::MetaData",
@@ -8701,9 +10017,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 251,
+      "pairs": 256,
       "context_rules": 0,
-      "many_to_one": 2,
+      "many_to_one": 3,
       "one_to_many": 0
     }
   },
@@ -8726,7 +10042,14 @@
       "A",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 403,
+      "context_rules": 0,
+      "many_to_one": 53,
+      "one_to_many": 0
+    }
   },
   "iso-san-Deva-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8750,7 +10073,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 99,
+      "pairs": 100,
       "context_rules": 0,
       "many_to_one": 16,
       "one_to_many": 0
@@ -8775,7 +10098,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 129,
+      "context_rules": 0,
+      "many_to_one": 26,
+      "one_to_many": 20
+    }
   },
   "iso-san-Gran-Latn-15919-2026": {
     "class": "Interscript::Node::MetaData",
@@ -8796,7 +10126,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 93,
+      "context_rules": 0,
+      "many_to_one": 14,
+      "one_to_many": 16
+    }
   },
   "iso-sin-Sinh-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8817,7 +10154,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 77,
+      "context_rules": 0,
+      "many_to_one": 17,
+      "one_to_many": 0
+    }
   },
   "iso-sin-Sinh-Latn-15919-2026": {
     "class": "Interscript::Node::MetaData",
@@ -8838,7 +10182,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 109,
+      "context_rules": 0,
+      "many_to_one": 18,
+      "one_to_many": 20
+    }
   },
   "iso-tam-Taml-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8887,7 +10238,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 80,
+      "context_rules": 0,
+      "many_to_one": 12,
+      "one_to_many": 21
+    }
   },
   "iso-tel-Telu-Latn-15919-2001": {
     "class": "Interscript::Node::MetaData",
@@ -8911,10 +10269,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 99,
+      "pairs": 101,
       "context_rules": 0,
       "many_to_one": 15,
-      "one_to_many": 0
+      "one_to_many": 1
     }
   },
   "iso-tel-Telu-Latn-15919-2026": {
@@ -8936,7 +10294,14 @@
       "a",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 104,
+      "context_rules": 0,
+      "many_to_one": 16,
+      "one_to_many": 18
+    }
   },
   "iso-tha-Thai-Latn-11940-1998": {
     "class": "Interscript::Node::MetaData",
@@ -8988,8 +10353,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 253,
-      "context_rules": 80,
+      "pairs": 11425,
+      "context_rules": 83,
       "many_to_one": 58,
       "one_to_many": 0
     }
@@ -9016,10 +10381,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 22276,
-      "context_rules": 6678,
-      "many_to_one": 1363,
-      "one_to_many": 0
+      "pairs": 38097,
+      "context_rules": 0,
+      "many_to_one": 2046,
+      "one_to_many": 6678
     }
   },
   "masm-mon-Cyrl-Latn-5217-2012": {
@@ -9072,7 +10437,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "CONTEXT_ONLY",
-      "pairs": 72,
+      "pairs": 80,
       "context_rules": 0,
       "many_to_one": 0,
       "one_to_many": 4
@@ -9100,9 +10465,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 267,
-      "context_rules": 5,
-      "many_to_one": 126,
+      "pairs": 279,
+      "context_rules": 2,
+      "many_to_one": 131,
       "one_to_many": 0
     }
   },
@@ -9128,8 +10493,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 262,
-      "context_rules": 60,
+      "pairs": 11434,
+      "context_rules": 66,
       "many_to_one": 59,
       "one_to_many": 0
     }
@@ -9156,10 +10521,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 301,
-      "context_rules": 8,
-      "many_to_one": 116,
-      "one_to_many": 1
+      "pairs": 319,
+      "context_rules": 5,
+      "many_to_one": 121,
+      "one_to_many": 8
     }
   },
   "mv-div-Thaa-Latn-1987": {
@@ -9213,7 +10578,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 73,
-      "context_rules": 30,
+      "context_rules": 38,
       "many_to_one": 1,
       "one_to_many": 0
     }
@@ -9240,10 +10605,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 4,
-      "context_rules": 2,
-      "many_to_one": 1,
-      "one_to_many": 0
+      "pairs": 77,
+      "context_rules": 40,
+      "many_to_one": 2,
+      "one_to_many": 2
     }
   },
   "mvd-rus-Cyrl-Latn-2008": {
@@ -9268,9 +10633,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 69,
+      "pairs": 81,
       "context_rules": 2,
-      "many_to_one": 5,
+      "many_to_one": 9,
       "one_to_many": 0
     }
   },
@@ -9295,10 +10660,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 1,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 82,
+      "context_rules": 2,
+      "many_to_one": 9,
       "one_to_many": 0
     }
   },
@@ -9323,11 +10688,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 72,
+      "context_rules": 22,
+      "many_to_one": 12,
+      "one_to_many": 1
     }
   },
   "odni-ara-Arab-Latn-2015": {
@@ -9352,10 +10717,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 70,
-      "context_rules": 17,
+      "pairs": 72,
+      "context_rules": 22,
       "many_to_one": 12,
-      "one_to_many": 0
+      "one_to_many": 1
     }
   },
   "odni-aze-Cyrl-Latn-2015": {
@@ -9381,7 +10746,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 76,
-      "context_rules": 0,
+      "context_rules": 10,
       "many_to_one": 12,
       "one_to_many": 0
     }
@@ -9464,10 +10829,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 16,
-      "context_rules": 0,
-      "many_to_one": 2,
-      "one_to_many": 0
+      "pairs": 82,
+      "context_rules": 20,
+      "many_to_one": 9,
+      "one_to_many": 4
     }
   },
   "odni-che-Cyrl-Latn-2015": {
@@ -9492,10 +10857,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 4,
-      "context_rules": 3,
-      "many_to_one": 1,
-      "one_to_many": 0
+      "pairs": 90,
+      "context_rules": 5,
+      "many_to_one": 20,
+      "one_to_many": 1
     }
   },
   "odni-fas-Arab-Latn-2004": {
@@ -9520,8 +10885,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 86,
-      "context_rules": 7,
+      "pairs": 88,
+      "context_rules": 27,
       "many_to_one": 20,
       "one_to_many": 1
     }
@@ -9548,8 +10913,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 85,
-      "context_rules": 7,
+      "pairs": 87,
+      "context_rules": 27,
       "many_to_one": 19,
       "one_to_many": 1
     }
@@ -9576,7 +10941,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 71,
+      "pairs": 72,
       "context_rules": 0,
       "many_to_one": 20,
       "one_to_many": 1
@@ -9661,7 +11026,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 80,
-      "context_rules": 0,
+      "context_rules": 12,
       "many_to_one": 12,
       "one_to_many": 0
     }
@@ -9689,7 +11054,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 68,
-      "context_rules": 0,
+      "context_rules": 10,
       "many_to_one": 8,
       "one_to_many": 0
     }
@@ -9716,8 +11081,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 70,
-      "context_rules": 1,
+      "pairs": 11242,
+      "context_rules": 9,
       "many_to_one": 1,
       "one_to_many": 0
     }
@@ -9745,7 +11110,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 78,
-      "context_rules": 0,
+      "context_rules": 35,
       "many_to_one": 14,
       "one_to_many": 0
     }
@@ -9772,7 +11137,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "pairs": 63,
       "context_rules": 0,
       "many_to_one": 0,
       "one_to_many": 0
@@ -9828,10 +11193,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 11,
-      "context_rules": 2,
-      "many_to_one": 2,
-      "one_to_many": 0
+      "pairs": 98,
+      "context_rules": 29,
+      "many_to_one": 20,
+      "one_to_many": 11
     }
   },
   "odni-prs-Arab-Latn-2015": {
@@ -9856,10 +11221,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 12,
-      "context_rules": 2,
-      "many_to_one": 2,
-      "one_to_many": 0
+      "pairs": 98,
+      "context_rules": 29,
+      "many_to_one": 19,
+      "one_to_many": 12
     }
   },
   "odni-pus-Arab-Latn-2011": {
@@ -9884,10 +11249,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 46,
-      "context_rules": 9,
-      "many_to_one": 7,
-      "one_to_many": 1
+      "pairs": 113,
+      "context_rules": 6,
+      "many_to_one": 32,
+      "one_to_many": 3
     }
   },
   "odni-rus-Cyrl-Latn-2015": {
@@ -9911,10 +11276,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 66,
+      "context_rules": 33,
+      "many_to_one": 6,
       "one_to_many": 0
     }
   },
@@ -9939,10 +11304,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 60,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 6,
       "one_to_many": 0
     }
   },
@@ -9997,7 +11362,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 74,
-      "context_rules": 0,
+      "context_rules": 11,
       "many_to_one": 10,
       "one_to_many": 0
     }
@@ -10025,7 +11390,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 74,
-      "context_rules": 0,
+      "context_rules": 13,
       "many_to_one": 8,
       "one_to_many": 0
     }
@@ -10053,7 +11418,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 76,
-      "context_rules": 0,
+      "context_rules": 1,
       "many_to_one": 12,
       "one_to_many": 0
     }
@@ -10081,7 +11446,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 70,
-      "context_rules": 0,
+      "context_rules": 9,
       "many_to_one": 6,
       "one_to_many": 0
     }
@@ -10109,7 +11474,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 66,
-      "context_rules": 0,
+      "context_rules": 1,
       "many_to_one": 3,
       "one_to_many": 0
     }
@@ -10165,7 +11530,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 84,
-      "context_rules": 0,
+      "context_rules": 5,
       "many_to_one": 12,
       "one_to_many": 0
     }
@@ -10189,7 +11554,14 @@
       "Ding",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 118,
+      "context_rules": 2,
+      "many_to_one": 13,
+      "one_to_many": 0
+    }
   },
   "royin-tha-Thai-Latn-1999": {
     "class": "Interscript::Node::MetaData",
@@ -10241,10 +11613,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 18617,
-      "context_rules": 1818,
-      "many_to_one": 1131,
-      "one_to_many": 0
+      "pairs": 22456,
+      "context_rules": 468,
+      "many_to_one": 1231,
+      "one_to_many": 1818
     }
   },
   "sasm-mon-Mong-Latn-general-1978": {
@@ -10296,11 +11668,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 2,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 34,
       "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "many_to_one": 5,
+      "one_to_many": 2
     }
   },
   "ses-ara-Arab-Latn-1930": {
@@ -10325,10 +11697,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 38,
-      "context_rules": 40,
-      "many_to_one": 7,
-      "one_to_many": 0
+      "pairs": 232,
+      "context_rules": 79,
+      "many_to_one": 45,
+      "one_to_many": 60
     }
   },
   "stategeocadastre-ukr-Cyrl-Latn-1993": {
@@ -10354,7 +11726,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 68,
-      "context_rules": 0,
+      "context_rules": 9,
       "many_to_one": 3,
       "one_to_many": 0
     }
@@ -10382,7 +11754,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 66,
-      "context_rules": 2,
+      "context_rules": 13,
       "many_to_one": 3,
       "one_to_many": 0
     }
@@ -10409,10 +11781,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 20,
-      "context_rules": 1,
-      "many_to_one": 3,
-      "one_to_many": 2
+      "pairs": 82,
+      "context_rules": 18,
+      "many_to_one": 6,
+      "one_to_many": 14
     }
   },
   "ua-ukr-Cyrl-Latn-2010": {
@@ -10437,10 +11809,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 8,
-      "context_rules": 0,
-      "many_to_one": 1,
-      "one_to_many": 2
+      "pairs": 72,
+      "context_rules": 13,
+      "many_to_one": 4,
+      "one_to_many": 4
     }
   },
   "un-amh-Ethi-Latn-2016": {
@@ -10465,10 +11837,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 249,
-      "context_rules": 32,
-      "many_to_one": 24,
-      "one_to_many": 0
+      "pairs": 313,
+      "context_rules": 0,
+      "many_to_one": 30,
+      "one_to_many": 32
     }
   },
   "un-ara-Arab-Latn-1971": {
@@ -10493,10 +11865,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 31,
-      "context_rules": 0,
-      "many_to_one": 6,
-      "one_to_many": 0
+      "pairs": 193,
+      "context_rules": 55,
+      "many_to_one": 38,
+      "one_to_many": 28
     }
   },
   "un-ara-Arab-Latn-1972": {
@@ -10521,10 +11893,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 28,
-      "context_rules": 0,
-      "many_to_one": 5,
-      "one_to_many": 0
+      "pairs": 191,
+      "context_rules": 54,
+      "many_to_one": 37,
+      "one_to_many": 26
     }
   },
   "un-ara-Arab-Latn-2017": {
@@ -10549,10 +11921,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 159,
-      "context_rules": 17,
-      "many_to_one": 30,
-      "one_to_many": 0
+      "pairs": 163,
+      "context_rules": 51,
+      "many_to_one": 32,
+      "one_to_many": 1
     }
   },
   "un-asm-Beng-Latn-1972": {
@@ -10579,7 +11951,7 @@
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 65,
       "context_rules": 39,
-      "many_to_one": 12,
+      "many_to_one": 13,
       "one_to_many": 0
     }
   },
@@ -10604,11 +11976,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 98,
+      "context_rules": 9,
+      "many_to_one": 9,
+      "one_to_many": 16
     }
   },
   "un-ben-Beng-Latn-2016": {
@@ -10633,10 +12005,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 363,
-      "context_rules": 0,
-      "many_to_one": 15,
-      "one_to_many": 2
+      "pairs": 4453,
+      "context_rules": 32,
+      "many_to_one": 60,
+      "one_to_many": 15
     }
   },
   "un-bul-Cyrl-Latn-1977": {
@@ -10662,7 +12034,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 60,
-      "context_rules": 0,
+      "context_rules": 6,
       "many_to_one": 2,
       "one_to_many": 0
     }
@@ -10689,9 +12061,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 99,
-      "context_rules": 50,
-      "many_to_one": 27,
+      "pairs": 133,
+      "context_rules": 40,
+      "many_to_one": 29,
       "one_to_many": 0
     }
   },
@@ -10716,10 +12088,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 87,
+      "context_rules": 39,
+      "many_to_one": 8,
       "one_to_many": 0
     }
   },
@@ -10744,10 +12116,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 93,
+      "context_rules": 33,
+      "many_to_one": 15,
       "one_to_many": 0
     }
   },
@@ -10884,10 +12256,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 11,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 119,
+      "context_rules": 80,
+      "many_to_one": 12,
       "one_to_many": 0
     }
   },
@@ -10914,7 +12286,7 @@
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
       "pairs": 62,
-      "context_rules": 4,
+      "context_rules": 12,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -10940,10 +12312,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 32,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 5,
       "one_to_many": 0
     }
   },
@@ -10968,11 +12340,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 34,
       "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "many_to_one": 5,
+      "one_to_many": 2
     }
   },
   "un-nep-Deva-Latn-1972": {
@@ -11024,10 +12396,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 66,
+      "context_rules": 80,
+      "many_to_one": 11,
       "one_to_many": 0
     }
   },
@@ -11053,7 +12425,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 81,
+      "pairs": 83,
       "context_rules": 37,
       "many_to_one": 11,
       "one_to_many": 0
@@ -11082,7 +12454,7 @@
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
       "pairs": 155,
-      "context_rules": 66,
+      "context_rules": 78,
       "many_to_one": 16,
       "one_to_many": 0
     }
@@ -11109,9 +12481,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 75,
-      "context_rules": 19,
-      "many_to_one": 7,
+      "pairs": 83,
+      "context_rules": 38,
+      "many_to_one": 11,
       "one_to_many": 0
     }
   },
@@ -11137,10 +12509,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 8,
-      "context_rules": 0,
-      "many_to_one": 2,
-      "one_to_many": 0
+      "pairs": 72,
+      "context_rules": 1,
+      "many_to_one": 3,
+      "one_to_many": 6
     }
   },
   "un-sin-Sinh-Latn-1972": {
@@ -11193,8 +12565,8 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
+      "pairs": 60,
+      "context_rules": 2,
       "many_to_one": 0,
       "one_to_many": 0
     }
@@ -11277,9 +12649,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 6,
-      "context_rules": 0,
-      "many_to_one": 2,
+      "pairs": 72,
+      "context_rules": 7,
+      "many_to_one": 4,
       "one_to_many": 0
     }
   },
@@ -11304,11 +12676,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 72,
+      "context_rules": 13,
+      "many_to_one": 4,
+      "one_to_many": 4
     }
   },
   "un-urd-Arab-Latn-1972": {
@@ -11333,10 +12705,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 105,
-      "context_rules": 19,
-      "many_to_one": 21,
-      "one_to_many": 3
+      "pairs": 118,
+      "context_rules": 37,
+      "many_to_one": 23,
+      "one_to_many": 0
     }
   },
   "var-amh-Ethi-Latn-eae-2003": {
@@ -11416,10 +12788,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 288,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 5,
       "one_to_many": 0
     }
   },
@@ -11473,9 +12845,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 264,
-      "context_rules": 5,
-      "many_to_one": 127,
+      "pairs": 273,
+      "context_rules": 4,
+      "many_to_one": 129,
       "one_to_many": 0
     }
   },
@@ -11501,9 +12873,9 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 264,
-      "context_rules": 5,
-      "many_to_one": 126,
+      "pairs": 276,
+      "context_rules": 3,
+      "many_to_one": 131,
       "one_to_many": 0
     }
   },
@@ -11526,7 +12898,14 @@
       "okāsan",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 290,
+      "context_rules": 7,
+      "many_to_one": 129,
+      "one_to_many": 0
+    }
   },
   "var-kor-Hang-Hang-jamo": {
     "class": "Interscript::Node::MetaData",
@@ -11577,10 +12956,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 23,
-      "context_rules": 295,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 11199,
+      "context_rules": 318,
+      "many_to_one": 2,
       "one_to_many": 0
     }
   },
@@ -11606,10 +12985,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 59616,
+      "pairs": 59681,
       "context_rules": 0,
-      "many_to_one": 2422,
-      "one_to_many": 114
+      "many_to_one": 2373,
+      "one_to_many": 65
     }
   },
   "var-kor-Kore-Latn-mr-1939": {
@@ -11633,11 +13012,11 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
-      "one_to_many": 0
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 70880,
+      "context_rules": 318,
+      "many_to_one": 2375,
+      "one_to_many": 65
     }
   },
   "var-mar-Deva-Latn-hunterian-1872": {
@@ -11661,10 +13040,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
-      "context_rules": 0,
-      "many_to_one": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 108,
+      "context_rules": 4,
+      "many_to_one": 28,
       "one_to_many": 0
     }
   },
@@ -11690,10 +13069,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 28,
-      "context_rules": 2,
+      "pairs": 32,
+      "context_rules": 0,
       "many_to_one": 2,
-      "one_to_many": 0
+      "one_to_many": 2
     }
   },
   "var-mon-Mong-Latn-lessing": {
@@ -11718,7 +13097,7 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 35,
+      "pairs": 37,
       "context_rules": 2,
       "many_to_one": 1,
       "one_to_many": 0
@@ -11771,7 +13150,14 @@
       "ਆਦਮੀ",
       null
     ],
-    "skip_js": false
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 103,
+      "context_rules": 26,
+      "many_to_one": 14,
+      "one_to_many": 5
+    }
   },
   "var-pra-Deva-Latn-iast-1912": {
     "class": "Interscript::Node::MetaData",
@@ -11794,10 +13180,10 @@
     ],
     "skip_js": false,
     "invertibility": {
-      "verdict": "LOSSLESS_ONE_TO_ONE",
-      "pairs": 0,
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 69,
       "context_rules": 0,
-      "many_to_one": 0,
+      "many_to_one": 17,
       "one_to_many": 0
     }
   },
@@ -11851,10 +13237,10 @@
     "skip_js": false,
     "invertibility": {
       "verdict": "LOSSY_MANY_TO_ONE",
-      "pairs": 22412,
-      "context_rules": 5081,
-      "many_to_one": 396,
-      "one_to_many": 0
+      "pairs": 33756,
+      "context_rules": 2,
+      "many_to_one": 407,
+      "one_to_many": 5081
     }
   }
 }
