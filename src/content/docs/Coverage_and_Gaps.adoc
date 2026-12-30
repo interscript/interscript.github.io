@@ -7,15 +7,26 @@ check.
 
 == What is covered
 
-The map registry contains **473 systems** drawn from
+The map registry contains **481 systems** drawn from
 https://github.com/interscript/maps[the maps repository] — each an
 executable, test-carrying transliteration map with a named authority
-and source document, 21,515 embedded tests from those documents, all
+and source document, 27,872 embedded tests from those documents, all
 green. Browse them on the
 https://interscript.org/maps[map catalogue]; every system has its own
 page with its description, source document, scripts, mapping counts,
 invertibility class, a live in-browser preview, and its full rule
 chart.
+
+The eight systems added in maps v3.3.5 are two ALA-LC tables — Mandekan
+languages in N'ko script (`alalc-man-Nkoo-Latn-2026`) and Classical
+Mongolian in vertical script (`alalc-mon-Mong-Latn-1997`) — DIN 31635
+Pashto (`din-pus-Arab-Latn-31635-2011`), three ODNI ICS 630-01 maps:
+Uyghur Arabic (`odni-uig-Arab-Latn-2015`), Chechen Arabic
+(`odni-che-Arab-Latn-2015`) and Kurdish Cyrillic
+(`odni-kur-Cyrl-Latn-2015`), the BGN/PCGN 1963 Thai system
+(`bgnpcgn-tha-Thai-Latn-1963`), and the QazAqparat Kazakh Roman
+alphabet (`kazi-kaz-Cyrl-Latn-2004`). The same release expands the
+embedded tests of 84 maps with exhaustive per-row coverage.
 
 The fourteen systems added in maps v3.3.4 are five BGN/PCGN maps —
 `bgnpcgn-mya-Mymr-Latn-1970` (Burmese), `bgnpcgn-heb-Hebr-Latn-1962`
@@ -81,11 +92,10 @@ source:
   provenance are likewise owner-held acquisitions.
 * *ALA-LC* — the batch campaigns landed through 2026-11-09 (Brahmic/
   SE-Asian, Arabic-script, Cyrillic, East Asian, and misc-script
-  systems; 102 ALA-LC maps in the registry). The systems listed in the
+  systems; 104 ALA-LC maps in the registry). The systems listed in the
   campaign ledger without a source document in the collection —
-  moghol, bashkir, chuvash, udmurt, komi, yakut/sakha, N'Ko,
-  tod-oirat — are recorded there, not encodable until a source is
-  acquired.
+  moghol, bashkir, chuvash, udmurt, komi, yakut/sakha, tod-oirat —
+  are recorded there, not encodable until a source is acquired.
 * *ICAO and UNGEGN* — the source-document diff against the registry
   is complete (2026-11-08), and the UNGEGN editions are acquired into
   the reference library.
