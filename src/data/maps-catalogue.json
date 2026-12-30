@@ -1455,6 +1455,34 @@
       "one_to_many": 0
     }
   },
+  "alalc-man-Nkoo-Latn-2026": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "2026",
+      "language": "iso-639-2:man",
+      "source_script": "Nkoo",
+      "destination_script": "Latn",
+      "name": "Mandekan Languages in N'ko Script Romanization Table (2026)",
+      "description": "ALA-LC romanization table for the Mandekan languages in N'ko script\n    (2026). The PDF heading is 'Mandekan languages in N’ko script' (the PDF\n    metadata title is 'Mande languages in N’ko script romanization table';\n    the 6/19/2026 revision history records the change to 'Mandekan languages\n    in N’ko script'). 4 pp. The table gives the vowels (a e i ɛ u o ɔ) and\n    consonants (b p t j c d r rr s gb f k l n m ɲ n h w y ɲ); numerals 0-9;\n    punctuation and symbols (alif ʼ, ayn ʻ, comma, dagbasinna, ! ; ?); the\n    syllabic nasals ń' and ǹ'; archaic j c r; foreign sounds; the diacritics\n    for vowels (tone marks and nasalization); the gbàralí (contraction)\n    rule; notes 1-4; references; and the revision/update history. The table\n    is Unicode text throughout (no legacy font).",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/mandekan-nko-2026.pdf",
+      "creation_date": "2026",
+      "nonstandard": {}
+    },
+    "test": [
+      "ߊ",
+      "á’",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 237,
+      "context_rules": 11,
+      "many_to_one": 16,
+      "one_to_many": 0
+    }
+  },
   "alalc-mar-Deva-Latn-1997": {
     "class": "Interscript::Node::MetaData",
     "data": {
@@ -1648,6 +1676,34 @@
       "pairs": 70,
       "context_rules": 0,
       "many_to_one": 3,
+      "one_to_many": 0
+    }
+  },
+  "alalc-mon-Mong-Latn-1997": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "alalc",
+      "id": "1997",
+      "language": "iso-639-2:mon",
+      "source_script": "Mong",
+      "destination_script": "Latn",
+      "name": "Romanization Table -- Mongolian (Classical Mongolian in Vertical Script) (1997)",
+      "description": "ALA-LC Romanization Table: Mongolian (Classical Mongolian in Vertical\n    Script), 1997. The printed table (p. 132) gives the Initial, Medial\n    and Final forms and the Romanization of the 25 classical Mongolian\n    letters; the file's second page (p. 133, \"Transcription of Galig\n    letters\") is the separate Galig script table and is not encoded (see\n    notes).",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/mongolia.pdf",
+      "creation_date": "1997",
+      "nonstandard": {}
+    },
+    "test": [
+      "ᠠ",
+      "a",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 28,
+      "context_rules": 0,
+      "many_to_one": 1,
       "one_to_many": 0
     }
   },
@@ -4955,6 +5011,34 @@
       "one_to_many": 0
     }
   },
+  "bgnpcgn-tha-Thai-Latn-1963": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "bgnpcgn",
+      "id": "1963",
+      "language": "iso-639-2:tha",
+      "source_script": "Thai",
+      "destination_script": "Latn",
+      "name": "Transliteration System for Thai (Siamese) (BGN/PCGN 1963 System)",
+      "description": "BGN/PCGN 1963 System for transliterating Thai (Siamese), pp. 47-51 of\n    the BGN Romanization Guide (1964). The introduction states that the system\n    \"is a simplified version of the General System of the Thai Royal Institute\n    of 1940. It has been used by the Board since 1943 and was adopted by the\n    PCGN in 1963 when the Thai Government itself began to use it.\" \"The\n    simplification consists in the omission of diacritical marks and the\n    writing of ae and oe as ae and oe.\" The tables are: Thai consonants with\n    syllabic-initial and syllabic-final transliteration (p. 48); vowels (p.\n    49) with twenty transliteration rows; consonants plus vowels (p. 49: ฤ,\n    ฤๅ -> ru; ฦ, ฦๅ -> lu); and notes 1-13 (pp. 50-51).\n\n    The 1963 vowel values differ from the BGN/PCGN 2002 agreement (the\n    revised Royal Institute system) in: ึ ื ือ -> u (2002 ue), ิว -> iu (2002\n    io), and เ-ียว -> ieo (2002 iao).",
+      "url": "https://www.gov.uk/government/publications/romanization-systems",
+      "creation_date": "1963",
+      "nonstandard": {}
+    },
+    "test": [
+      "กษัตริย์",
+      "ksatri",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 123,
+      "context_rules": 63,
+      "many_to_one": 20,
+      "one_to_many": 0
+    }
+  },
   "bgnpcgn-tha-Thai-Latn-2002": {
     "class": "Interscript::Node::MetaData",
     "data": {
@@ -7671,6 +7755,34 @@
       "one_to_many": 0
     }
   },
+  "din-pus-Arab-Latn-31635-2011": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "din",
+      "id": "31635-2011-11",
+      "language": "iso-639-2:pus",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "DIN 31635:2011-07 section 11: Transliteration von Paschtu",
+      "description": "DIN 31635:2011-07, section 11: transliteration of Pashto. Section 11.1\n    places Pashto on the Arabic and Persian base rules of the standard (sections 6\n    and 8) in all relevant cases, with the exceptions and Pashto-specific\n    determinations in Tabelle 8 (11.2, Vorgaben und Beispiele) and the 42-row\n    Tabelle 9 (11.3, Umschrifttabelle Paschtu). Retroflexes take the acute\n    U+0301: t́, d́, ŕ, ǵ, x́, ń; the same sign distinguishes ځ (ć) from څ (c).\n    Long vowels are marked with a macron (ā, ī, ū, ē, ō) and short vowels are\n    not (a, i, u, e). Section 7 (Ottoman-Turkish) has no transliteration table\n    (7.2 defers to reference works), so that part of DIN 31635 has no map.",
+      "url": "https://www.din.de",
+      "creation_date": "2011",
+      "nonstandard": {}
+    },
+    "test": [
+      "پلار",
+      "plār",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 125,
+      "context_rules": 11,
+      "many_to_one": 22,
+      "one_to_many": 0
+    }
+  },
   "din-ro-Cyrl-Latn-1460-2-2011-s38": {
     "class": "Interscript::Node::MetaData",
     "data": {
@@ -10331,6 +10443,34 @@
       "one_to_many": 0
     }
   },
+  "kazi-kaz-Cyrl-Latn-2004": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "kazi",
+      "id": "2004",
+      "language": "iso-639-2:kaz",
+      "source_script": "Cyrl",
+      "destination_script": "Latn",
+      "name": "QazAqparat Roman Kazakh alphabet (2004)",
+      "description": "The QazAqparat Roman version of the Kazakh alphabet (2004), the Latin\n    transliteration used by the Kazakh News Agency (QazAqparat / Kazinform).\n    The system takes the BGN/PCGN 1979 Kazakh values for 30 letters and\n    replaces 12: ғ -> ğ, ж -> j, и -> ï, ң -> ñ, у -> w, х -> x, ц -> c,\n    ч -> ç, ш -> ş, щ -> şş, ы -> ı, э -> é. The 2004 QazAqparat system was\n    a de facto standard; Kazakhstan had no officially adopted national\n    romanization system at the time of the UNGEGN report (Version 4.0,\n    March 2016, Kazakh pp. 1-2).",
+      "url": "http://www.inform.kz/qaz",
+      "creation_date": "2004",
+      "nonstandard": {}
+    },
+    "test": [
+      "а",
+      "a",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 84,
+      "context_rules": 0,
+      "many_to_one": 3,
+      "one_to_many": 0
+    }
+  },
   "kp-kor-Hang-Latn-2002": {
     "class": "Interscript::Node::MetaData",
     "data": {
@@ -10835,6 +10975,34 @@
       "one_to_many": 4
     }
   },
+  "odni-che-Arab-Latn-2015": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "odni",
+      "id": "2015",
+      "language": "iso-639-2:che",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "ICS-630-01 Romanization of Chechen Arabic Personal Names (2015)",
+      "description": "This system is the Intelligence Community (IC) standard for the transliteration of Chechen names\n    that will be applied to all final written reports and products for IC consumers. It is not intended to\n    eliminate variations of a name that can contribute forensic information. Rather, it is to provide an\n    IC standard Romanized (English) transliteration from Chechen that can then be linked to forensic\n    information in ways that will help identify the referent of the name.\n    In cases where an individual’s name has already been transliterated in a variant spelling, the IC\n    Standard spelling should appear first, followed by the variant spelling(s) in parentheses at the first\n    usage. In addition, if the original Cyrillic or Arabic-script spelling is known, that spelling should\n    also appear in parentheses following the name, if possible, following best practices of the issuing\n    organization and taking into consideration information system capabilities. For example: Ilyas\n    Akhmadkant (also seen as Ilyas Axmadkhant, Ильяс Ахмадкӏант). This convention is designed\n    to ensure that vital forensic information is not lost.\n    For names of persons who are known to not be part of the Chechen-speaking community, use the\n    relevant IC transliteration standard for names from that language (e.g., Mikhail, Yitzhak). A\n    translator’s note may be used to clarify the known origin of the person. Spell names of\n    individuals from languages that are written in Roman letters as they are spelled in those\n    languages (e.g., George Clooney, Jorge Garcia, Georges Pompidou).\n    In the case of active senior government officials in the on-line CIA World Factbook and the online\n    directory of Chiefs of State and Cabinet Members of Foreign Governments, the spellings\n    given in these on-line reference works should be used in place of the IC Standard. For any\n    individual who has at one time been listed in the Factbook or Chiefs of State directory but who no\n    longer appears in those resources (i.e. is no longer a government official), the IC Standard\n    spelling should appear first, with the spelling, if known, as it previously appeared in those\n    resources listed within parentheses at the first usage.\n    The primary goal is to produce a consistent Romanized transcription of names that is specifically\n    readable to the English-speaking non-specialist. The system uses the 26 letters of the standard\n    (English) Roman alphabet plus the apostrophe. Some ambiguities in the Romanized form will\n    occur without the use of diacritics. However, within the context of a report, where additional\n    information about the individual is provided, the referent will be clearly identified. This system\n    will be used in conjunction with on-line tools, name dictionaries, and lists containing\n    conventional spellings of names of well-known individuals.",
+      "url": "",
+      "creation_date": "2015",
+      "nonstandard": {}
+    },
+    "test": [
+      "ا",
+      "a",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 46,
+      "context_rules": 3,
+      "many_to_one": 9,
+      "one_to_many": 0
+    }
+  },
   "odni-che-Cyrl-Latn-2015": {
     "class": "Interscript::Node::MetaData",
     "data": {
@@ -11112,6 +11280,34 @@
       "pairs": 78,
       "context_rules": 35,
       "many_to_one": 14,
+      "one_to_many": 0
+    }
+  },
+  "odni-kur-Cyrl-Latn-2015": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "odni",
+      "id": "2015",
+      "language": "iso-639-2:kur",
+      "source_script": "Cyrl",
+      "destination_script": "Latn",
+      "name": "ICS-630-01 Romanization of Kurdish Personal Names from Cyrillic (2015)",
+      "description": "ICS 630-01 Annex G, the Kurdish Personal Names FLTS (2015), prints a\n    \"Kurdish Cyrillic\" column beside the Kurdish Perso-Arabic column in its\n    Consonants table (pp. G-2-G-3) and Vowels table (p. G-4), repeated in\n    the Reference Guide charts (pp. G-10-G-12). The column is the 1946\n    Kurdish Cyrillic alphabet (Heciyê Cindî) letter-for-letter\n    correspondence with the IC Standard Romanization: the 27 consonants\n    б п т щ ч һ’ х д р р’ з ж с ш г’ ф в q к г л л^ м н һ w й and the\n    seven vowels а о (o) y (u, the û row) ə и е. The Arabic-only letters\n    (ء/ئ, ع \"not represented\"; ث ذ ص ض ط ظ blank) have no Cyrillic entry.\n    The \"Romanized Kurmanji\" column is footnote 1 \"included for comparison\n    only\" and is not encoded.",
+      "url": "",
+      "creation_date": "2015",
+      "nonstandard": {}
+    },
+    "test": [
+      "б",
+      "b",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 87,
+      "context_rules": 0,
+      "many_to_one": 21,
       "one_to_many": 0
     }
   },
@@ -11420,6 +11616,34 @@
       "pairs": 76,
       "context_rules": 1,
       "many_to_one": 12,
+      "one_to_many": 0
+    }
+  },
+  "odni-uig-Arab-Latn-2015": {
+    "class": "Interscript::Node::MetaData",
+    "data": {
+      "authority_id": "odni",
+      "id": "2015",
+      "language": "iso-639-2:uig",
+      "source_script": "Arab",
+      "destination_script": "Latn",
+      "name": "ICS-630-01 Romanization of Uyghur Personal Names (2015)",
+      "description": "This system is the Intelligence Community standard for the transliteration of Uyghur person names\n    that will be applied to all final written reports and products for IC consumers. It is not\n    intended to eliminate variations of a name that can contribute forensic information. Rather, it is\n    to provide an IC standard Romanized (English) transliteration from Uyghur that can then be linked\n    to forensic information in ways that will help identify the referent of the name.\n\n    In cases where an individual’s name has already been transliterated in a variant spelling, the IC\n    Standard spelling should appear first, followed by the variant spelling(s) in parentheses at the\n    first usage. In addition, if the original Cyrillic-script or Arabic-script spelling is known, that\n    spelling should also appear in parentheses following the name, if possible, following best\n    practices of the issuing organization and taking into consideration information system capabilities.\n    For example: Zordun Sabir (also seen as Zordun Sabeer, Зордун Сабир ,زوردون سابیر). This convention\n    is designed to ensure that vital forensic information is not lost.\n\n    For names of persons who are known to not be part of the Uyghur-speaking community, use the relevant\n    IC transliteration standard for names from that language (e.g., Yitzhak). A translator’s note may be\n    used to clarify the known origin of the person. Spell names of individuals from languages that are\n    written in Roman letters as they are spelled in those languages (e.g., George Clooney, Jorge Garcia,\n    Georges Pompidou).\n\n    In the case of active senior government officials in the on-line CIA World Factbook and the on-line\n    directory of Chiefs of State and Cabinet Members of Foreign Governments, the spellings given in\n    these on-line reference works should be used in place of the IC Standard. For any individual who has\n    at one time been listed in the Factbook or Chiefs of State directory but who no longer appears in\n    those resources (i.e. is no longer a government official), the IC Standard spelling should appear\n    first, with the spelling, if known, as it previously appeared in those resources listed within\n    parentheses at the first usage.\n\n    The primary goal is to produce a consistent Romanized transcription of names that is specifically\n    readable to the English-speaking non-specialist. The system uses the 26 letters of the standard\n    (English) Roman alphabet. Some ambiguities in the Romanized form will occur without the use of\n    diacritics. However, within the context of a report, where additional information about the\n    individual is provided, the referent will be clearly identified. This system will be used in\n    conjunction with on-line tools, name dictionaries, and lists containing conventional spellings of\n    names of well-known individuals.",
+      "url": "",
+      "creation_date": "2015",
+      "nonstandard": {}
+    },
+    "test": [
+      "ئا",
+      "a",
+      null
+    ],
+    "skip_js": false,
+    "invertibility": {
+      "verdict": "LOSSY_MANY_TO_ONE",
+      "pairs": 44,
+      "context_rules": 0,
+      "many_to_one": 5,
       "one_to_many": 0
     }
   },
