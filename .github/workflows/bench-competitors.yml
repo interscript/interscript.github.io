@@ -57,7 +57,7 @@ jobs:
           INTERSCRIPT_RS: /tmp/interscript-rs
         run: node scripts/benchmarks/competitors/generate.mjs
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: benchmarks-competitors
           path: src/data/benchmarks-competitors.json
