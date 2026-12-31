@@ -30,7 +30,7 @@ describe("OpenAPI spec at /openapi.json", () => {
 
   it("includes license + contact info", () => {
     const spec = JSON.parse(readHtml("openapi.json"))
-    expect(spec.info.license.name).toBe("BSD-2-Clause")
+    expect(spec.info.license.name).toBe("BSD-3-Clause")
     expect(spec.info.contact.url).toMatch(/interscript\.org/)
   })
 

@@ -45,4 +45,4 @@ See [TODO.complete](https://github.com/interscript/interscript/tree/main/TODO.co
 
 ## License
 
-BSD-2-Clause — Ribose Inc.
+BSD-3-Clause — Ribose Inc.
