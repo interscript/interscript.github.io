@@ -1,0 +1,313 @@
+= The Interscript team wishes the community a happy New Year: 2026 in review and the 2027 programme
+Ronald Tse
+v1.0, 2027-01-01
+:doctype: book
+:docinfo:
+
+As 2026 closes and 2027 begins, the Interscript team thanks everyone who
+used the maps, the runtimes and the neural models, reported a rule that did
+not match its authority document, contributed a map or a corpus record and
+helped test releases during the year, and wishes the community a happy New
+Year. The year 2026 was the native engine era: the `interscript` Rust crate
+became the one engine behind Ruby, Python, TypeScript and Rust, the map
+registry grew to 481 authority-backed systems from 38 authorities in one map
+format, the browser tools and the open REST API went live, the vocalization
+suite and the 43-model neural layer shipped under a single artifact
+contract, and the public status, benchmark and results pages made every
+number checkable. This post reviews that record, states the 2027 programme
+and its acceptance criteria, and records the boundaries that remain.
+
+== One engine, four runtimes
+
+Every Interscript runtime now executes the same transliteration engine. The
+`interscript` Rust crate is linked natively in Ruby (magnus) and Python
+(PyO3), and compiled to WebAssembly for TypeScript — so Ruby, Python,
+TypeScript and Rust return the same bytes for the same input by construction
+rather than by convention. The per-runtime regex executors are gone or
+deprecated.
+
+[cols="1,1,2"]
+|===
+|Runtime |Release |Install
+
+|Ruby |`interscript` 3.9.11 |`gem install interscript`
+|Python |`interscript` 0.3.6 |`pip install interscript` (wheels on the v0.3.6 GitHub release)
+|TypeScript |`interscript` 6.1.5 |`npm install interscript`
+|Rust |`interscript` 0.4.9 |`cargo add interscript`
+|===
+
+Parity is structure, not a promise. The golden capture — 16,322 rows across
+the corpus — replays byte-exact through the native engine and the wasm
+engine, and the public status dashboard runs every map's test directive
+through Ruby and TypeScript and compares the outputs byte for byte: at the
+time of writing, 100.0% across 27,869 test vectors over 480 maps. On an Apple
+M1 Max with Ruby 4.0.7, 465 maps and the 16,322 golden rows, the old regexp
+executor took 170.6 s to load the corpus and 12,857 ms to replay it at
+1,064 MB peak RSS; wasm-in-Ruby takes 20.6 s, 163 ms and 442 MB; the native
+extension takes 21.3 s, 76 ms and 541 MB — 169× the replay speed of the
+executor it replaced. In Python a short transliteration is 2.3 µs native
+against 157 µs through the wasm host.
+
+Ruby platform gems ship one binary per Ruby minor — 3.3, 3.4, 4.0 and 4.1 on
+Linux (glibc and musl), macOS and Windows — with a Ractor-safe extension and
+Ruby 4.1.0 certified (3.9.4), and 3.9.5 moved the Regexp executor and ISC
+parsing onto parsanol's native tier there. Python 0.3.6 is a PyO3 extension
+over the same crate with the WebAssembly engine as fallback and a full wheel
+matrix — macOS universal2, manylinux2014, musllinux, Windows (win32, x86_64,
+arm64) — plus the sdist. TypeScript 6.1.5 defaults to the WebAssembly engine.
+The neural index pin (`index-v21`) is live by default in the npm package
+6.1.5, the Ruby gem 3.9.11, the Rust crate 0.4.9 and the Python v0.3.6
+release wheels; the Rust runtime serves the map layer, and neural inference
+ships in the TypeScript, Ruby and Python runtimes.
+
+== 481 transliteration systems, 38 authorities, one map format
+
+The registry now ships 481 transliteration systems from 38 authorities —
+ALA-LC (104 systems), DIN (80), BGN/PCGN (77), ISO (58), ODNI (35), UN (32),
+the various-systems authority `var` (19), BSI (11), BIS (10), ICAO (9), and
+the long tail of national and scholarly bodies — over 56 source scripts in
+one map format, with every system backed by its published standard and its
+embedded tests. The 25 December post recorded 457 systems from 37
+authorities; the registry has grown since.
+
+Invertibility is measured rather than asserted: 64 systems are lossless
+one-to-one, 414 are lossy many-to-one and 3 are context-only, with the pair
+counts and context-rule counts recorded beside the class. A many-to-one
+system is not a defective system — a romanization that writes many
+characters with the same syllable is many-to-one by nature — and the class
+tells a user what the round trip costs.
+
+*The 2026 edition wave.* 23 map ids track standards revised this year:
+`iso-rus-Cyrl-Latn-9-2026` (ISO 9:2026, Cyrillic into Latin), 17 ids for
+ISO 15919:2026 (Indic scripts into Latin, from Bengali to Telugu), the
+ISO 233-1:2026 Arabic pair (strict clause-4 and clause-5 modified), ISO
+233-3:2026 Persian, ISO 9984:2026 Georgian and ISO 9985:2026 Armenian. Three
+of the ISO 2026 systems were encoded from purchased published editions; three
+were encoded from FDIS ballot copies and await verification against the
+published editions, with each map's metadata naming the ballot, the document
+date and the stage so a reader can tell a published-edition map from a
+ballot-stage one.
+
+*How a map works.* Every system is a single `.isc` source file: a metadata
+block (authority, id, language, scripts, source URL), embedded tests, and
+rules grouped in stages — `sub` calls and `parallel` blocks, with `any(...)`,
+`maybe` and capture items. The tests live with the rules, so a map that
+cannot reproduce its own embedded tests does not load; rulesets are shared
+where a standard has common clauses; reversibility is a per-rule decision
+through `reverse_run`; and two maps compose under a `map1|map2` name. The
+same source is compiled by one engine and run identically in Ruby, Python,
+TypeScript and Rust.
+
+== In the browser and through the API
+
+interscript.org is no longer only a catalogue. The whole engine runs in the
+browser, document-specific tools handle MARC fields and subtitle files,
+comparison pages show how authorities differ rule by rule, and an open REST
+API answers transliteration and neural-model calls with no account and no key.
+
+Every in-browser tool runs the same WebAssembly engine the npm package ships,
+in a Web Worker, so the page stays interactive and the text never leaves the
+machine: the demo, batch, playground, an embeddable widget
+(`?system=<code>&input=<text>`), compare, diff, detect, and the 481-system
+catalogue by authority and by script. The worker compiles and runs maps off
+the main thread over the same `.isc` sources the site serves at `/maps`.
+
+The API at `https://api.interscript.org` answers `POST /v1/transliterate`
+(a GET query form as well), `POST /v1/transliterate/batch` (up to 1,000
+items of up to 10,000 characters each, with per-item errors so one bad
+system code does not fail the batch), `GET /v1/systems` from the catalogue
+bundled at build time, `POST /v1/detect`, and `POST /v1/infer` for the
+neural models. The OpenAPI 3.1 description is served at
+https://interscript.org/openapi.json[/openapi.json], and the playground at
+https://interscript.org/api[/api] builds the curl, JavaScript and Ruby
+snippets for any call.
+
+== The vocalization suite and the neural layer
+
+The 481 authority-backed maps cover the published romanization systems.
+Some conversions have no committee: restoring the haraqat a
+scribe left out, pointing Hebrew written without nikud, turning unwritten
+Thai or Khmer into phonemes. Those are learned, and they ship inside the
+same package as the maps, under the same contract: one artifact format, a
+checksum verified on every load, and byte-identical output from Ruby, Python
+and TypeScript.
+
+The neural layer holds *43 models* across six languages — Arabic, Hebrew,
+Urdu, Persian, Thai and Khmer — in three task families: 34 diacritization
+(or vocalization), 8 grapheme-to-phoneme and 1 learned transliteration. By
+precision the split is 18 full-precision (fp32) artifacts in the server tier
+and 25 distilled or quantized client artifacts — 21 int8, 2 int4 and 2 fp16.
+The index of record (`index-v21`) resolves 43 models and 75 keys, artifacts
+above GitHub's 2 GiB asset cap ship as sha256-verified parts, and every
+release is mirrored on GitHub and on Hugging Face under BSD-3-Clause code and
+weights.
+
+The headline models of the vocalization suite, each with its measured number
+and its pre-registered gate:
+
+[cols="2,1,1"]
+|===
+|Model |Measured |Artifact
+
+|`heb-vocalized-plane-3.0` |DER 6.6078 |int8 · 397 MiB
+|`urd-vocalized-2.1` |CER 3.632% (gate 3.77%) |int8 · 249 MiB
+|`fas-vocalized-base-1.0` |clean-docs CER 0.6527% |int8 · 1.65 GiB
+|`fas-vocalized-poetry-1.0` |poetry CER 14.84% (gate 15.1375%) |int8 · 1.65 GiB
+|`multi-vocalized-base-1.0` |he DER 5.3075 · ur CER 3.604% |int8 · 1.65 GiB
+|===
+
+The numbers keep their protocols: greedy decoding, on the shipped artifact,
+at the size printed beside the model, with *DER* for Hebrew and Arabic lines
+and *CER* for Urdu and Persian. The quantized tiers are measured too — every
+int8 or int4 artifact carries its measured delta from the full-precision
+original on a fixed sample — and the full-precision artifacts are
+byte-identical on every machine tested, while quantized artifacts carry a
+quality-level guarantee with the measured difference recorded in the
+metadata. The record also keeps its corrections: an earlier Arabic model was
+released at 4.82, two independent re-measurements of the released files
+agreed on 5.08, and the original number was withdrawn.
+
+== What the year's record shows, and what it does not
+
+The public pages do the accounting. https://interscript.org/maps[/maps] and
+https://interscript.org/status[/status] derive their counts from the registry
+at build time; https://interscript.org/benchmarks[/benchmarks] is generated
+by checked-in scripts; https://interscript.org/ml[/ml] carries every model's
+measured score beside its teacher's; and the results log, the raw predictions
+for every published run (`frontier-predictions-v1`) and the golden
+conformance vectors (`golden-v1`) are public. The status dashboard states
+what it measures and how: the system count comes from the map registry, the
+browser-runnable count from the `.isc` files the site serves, and the Ruby
+parity figure from a script that compares Ruby and TypeScript output byte for
+byte.
+
+The same pages state what the numbers do not mean. DER, CER, PER and WER are
+not interchangeable — they differ by split, case endings, alignment,
+multi-reference handling and granularity — so a figure is only comparable to
+another measured under the same protocol. The Hebrew diacritization figure is
+computed on an in-house unit-level split and is not the Nakdimon test set;
+the Thai and Khmer measurements use the project's own splits; the one
+same-benchmark external comparison in the record is the Persian G2P homograph
+accuracy. Until a protocol-matched row exists, no external ranking is
+claimed.
+
+== The 2027 programme
+
+The 2027 programme is recorded in the roadmap and the 2026-12-31 landscape
+scan, and tracked as issues. Its language lines are ranked by readiness:
+
+* *R1 — Persian register expansion.* The base model holds CER 0.603 on its
+  own docs split and 33.67% on the pinned Ganjoor poetry eval — a large
+  register gap. The target is CER below 0.7 across registers with published
+  register-stratified numbers on the two pinned evals, scaling the proven
+  seed-oversample recipe with the CC0-verified Persian corpus. The
+  two-model line's per-input router prototype and colloquial-register eval
+  scope are interscript-models#585.
+* *R2 — Ottoman Turkish (`ota-vocalized`).* Ottoman orthography omits short
+  vowels entirely and layers Arabi-i Osmani ambiguity on top. The owner
+  approved the licence decisions and the annotation budget on 2026-12-31;
+  378 seed skeletons are staged. The first deliverables are a human-vocalized
+  gold eval, register-stratified between classical and late Ottoman, then
+  curriculum weak-pretrain and gold fine-tuning — the scoreboard is a gold
+  eval and a first gated model (interscript-models#534).
+* *R3 — Jawi / Malay (`jawi-vocalized`).* The 2026-12-31 mining probe found
+  no verified public vocalized Jawi source. The line stays gated on a source
+  verification, with a second non-Quranic eval slice mandatory before any
+  claim (interscript-models#535).
+* *R4 — Pashto (`pus-vocalized`).* 500 seed skeletons are staged and the
+  eval-slice design is recorded: sentence-level human-vocalized pairs, a
+  first tranche of 300–500 sentences and a target of 500–1,000, dialect
+  declared per split, double annotation on 10% with adjudication and
+  reported agreement. Direct-gold training follows the eval
+  (interscript-models#536).
+* *R5 — Sindhi / Punjabi Shahmukhi.* Parked: the source probe (WO106) found
+  no public, redistributable, fully vocalized running text; the record is
+  not planned.
+
+Alongside the language lines, the 2027 issues carry the measurement and
+product work:
+
+* *External-protocol certification (B9).* Run the shipped models through the
+  external protocols their claims are read against and publish prediction
+  files and protocol-matched rows: Hebrew diacritization on Nakdimon
+  DEC/CHA/WOR/VOC and Hebrew G2P on phonikud/MILIM (interscript-models#578),
+  Thai on a shared protocol, Khmer on the MekongPhon split, and the Arabic
+  small-LM claims on the official SadeedDiac-25 evaluator
+  (interscript-models#583); the programme is interscript-models#588.
+* *Khmer.* Audit the licence and provenance of MekongPhon (about 1.3M Khmer
+  pairs, reported under 2% CER) and import it: the target is CER below 15
+  against the current 24.5 (interscript-models#579).
+* *Arabic news register.* Re-derive the lost-checkpoint news model and
+  report VRR beside DER/WER: the gate is below 3.5607 WER on the first
+  alternative and a stretch of 2.70 (interscript-models#584).
+* *Thai.* The IPA and IPA+tone layers, the tone and IPA data supply, and the
+  computed-tone rule check (interscript-models#586); the syllable-boundary
+  conditioning probe measured 19.03% clean-split PER against 19.29% shipped
+  and is a staged candidate, not a release.
+* *Deterministic remainder.* The ALA-LC 2026 intake — new Hindi, revised
+  Balinese, Mandekan/N'Ko and the Script Expansion phases
+  (interscript-maps#384) — and verification of `iso-rus-Cyrl-Latn-9-2026`
+  against the published ISO 9:2026 third edition (interscript-maps#385).
+* *Distribution and the engine.* Register the Python trusted publisher and
+  ship 0.3.x on PyPI (interscript-py#77); the API redeploy; the `.parg`
+  single-source consolidation (interscript-rs#60 and #58); removing the host
+  regex executor after wasm parity (interscript-ts#168); the Wasmtime embed
+  and its parity suite (interscript-ruby#886); and the IS-1 v2 semantics,
+  certification kit and catalogue (interscript-models#590).
+
+The roadmap states the standing laws the programme works under: no LLM
+teachers; nothing UNVERIFIED enters training or eval; one greedy decode
+contract; the ByT5 byte-table law; data on GitHub Releases with sha256; and
+versions stated by the owner.
+
+== Boundaries
+
+The team also states what remains outside the current work. Python 0.3.x is
+not yet on PyPI — the wheels are on the GitHub release while the trusted
+publisher is registered, and PyPI still shows 0.1.0 (interscript-py#77). The
+runtimes are not yet feature-identical: the `.parg` single-source
+consolidation (interscript-rs#60) is open, and constructs the core does not
+cover — `each:` enumeration and ML funcalls — still route to the Ruby
+interpreter. The R2, R3 and R4 lines have no models yet; R3 is
+source-blocked, and R5 is parked with its probe complete.
+
+On the maps side, three of the 2026 ISO systems await verification against
+their published editions, and the ALA-LC systems still recorded without a
+source document in the collection (moghol, bashkir, chuvash, udmurt, komi,
+yakut/sakha, N'Ko, tod-oirat) stay in the campaign ledger rather than being
+encoded from memory. The ISO 9 non-Russian Cyrillic coverage check, ISO
+7098 Chinese pinyin and the remaining ISO 15919 Indic scripts are open items
+with the source documents still to acquire.
+
+On the models side, the neural numbers are measured on the project's own
+splits and are not interchangeable with external benchmarks; the
+protocol-matched certification above is exactly the work that closes that
+gap, and until it lands no external ranking is claimed. The record also
+names the approaches that were measured and ruled out, so they are not
+retried: lexicon-constrained and automaton-constrained decoding, a byteified
+base, int4 as a CPU speed tier (it measured slower than int8), the Thai
+capacity and schedule arms, the Arabic noisy-student relabel, and the Persian
+curriculum arm. Model weights are published under BSD-3-Clause with the data attribution
+recorded for the Center for Language Engineering and KICS at UET Lahore.
+
+== Thank you
+
+Interscript is a community project, and the year's record reflects many
+hands: the map authors and reviewers who checked every rule against its
+authority document, the corpus and annotation contributors, the runtime and
+release maintainers, and everyone who reported a disagreement between two
+runtimes or an unexpected output. To the Center for Language Engineering
+(CLE) and the Al-Khwarizmi Institute of Computer Science (KICS) at UET
+Lahore, whose linguistic resources support the vocalization work, thank you.
+The team wishes the community a happy New Year and a productive 2027.
+
+== Where to go
+
+* https://interscript.org/maps[/maps] — the 481-system catalogue by authority and by script
+* https://interscript.org/status[/status] — the dashboard: counts, runtime coverage, parity
+* https://interscript.org/benchmarks[/benchmarks] — parse, golden replay and throughput per runtime
+* https://interscript.org/ml[/ml] — the 43-model neural layer, every measured score
+* https://interscript.org/vocalization[/vocalization] — the Hebrew, Urdu and Persian vocalization suite
+* https://interscript.org/neural[/neural] — run the models in your browser
+* https://interscript.org/api[/api] — the REST API, with snippets for any call
+* https://github.com/interscript[interscript on GitHub] — the maps, runtimes and models, and the roadmap issues
