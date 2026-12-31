@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T14:36:47.676Z",
+  "generatedAt": "2026-12-31T08:18:17.584Z",
   "methodology": {
     "runs": 3,
     "aggregation": "median",
@@ -11,11 +11,11 @@
     "comparison": "script-level only: Interscript maps are per-authority standards (ISO, BGN/PCGN, ALA-LC, UN, ODNI, …); ICU, unidecode and anyascii are generic per-script transliterators. Throughput says nothing about output equality — see the samples"
   },
   "machine": {
-    "os": "Linux 7.0.0-1024-azure",
+    "os": "Linux 7.0.0-1021-aws",
     "arch": "x64",
-    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
     "cores": 4,
-    "memoryGb": 16,
+    "memoryGb": 15,
     "node": "v22.24.0",
     "toolchains": {
       "ruby": "3.4.13",
@@ -26,13 +26,13 @@
     "repo": "interscript/interscript-rs",
     "path": "tests/golden/isc-wf0.jsonl",
     "rows": 16322,
-    "sha": "6b9ccc109fc8f02629c840c868580d8e51a27860"
+    "sha": "eb109634c2e15944f146a9f122d2f3198e5dff6c"
   },
   "libraries": {
     "interscript": {
       "name": "Interscript",
       "runtime": "Ruby 3.4.13 native engine",
-      "version": "3.9.6",
+      "version": "3.9.10",
       "note": "Interscript.transliterate(map, text) — the gem's default engine"
     },
     "icu": {
@@ -56,8 +56,8 @@
   },
   "coverage": {
     "interscript": {
-      "systems": 457,
-      "authorities": 37,
+      "systems": 481,
+      "authorities": 38,
       "note": "authority-standard maps (ISO, BGN/PCGN, ALA-LC, UN, ODNI, …) — one map per standard and language"
     },
     "icu": {
@@ -87,27 +87,27 @@
       "icuTransform": "Cyrillic-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 23970232,
-          "medianMs": 13.1
+          "charsPerSec": 26892071,
+          "medianMs": 11.7
         },
         "icu": {
-          "charsPerSec": 4218545,
-          "medianMs": 74.4
+          "charsPerSec": 5717097,
+          "medianMs": 54.9
         },
         "unidecode": {
-          "charsPerSec": 3948046,
-          "medianMs": 79.5
+          "charsPerSec": 6894453,
+          "medianMs": 45.6
         },
         "anyascii": {
-          "charsPerSec": 7542356,
-          "medianMs": 41.6
+          "charsPerSec": 12112991,
+          "medianMs": 25.9
         }
       },
       "coldStartMs": {
-        "interscript": 162.3,
-        "icu": 13.6,
-        "unidecode": 26.3,
-        "anyascii": 52.8
+        "interscript": 99.7,
+        "icu": 8.6,
+        "unidecode": 17.6,
+        "anyascii": 35
       },
       "samples": [
         {
@@ -146,27 +146,27 @@
       "icuTransform": "Greek-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 16229309,
-          "medianMs": 18.8
+          "charsPerSec": 17417478,
+          "medianMs": 17.6
         },
         "icu": {
-          "charsPerSec": 2343824,
-          "medianMs": 130.5
+          "charsPerSec": 3150169,
+          "medianMs": 97.1
         },
         "unidecode": {
-          "charsPerSec": 4280267,
-          "medianMs": 71.4
+          "charsPerSec": 7000358,
+          "medianMs": 43.7
         },
         "anyascii": {
-          "charsPerSec": 7611052,
-          "medianMs": 40.2
+          "charsPerSec": 11982152,
+          "medianMs": 25.5
         }
       },
       "coldStartMs": {
-        "interscript": 140.2,
-        "icu": 13.7,
-        "unidecode": 26.4,
-        "anyascii": 52.2
+        "interscript": 84.4,
+        "icu": 9.8,
+        "unidecode": 17.6,
+        "anyascii": 35.6
       },
       "samples": [
         {
@@ -205,27 +205,27 @@
       "icuTransform": "Devanagari-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 14432159,
-          "medianMs": 21
+          "charsPerSec": 17869376,
+          "medianMs": 16.9
         },
         "icu": {
-          "charsPerSec": 2798515,
-          "medianMs": 108.1
+          "charsPerSec": 3717235,
+          "medianMs": 81.4
         },
         "unidecode": {
-          "charsPerSec": 4175644,
-          "medianMs": 72.5
+          "charsPerSec": 6911340,
+          "medianMs": 43.8
         },
         "anyascii": {
-          "charsPerSec": 7571843,
-          "medianMs": 40
+          "charsPerSec": 12057013,
+          "medianMs": 25.1
         }
       },
       "coldStartMs": {
-        "interscript": 106.5,
-        "icu": 12.1,
-        "unidecode": 26.3,
-        "anyascii": 52.4
+        "interscript": 63.2,
+        "icu": 8.3,
+        "unidecode": 18.1,
+        "anyascii": 36
       },
       "samples": [
         {
@@ -264,27 +264,27 @@
       "icuTransform": "Arabic-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 11738097,
-          "medianMs": 25.6
+          "charsPerSec": 15482500,
+          "medianMs": 19.4
         },
         "icu": {
-          "charsPerSec": 3563454,
-          "medianMs": 84.2
+          "charsPerSec": 4882992,
+          "medianMs": 61.5
         },
         "unidecode": {
-          "charsPerSec": 4244743,
-          "medianMs": 70.7
+          "charsPerSec": 6732411,
+          "medianMs": 44.6
         },
         "anyascii": {
-          "charsPerSec": 7102676,
-          "medianMs": 42.2
+          "charsPerSec": 11216713,
+          "medianMs": 26.8
         }
       },
       "coldStartMs": {
-        "interscript": 171.7,
-        "icu": 13.3,
-        "unidecode": 26.5,
-        "anyascii": 52
+        "interscript": 108.7,
+        "icu": 10.1,
+        "unidecode": 17.4,
+        "anyascii": 36.3
       },
       "samples": [
         {
@@ -323,27 +323,27 @@
       "icuTransform": "Hebrew-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 28604956,
-          "medianMs": 10.5
+          "charsPerSec": 33873959,
+          "medianMs": 8.9
         },
         "icu": {
-          "charsPerSec": 3631786,
-          "medianMs": 82.9
+          "charsPerSec": 5330452,
+          "medianMs": 56.5
         },
         "unidecode": {
-          "charsPerSec": 4400866,
-          "medianMs": 68.4
+          "charsPerSec": 7211779,
+          "medianMs": 41.7
         },
         "anyascii": {
-          "charsPerSec": 8022027,
-          "medianMs": 37.5
+          "charsPerSec": 8984549,
+          "medianMs": 33.5
         }
       },
       "coldStartMs": {
-        "interscript": 114.8,
-        "icu": 12.6,
-        "unidecode": 26.5,
-        "anyascii": 51.7
+        "interscript": 72.8,
+        "icu": 8.8,
+        "unidecode": 18.9,
+        "anyascii": 35.3
       },
       "samples": [
         {
@@ -382,27 +382,27 @@
       "icuTransform": "Thai-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 17523515,
-          "medianMs": 17.2
+          "charsPerSec": 21943924,
+          "medianMs": 13.7
         },
         "icu": {
-          "charsPerSec": 2081514,
-          "medianMs": 144.8
+          "charsPerSec": 2864123,
+          "medianMs": 105.2
         },
         "unidecode": {
-          "charsPerSec": 4562539,
-          "medianMs": 66.1
+          "charsPerSec": 7300220,
+          "medianMs": 41.3
         },
         "anyascii": {
-          "charsPerSec": 8503470,
-          "medianMs": 35.4
+          "charsPerSec": 12694704,
+          "medianMs": 23.7
         }
       },
       "coldStartMs": {
-        "interscript": 101.6,
-        "icu": 13,
-        "unidecode": 26.3,
-        "anyascii": 52
+        "interscript": 58.6,
+        "icu": 9.7,
+        "unidecode": 17.3,
+        "anyascii": 35.3
       },
       "samples": [
         {
@@ -434,27 +434,27 @@
       "icuTransform": "Han-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 16658209,
-          "medianMs": 18
+          "charsPerSec": 22858076,
+          "medianMs": 13.2
         },
         "icu": {
-          "charsPerSec": 139305,
-          "medianMs": 2158.2
+          "charsPerSec": 221504,
+          "medianMs": 1357.3
         },
         "unidecode": {
-          "charsPerSec": 5507036,
-          "medianMs": 54.6
+          "charsPerSec": 8737731,
+          "medianMs": 34.4
         },
         "anyascii": {
-          "charsPerSec": 10637860,
-          "medianMs": 28.3
+          "charsPerSec": 16262934,
+          "medianMs": 18.5
         }
       },
       "coldStartMs": {
-        "interscript": 135.7,
-        "icu": 114.8,
-        "unidecode": 26.8,
-        "anyascii": 52.9
+        "interscript": 88.7,
+        "icu": 76.1,
+        "unidecode": 17.9,
+        "anyascii": 35.9
       },
       "samples": [
         {
@@ -486,27 +486,27 @@
       "icuTransform": "Hangul-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 1561156,
-          "medianMs": 192.7
+          "charsPerSec": 1792447,
+          "medianMs": 167.9
         },
         "icu": {
-          "charsPerSec": 1905950,
-          "medianMs": 157.9
+          "charsPerSec": 2640035,
+          "medianMs": 114
         },
         "unidecode": {
-          "charsPerSec": 4648900,
-          "medianMs": 64.7
+          "charsPerSec": 7049115,
+          "medianMs": 42.7
         },
         "anyascii": {
-          "charsPerSec": 8608435,
-          "medianMs": 35
+          "charsPerSec": 13358624,
+          "medianMs": 22.5
         }
       },
       "coldStartMs": {
-        "interscript": 881.6,
-        "icu": 12,
-        "unidecode": 26.9,
-        "anyascii": 51.4
+        "interscript": 587.8,
+        "icu": 8,
+        "unidecode": 18.2,
+        "anyascii": 36.1
       },
       "samples": [
         {
@@ -545,27 +545,27 @@
       "icuTransform": "Georgian-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 38306259,
-          "medianMs": 7.8
+          "charsPerSec": 49375886,
+          "medianMs": 6.1
         },
         "icu": {
-          "charsPerSec": 7683392,
-          "medianMs": 39.1
+          "charsPerSec": 11089853,
+          "medianMs": 27.1
         },
         "unidecode": {
-          "charsPerSec": 4272920,
-          "medianMs": 70.3
+          "charsPerSec": 6526252,
+          "medianMs": 46
         },
         "anyascii": {
-          "charsPerSec": 7983540,
-          "medianMs": 37.6
+          "charsPerSec": 11983962,
+          "medianMs": 25.1
         }
       },
       "coldStartMs": {
-        "interscript": 104.4,
-        "icu": 11.3,
-        "unidecode": 26.7,
-        "anyascii": 51.8
+        "interscript": 60.4,
+        "icu": 7.6,
+        "unidecode": 17.1,
+        "anyascii": 34.6
       },
       "samples": [
         {
@@ -604,27 +604,27 @@
       "icuTransform": "Armenian-Latin",
       "throughput": {
         "interscript": {
-          "charsPerSec": 25948552,
-          "medianMs": 11.6
+          "charsPerSec": 32050930,
+          "medianMs": 9.4
         },
         "icu": {
-          "charsPerSec": 4076930,
-          "medianMs": 73.8
+          "charsPerSec": 5865330,
+          "medianMs": 51.3
         },
         "unidecode": {
-          "charsPerSec": 4919272,
-          "medianMs": 61.2
+          "charsPerSec": 7705421,
+          "medianMs": 39.1
         },
         "anyascii": {
-          "charsPerSec": 9364940,
-          "medianMs": 32.1
+          "charsPerSec": 13950541,
+          "medianMs": 21.6
         }
       },
       "coldStartMs": {
-        "interscript": 114.5,
-        "icu": 10.5,
-        "unidecode": 26.3,
-        "anyascii": 51.7
+        "interscript": 66,
+        "icu": 8.1,
+        "unidecode": 17.2,
+        "anyascii": 34.8
       },
       "samples": [
         {
