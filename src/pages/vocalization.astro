@@ -4,9 +4,9 @@ import Base from "../layouts/Base.astro"
 // Facts verified 2026-12-22 against the primary sources, not memory:
 // - releases heb-vocalized-plane-3.0 + urd-vocalized-2.0 + urd-vocalized-2.1
 //   + fas-vocalized-poetry-1.0 (github.com/interscript/interscript-models)
-// - index-v20 models-index.yaml (release asset + sha256 sidecar) — the index of
-//   record: 42 models, 74 resolvable keys (the extra 32 are alias_for renames);
-//   fas-vocalized-poetry-1.0 is in models.yaml main, rides the next index tag
+// - index-v21 models-index.yaml (release asset + sha256 sidecar) — the index of
+//   record: 43 models, 75 resolvable keys (the extra 32 are alias_for renames);
+//   fas-vocalized-poetry-1.0 resolves from the published index
 // - models#488 (SOTA-2027 Persian poetry vocalization campaign, owner-approved)
 // - urdu-dev#17 + urdu-dev#23-#26 (Clause 16(e) calibrated matched-split instrument)
 // - release fas-vocalized-base-1.0 + models.yaml entry (models#512) + frozen vectors
@@ -32,7 +32,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0",
     hf: "https://huggingface.co/Interscript/multi-vocalized-base-1.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
   },
   {
     id: "fas-vocalized-base-1.0",
@@ -47,7 +47,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0",
     hf: "https://huggingface.co/Interscript/fas-vocalized-base-1.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
   },
   {
     id: "fas-vocalized-poetry-1.0",
@@ -62,7 +62,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-poetry-1.0",
     hf: "https://huggingface.co/Interscript/fas-vocalized-poetry-1.0",
     index:
-      "https://github.com/interscript/interscript-models/blob/main/models.yaml#L966",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
   },
   {
     id: "heb-vocalized-plane-3.0",
@@ -77,7 +77,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/heb-vocalized-plane-3.0",
     hf: "https://huggingface.co/Interscript/heb-vocalized-plane-3.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
   },
   {
     id: "urd-vocalized-2.1",
@@ -92,7 +92,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.1",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.1",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
   },
   {
     id: "urd-vocalized-2.0",
@@ -107,7 +107,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.0",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v20",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
   },
 ]
 ---
@@ -145,9 +145,9 @@ const models = [
         <p class="eyebrow">The released models</p>
         <h2>Three languages shipped, six gated models.</h2>
         <p class="section-deck">
-          All ids resolve against the models.yaml index — index-v20 is the published index of
-          record (the poetry specialist's entry is in models.yaml and rides the next index tag) —
-          are mirrored on{" "}
+          All ids resolve against the models.yaml index — index-v21 is the published index of
+          record (43 models, 75 resolvable keys, including the poetry specialist and the rename
+          aliases) — are mirrored on{" "}
           <a href="https://huggingface.co/Interscript">the Hugging Face Interscript org</a>, and
           carry BSD-3-Clause code and weights. Numbers below are quoted from the release records
           and the index — decode protocol included.
