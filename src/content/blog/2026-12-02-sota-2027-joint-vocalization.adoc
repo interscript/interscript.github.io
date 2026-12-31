@@ -9,8 +9,8 @@ v1.2, 2026-12-31
 The launch window from 2026-11-27 to 2026-12-02 shipped three vocalization
 models, the model index `index-v19`, and a release of the core engine.
 Since that window, a fourth model, the Persian poetry-register
-specialist, has shipped, the model index has moved to `index-v20`, and
-the engine has moved to crate version 0.4.8. This post records what
+specialist, has shipped, the model index has moved to `index-v21`, and
+the engine has moved to crate version 0.4.9. This post records what
 these artifacts are, what they measure, and which items remain open as
 of 2026-12-31.
 
@@ -19,22 +19,22 @@ of 2026-12-31.
   language prefix. It is released as two folds, which are two separately
   addressed artifacts produced from the same checkpoint: the Hebrew fold
   is published under the base id, and the Urdu fold is published under
-  `multi-vocalized-base-1.0-ur`. The entries in `index-v20` serve the
+  `multi-vocalized-base-1.0-ur`. The entries in `index-v21` serve the
   revision-2 assets, whose zip files carry the CLE attribution schedule,
   Schedule D.
 * `fas-vocalized-base-1.0` is the Persian crown model, re-baselined on a
   clean evaluation instrument.
 * `fas-vocalized-poetry-1.0` is the Persian poetry-register specialist,
   released on 2026-12-22 beside the crown. Its entry is present in
-  `models.yaml` on `main` and will be carried by the next index tag.
-* `index-v20` is the model index of record since 2026-12-03, with 42
-  models and 74 resolvable keys, and it supersedes the launch index
-  `index-v19`; both folds of the joint model resolve from it. It is live
-  in npm `interscript` 6.1.4, in the Ruby gem `interscript` 3.9.10, and
-  in the Rust crate `interscript` 0.4.8. The Python runtime pins
-  `index-v20` on `main` and in its v0.3.5 GitHub Release wheels, while
-  PyPI still serves version 0.1.0 because the trusted publisher is
-  pending registration.
+  `models.yaml` on `main` and resolves from `index-v21`.
+* `index-v21` is the model index of record since 2026-12-31, with 43
+  models and 75 resolvable keys, and it supersedes the `index-v20`
+  release of 2026-12-03; both folds of the joint model and the poetry
+  specialist resolve from it. It is the default in npm `interscript`
+  6.1.5, in the Ruby gem `interscript` 3.9.11, in the Rust crate
+  `interscript` 0.4.9, and in the Python runtime's v0.3.6 GitHub Release
+  wheels, while PyPI still serves version 0.1.0 because the trusted
+  publisher is pending registration.
 * The Rust matcher has been rebuilt as a compiled-rule engine, and the
   same engine has shipped as WebAssembly with byte parity across four
   hosts. It is now the default engine in the TypeScript runtime and runs
@@ -168,10 +168,10 @@ a later owner decision.
 
 Each fold is a 1.65 GiB Interscript Model Format (IMF) version 1 zip
 containing encoder, decoder and key-value (KV) decoder graphs at opset
-14, resolved from `index-v20` with a sha256 check before any content is
+14, resolved from `index-v21` with a sha256 check before any content is
 parsed. The poetry specialist uses the same IMF version 1 shape, namely
 a 1.65 GiB int8 artifact at opset 14; its entry is present in
-`models.yaml` on `main` and will be carried by the next index tag.
+`models.yaml` on `main` and resolves from `index-v21`.
 
 [source,typescript]
 ----
@@ -215,7 +215,7 @@ Catalogue No. CLE12T003, and the CLE Urdu WordNet (International
 Package), Catalogue No. CLE12L001. The released Urdu models derive from
 no CLE content, and the credit is carried under the license's
 attribution schedule, as on every Urdu release since the agreement. The
-revision-2 assets served by `index-v20` carry the same Schedule D
+revision-2 assets served by `index-v21` carry the same Schedule D
 attribution inside the zip.
 
 The Persian poetry specialist is trained on the vocalized Ganjoor poetry
@@ -249,26 +249,26 @@ bundles should therefore contain the required map closure rather than
 the whole corpus.
 
 Since the launch, the engine has moved from crate version 0.4.2 to
-crate `interscript` 0.4.8, released on 2026-12-30. The crate is the
-WebAssembly engine inside npm `interscript` 6.1.4, where it has been the
-default in the TypeScript runtime since version 6.1.0; it is the native
-extension in the Ruby gem `interscript` 3.9.10, where it has been the
-default since version 3.9.0; and it is the PyO3 extension in the Python
-runtime's v0.3.5 GitHub Release, with the WebAssembly host as its
-fallback. The 16,322-row golden capture replays identically at the byte
-level through both the native and WebAssembly engines, and crate 0.4.8
-adds opt-in precompiled map bundles (`iscrs bundle --compiled`) for cold
-starts.
+crate `interscript` 0.4.9, released on 2026-12-31. Crate 0.4.8 added
+opt-in precompiled map bundles (`iscrs bundle --compiled`) for cold
+starts, and 0.4.9 moves the default model index to `index-v21`. The
+crate is the WebAssembly engine inside npm `interscript` 6.1.5, where
+it has been the default in the TypeScript runtime since version 6.1.0;
+it is the native extension in the Ruby gem `interscript` 3.9.11, where
+it has been the default since version 3.9.0; and it is the PyO3
+extension in the Python runtime's v0.3.6 GitHub Release, with the
+WebAssembly host as its fallback. The 16,322-row golden capture replays
+identically at the byte level through both the native and WebAssembly
+engines.
 
 == Open items
 
 The PyPI trusted publisher is still pending registration; Python
-releases are published on GitHub Releases (v0.3.5 wheels, pinned to
-`index-v20`), while PyPI serves the old version 0.1.0. The poetry
-specialist is present in `models.yaml` on `main` and will be carried by
-the next index tag, and `index-v20` remains the index of record.
-Per-input routing between the Persian crown and the poetry specialist is
-a later owner decision.
+releases are published on GitHub Releases (v0.3.6 wheels, pinned to
+`index-v21`), while PyPI serves the old version 0.1.0. The poetry
+specialist is present in `models.yaml` on `main` and resolves from
+`index-v21`, the index of record. Per-input routing between the Persian
+crown and the poetry specialist is a later owner decision.
 
 The SOTA-2027 roadmap ranks its language campaigns from R1 to R5, and
 its state on 2026-12-31 is as follows:
@@ -307,4 +307,4 @@ https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-b
 https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0[fas-vocalized-base-1.0],
 https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-poetry-1.0[fas-vocalized-poetry-1.0]
 and
-https://github.com/interscript/interscript-models/releases/tag/index-v20[index-v20].
+https://github.com/interscript/interscript-models/releases/tag/index-v21[index-v21].
