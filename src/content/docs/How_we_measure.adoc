@@ -1,7 +1,8 @@
 = How we measure
 
 Every quality number we publish is measured, recorded, and can be
-re-derived by anyone. This page explains how.
+re-derived by anyone. This page explains how. The models and their
+published scores live on the link:/ml[neural layer page].
 
 == Where numbers come from
 

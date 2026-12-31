@@ -6,6 +6,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync, existsSync } from "node:fs"
 import { resolve } from "node:path"
+import { PRIMARY_NAV_HREFS } from "./nav-hrefs"
 
 const DIST = resolve(process.cwd(), "dist/client")
 
@@ -118,27 +119,10 @@ describe("service worker registration", () => {
 })
 
 describe("expanded navigation", () => {
-  // Round 4: 13 → 16 nav items (added /diff, /marc, kept the others).
   const home = readHtml("index.html")
 
-  it("primary nav has all 16 destinations", () => {
-    for (const href of [
-      "/",
-      "/demo",
-      "/compare",
-      "/batch",
-      "/detect",
-      "/diff",
-      "/marc",
-      "/maps",
-      "/scripts",
-      "/use-cases",
-      "/api",
-      "/status",
-      "/authorities",
-      "/docs",
-      "/about",
-    ]) {
+  it("primary nav links every primary destination", () => {
+    for (const href of PRIMARY_NAV_HREFS) {
       expect(home).toContain(`href="${href}"`)
     }
   })

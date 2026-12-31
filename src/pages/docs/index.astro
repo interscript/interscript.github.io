@@ -3,6 +3,68 @@ import Base from "../../layouts/Base.astro"
 import { renderAsciiDocDir } from "../../content/loaders/asciidoc"
 
 const docs = renderAsciiDocDir("src/content/docs")
+const byId = new Map(docs.map((d) => [d.id, d]))
+
+interface GuideLink {
+  href: string
+  label: string
+  summary?: string
+}
+
+interface GuideGroup {
+  title: string
+  links: GuideLink[]
+}
+
+const fromDoc = (id: string): GuideLink => {
+  const doc = byId.get(id)
+  return {
+    href: `/docs/${id}`,
+    label: doc?.data.title ?? id.replaceAll("_", " "),
+    summary: doc?.data.summary,
+  }
+}
+
+const groups: GuideGroup[] = [
+  {
+    title: "Get started",
+    links: [
+      fromDoc("Libraries"),
+      fromDoc("Integration_with_Ruby_Applications"),
+      fromDoc("Coverage_and_Gaps"),
+    ],
+  },
+  {
+    title: "Write maps",
+    links: [
+      {
+        href: "/docs/isc-language",
+        label: "The ISC Language",
+        summary: "The normative language reference for ISC (IS-1 v2).",
+      },
+      fromDoc("Interscript_Map_Format"),
+      fromDoc("Map_Editing_Guide"),
+      fromDoc("Workflow_Extension"),
+    ],
+  },
+  {
+    title: "Neural layer",
+    links: [
+      {
+        href: "/docs/phonological-layer",
+        label: "Phonological layer",
+        summary: "How maps and neural models compose.",
+      },
+      fromDoc("How_we_measure"),
+      fromDoc("Usage_with_Rababa"),
+      fromDoc("Usage_with_Secryst"),
+    ],
+  },
+  {
+    title: "Maintainers",
+    links: [fromDoc("Maintainers")],
+  },
+]
 ---
 
 <Base title="Docs — Interscript" description="Documentation for the Interscript transliteration project.">
@@ -55,16 +117,23 @@ transliterate("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")
 
     <section class="docs-list">
       <h2>All docs</h2>
-      <ul>
-        {docs.map((d) => (
-          <li>
-            <a href={`/docs/${d.id}`}>
-              <span class="title">{d.data.title}</span>
-              {d.data.summary && <span class="summary">{d.data.summary}</span>}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {
+        groups.map((group) => (
+          <div class="docs-group">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.links.map((d) => (
+                <li>
+                  <a href={d.href}>
+                    <span class="title">{d.label}</span>
+                    {d.summary && <span class="summary">{d.summary}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </section>
 
     <section class="external prose">
@@ -99,6 +168,18 @@ transliterate("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")
   .external h2 {
     font-size: var(--text-h2);
     margin: 2.5rem 0 1rem;
+  }
+  .docs-group h3 {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-brand-deep);
+    font-weight: 500;
+    margin: 1.75rem 0 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-rule);
+    max-width: 68ch;
   }
   .runtime-tiles {
     display: grid;

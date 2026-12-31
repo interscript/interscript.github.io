@@ -35,6 +35,9 @@ const samples = [
         All {systems.length} systems, live. Transliterate through the Interscript API — or flip to in-browser
         mode to run the full engine locally with ISC maps. No analytics, no waiting.
       </p>
+      <p class="demo-link">
+        <a href="/playground">Vocalize and transliterate in the playground →</a>
+      </p>
     </div>
   </section>
 
@@ -86,6 +89,14 @@ const samples = [
     max-width: 50ch;
     font-size: var(--text-lead);
     color: var(--color-stone);
+  }
+  .demo-link {
+    margin: 1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .demo-link a {
+    color: var(--color-brand-deep);
   }
   .demo-main {
     margin-block: 2rem 4rem;

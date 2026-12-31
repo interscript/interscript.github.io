@@ -21,15 +21,15 @@ const spec = {
     title: "Interscript REST API",
     version: "1.0.0",
     description:
-      "Authority-backed transliteration as a service. Open source, BSD-2-Clause. Maintained by Ribose Inc.",
+      "Authority-backed transliteration as a service. Open source, BSD-3-Clause. Maintained by Ribose Inc.",
     contact: {
       name: "Interscript",
       url: "https://interscript.org",
       email: "open.source@ribose.com",
     },
     license: {
-      name: "BSD-2-Clause",
-      url: "https://opensource.org/license/bsd-2-clause",
+      name: "BSD-3-Clause",
+      url: "https://opensource.org/license/bsd-3-clause",
     },
   },
   servers: [{ url: "https://api.interscript.org/v1" }],

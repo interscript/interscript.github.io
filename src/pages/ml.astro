@@ -331,6 +331,9 @@ const modelCount = all.length
           nearly shipped. Together they are why a number on this page means the same thing next
           month, on another machine.
         </p>
+        <p class="env-note">
+          The full protocol is documented in <a href="/docs/How_we_measure">How we measure</a>.
+        </p>
       </div>
       <ul class="contract-facts instrument-facts">
         <li>
@@ -420,7 +423,7 @@ const modelCount = all.length
       <p class="env-note">
         Without installing anything: the same models answer the REST
         endpoint <code>POST https://api.interscript.org/v1/infer</code> (open CORS, no key), and run in the
-        browser at <a href="/neural">the demo page</a>. In a script with no build step, the map
+        browser at <a href="/neural">the demo page</a> or in <a href="/playground">the playground</a>. In a script with no build step, the map
         layer loads from <a href="https://esm.sh/interscript@6.0.0">esm.sh</a> — full recipe in the
         package's <code>docs/CDN.md</code>.
       </p>

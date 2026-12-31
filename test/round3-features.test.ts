@@ -5,6 +5,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
+import { PRIMARY_NAV_HREFS } from "./nav-hrefs"
 
 const DIST = resolve(process.cwd(), "dist/client")
 
@@ -94,26 +95,7 @@ describe("/scripts encyclopedia", () => {
 
 describe("expanded navigation across new pages", () => {
   const pages = ["batch", "detect", "scripts"]
-  // After round 5, the nav has 18 destinations.
-  const navHrefs = [
-    "/demo",
-    "/compare",
-    "/batch",
-    "/detect",
-    "/diff",
-    "/marc",
-    "/subtitles",
-    "/maps",
-    "/scripts",
-    "/use-cases",
-    "/api",
-    "https://api.interscript.org/docs",
-    "/status",
-    "/authorities",
-    "/contributing",
-    "/docs",
-    "/about",
-  ]
+  const navHrefs = PRIMARY_NAV_HREFS
 
   it("every new page links to all primary nav destinations", () => {
     for (const p of pages) {

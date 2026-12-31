@@ -24,19 +24,56 @@ test.describe("home page", () => {
   test("CTA links to demo page", async ({ page }) => {
     await page.goto("/")
     await page.waitForLoadState("networkidle")
-    const cta = page.locator('a[href="/demo"]').first()
+    const cta = page.locator('.hero-cta a[href="/demo"]')
     await expect(cta).toBeVisible({ timeout: 5000 })
     await cta.click()
     await expect(page).toHaveURL(/\/demo/)
   })
 
-  test("CTA links to maps browser", async ({ page }) => {
+  test("CTA links to use cases hub", async ({ page }) => {
     await page.goto("/")
     await page.waitForLoadState("networkidle")
-    const cta = page.locator('a[href="/maps"]').first()
+    const cta = page.locator('.hero-cta a[href="/use-cases"]')
+    await expect(cta).toBeVisible({ timeout: 5000 })
+    await cta.click()
+    await expect(page).toHaveURL(/\/use-cases/)
+  })
+
+  test("featured section links to maps browser", async ({ page }) => {
+    await page.goto("/")
+    await page.waitForLoadState("networkidle")
+    const cta = page.locator('.featured a[href="/maps"]')
     await expect(cta).toBeVisible({ timeout: 5000 })
     await cta.click()
     await expect(page).toHaveURL(/\/maps/)
+  })
+
+  test("desktop header nav fits at 1024px with all seven groups", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await page.goto("/")
+    await expect(page.locator(".site-nav")).toBeVisible()
+    await expect(page.locator(".site-nav > ul > li")).toHaveCount(7)
+    // The hero mosaic has a pre-existing narrow-viewport overflow; this
+    // guard is scoped to the header chrome (brand · nav · actions).
+    const fits = await page.evaluate(() => {
+      const rect = (sel: string) => document.querySelector(sel)!.getBoundingClientRect()
+      const header = rect(".header-inner")
+      const nav = rect(".site-nav")
+      const actions = rect(".header-actions")
+      const brand = rect(".brand")
+      return {
+        navInsideHeader: nav.left >= header.left - 1 && nav.right <= header.right + 1,
+        navBeforeActions: nav.right <= actions.left + 1,
+        navAfterBrand: nav.left >= brand.right - 1,
+        actionsInsideHeader: actions.right <= header.right + 1,
+      }
+    })
+    expect(fits).toEqual({
+      navInsideHeader: true,
+      navBeforeActions: true,
+      navAfterBrand: true,
+      actionsInsideHeader: true,
+    })
   })
 
   test("script mosaic renders", async ({ page }) => {

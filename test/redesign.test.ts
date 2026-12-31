@@ -7,6 +7,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync, existsSync, readdirSync } from "node:fs"
 import { resolve } from "node:path"
+import { PRIMARY_NAV_HREFS } from "./nav-hrefs"
 
 const DIST = resolve(process.cwd(), "dist/client")
 const ASTRO_CSS_DIR = resolve(DIST, "_astro")
@@ -163,7 +164,8 @@ describe("attribution on every page", () => {
 
   // The "cooperative agreement NSG-2021-XXX" NGA funding claim was a
   // hallucination introduced in the Astro migration and never existed on
-  // the v1 site — keep it out permanently.
+  // the v1 site — keep it out permanently. Recursive scan of every built
+  // page (~1,000 files), so give it headroom beyond the 5s default.
   it("no page carries the fabricated NGA attribution", () => {
     for (const page of mainPages()) {
       const html = readFileSync(page, "utf8")
@@ -172,7 +174,7 @@ describe("attribution on every page", () => {
       expect(html).not.toMatch(/NSG-2021/)
       expect(html).not.toMatch(/does not necessarily reflect/i)
     }
-  })
+  }, 30_000)
 })
 
 describe("navigation and chrome", () => {
@@ -182,27 +184,8 @@ describe("navigation and chrome", () => {
     expect(home).toMatch(/GitHub\s*[↗]/)
   })
 
-  it("primary nav has all 18 destinations", () => {
-    for (const href of [
-      "/",
-      "/demo",
-      "/compare",
-      "/batch",
-      "/detect",
-      "/diff",
-      "/marc",
-      "/subtitles",
-      "/maps",
-      "/scripts",
-      "/use-cases",
-      "/api",
-      "https://api.interscript.org/docs",
-      "/status",
-      "/authorities",
-      "/contributing",
-      "/docs",
-      "/about",
-    ]) {
+  it("primary nav links every primary destination", () => {
+    for (const href of PRIMARY_NAV_HREFS) {
       expect(home).toContain(`href="${href}"`)
     }
   })
