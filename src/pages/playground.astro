@@ -134,7 +134,7 @@ const systemCount = systems.length
 
   // plane-kind models (per-character class decode) need PlaneModel;
   // everything else is an IMF v1 seq2seq model. The index is the
-  // package's default (index-v20, sidecar-verified), not a pinned asset.
+  // package's default (index-v21, sidecar-verified), not a pinned asset.
   const PLANE_MODELS = new Set(["heb-vocalized-plane-3.0"])
   type VocalModel = {
     translate?(t: string, m?: number): Promise<string>
