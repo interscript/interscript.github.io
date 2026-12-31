@@ -1,0 +1,325 @@
+---
+import Base from "../../layouts/Base.astro"
+import UseCaseExample from "../../components/UseCaseExample.astro"
+import { useCases, type UseCase } from "../../data/use-cases"
+
+export function getStaticPaths() {
+  return useCases.map((uc) => ({
+    params: { slug: uc.slug },
+    props: { useCase: uc },
+  }))
+}
+
+interface Props {
+  useCase: UseCase
+}
+
+const { useCase: uc } = Astro.props
+const siblings = useCases.filter((u) => u.slug !== uc.slug)
+---
+
+<Base title={`${uc.title} — Interscript use cases`} description={uc.summary}>
+  <section class="uc-hero surface-deep">
+    <div class="container">
+      <a href="/use-cases" class="back-link">
+        ← All use cases
+      </a>
+      <p class="eyebrow eyebrow-accent">{uc.navLabel}</p>
+      <h1>{uc.job}</h1>
+      <p class="hero-deck">{uc.summary}</p>
+      <p class="hero-body">{uc.body}</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="/demo">
+          Try it live →
+        </a>
+        <a class="btn btn-ghost" href="/api">
+          Try the API →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container uc-detail">
+    <section class="uc-section" id="systems">
+      <p class="eyebrow">Recommended systems</p>
+      <h2>Start with these maps.</h2>
+      <p class="section-deck">
+        Each link opens the system page with its reference vector and live in-browser preview.
+      </p>
+      <ul class="system-grid">
+        {uc.systems.map((s) => (
+          <li class="card system-card">
+            <a href={`/maps/${s.code}`}>{s.label}</a>
+            <code>{s.code}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="uc-section" id="example">
+      <p class="eyebrow">Byte-exact example</p>
+      <h2>What the map should produce.</h2>
+      <p class="section-deck">
+        A checked-in vector — the same input produces these exact bytes in every runtime.
+      </p>
+      <UseCaseExample
+        input={uc.exampleInput}
+        output={uc.exampleOutput}
+        label={uc.exampleLabel ?? "Byte-exact example"}
+      />
+    </section>
+
+    <section class="uc-section" id="tools">
+      <p class="eyebrow">Tools for this job</p>
+      <h2>Do the work.</h2>
+      <ul class="tool-grid">
+        {uc.tools.map((t) => (
+          <li class="card tool-card">
+            <a href={t.href}>{t.label} →</a>
+            <p>{t.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="uc-section" id="authority">
+      <p class="eyebrow">Authority &amp; standard</p>
+      <h2>{uc.authorityHeading}</h2>
+      <p class="section-deck">{uc.authorityNote}</p>
+      <ul class="authority-list">
+        {uc.authorities.map((a) => (
+          <li>
+            <a href={a.href}>{a.label}</a> — <span class="authority-note">{a.note}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="uc-section local-note" id="privacy">
+      <p class="eyebrow">Local &amp; private</p>
+      <p>{uc.privacy}</p>
+    </section>
+
+    <section class="uc-section" id="more">
+      <p class="eyebrow">Related use cases</p>
+      <h2>More things you can do.</h2>
+      <ul class="sibling-list">
+        {siblings.map((s) => (
+          <li>
+            <a href={`/use-cases/${s.slug}`}>{s.navLabel}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="section uc-cta surface-ink">
+    <div class="container cta-inner">
+      <div>
+        <p class="eyebrow eyebrow-accent">Next</p>
+        <h2>Try it on your own text.</h2>
+      </div>
+      <p class="cta-deck">
+        Run a system in your browser, call the API, or read the docs for your runtime. Every path
+        runs the same engine over the same maps and models.
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn-accent" href="/api">
+          Try the API →
+        </a>
+        <a class="btn btn-ghost" href="/demo">
+          Try it live →
+        </a>
+        <a class="btn btn-ghost" href="/use-cases">
+          All use cases →
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .uc-hero {
+    padding-block: 2.5rem 3rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .back-link {
+    display: inline-block;
+    color: var(--color-stone);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+  .back-link:hover {
+    color: var(--color-highlight);
+  }
+  .uc-hero h1 {
+    font-size: var(--text-hero);
+    margin: 1rem 0 1.25rem;
+    max-width: 28ch;
+  }
+  .hero-deck {
+    max-width: 48rem;
+    font-size: var(--text-lead);
+    color: var(--color-stone);
+    line-height: 1.6;
+    margin: 0 0 1rem;
+  }
+  .hero-body {
+    max-width: 48rem;
+    color: var(--color-stone);
+    line-height: 1.65;
+    margin: 0 0 1.75rem;
+  }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .uc-detail {
+    padding-block: 1rem 4rem;
+  }
+  .uc-section {
+    padding-block: 2.5rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .uc-section:last-child {
+    border-bottom: none;
+  }
+  .uc-section h2 {
+    font-size: var(--text-h2);
+    margin: 0.75rem 0 1rem;
+  }
+  .section-deck {
+    max-width: 60ch;
+    color: var(--color-stone);
+    line-height: 1.6;
+    margin: 0 0 1.75rem;
+  }
+
+  .system-grid,
+  .tool-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .system-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem;
+  }
+  .system-card a {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .system-card a:hover {
+    color: var(--color-brand-deep);
+    text-decoration: underline;
+  }
+  .system-card code {
+    font-size: 0.75rem;
+    color: var(--color-stone);
+    background: transparent;
+    padding: 0;
+    word-break: break-all;
+  }
+
+  .tool-card {
+    padding: 1.25rem;
+  }
+  .tool-card a {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-brand-deep);
+    text-decoration: none;
+  }
+  .tool-card a:hover {
+    text-decoration: underline;
+  }
+  .tool-card p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+    line-height: 1.55;
+  }
+
+  .authority-list,
+  .sibling-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 60ch;
+  }
+  .authority-list a {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    color: var(--color-brand-deep);
+    text-decoration: none;
+  }
+  .authority-list a:hover {
+    text-decoration: underline;
+  }
+  .authority-note {
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+  }
+  .sibling-list {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  .sibling-list a {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-vellum);
+  }
+  .sibling-list a:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand-deep);
+  }
+
+  .local-note p:last-child {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--color-stone);
+    line-height: 1.65;
+  }
+
+  .uc-cta {
+    margin-top: 2rem;
+  }
+  .cta-inner {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .cta-inner h2 {
+    color: var(--color-vellum);
+    margin: 0.75rem 0 0;
+  }
+  .cta-deck {
+    color: color-mix(in srgb, var(--color-vellum) 75%, transparent);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 48rem;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+</style>

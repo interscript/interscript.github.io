@@ -4,6 +4,14 @@ import "@fontsource-variable/inter-tight"
 import "@fontsource-variable/inter-tight/wght-italic.css"
 import "@fontsource/jetbrains-mono/400.css"
 import "@fontsource/jetbrains-mono/500.css"
+import {
+  navItems,
+  drawerGroups,
+  footerColumns,
+  runtimeLinks,
+  runtimeNote,
+  type NavItem,
+} from "../data/navigation"
 
 interface Props {
   title?: string
@@ -12,102 +20,10 @@ interface Props {
 
 const {
   title = "Interscript — Interoperable Script Conversion",
-  description = "Authority-backed transliteration systems for Ruby, TypeScript, and the browser. One map format, many runtimes.",
+  description = "Authority-backed transliteration systems for Ruby, Rust, Python, and TypeScript. One map format, many runtimes.",
 } = Astro.props
 
-interface NavLink {
-  href: string
-  label: string
-}
-
-interface NavItem {
-  href?: string
-  label: string
-  children?: NavLink[]
-}
-
-const navItems: NavItem[] = [
-  { href: "/demo", label: "Transliterate" },
-  {
-    label: "Tools",
-    children: [
-      { href: "/compare", label: "Compare" },
-      { href: "/batch", label: "Batch" },
-      { href: "/detect", label: "Detect" },
-      { href: "/diff", label: "Diff" },
-      { href: "/marc", label: "MARC" },
-      { href: "/subtitles", label: "Subtitles" },
-    ],
-  },
-  { href: "/maps", label: "Maps" },
-  { href: "/ml", label: "Models" },
-  {
-    label: "Developers",
-    children: [
-      { href: "/api", label: "API" },
-      { href: "https://api.interscript.org/docs", label: "API reference" },
-      { href: "/benchmarks", label: "Benchmarks" },
-      { href: "/status", label: "Status" },
-    ],
-  },
-  {
-    label: "Project",
-    children: [
-      { href: "/scripts", label: "Scripts" },
-      { href: "/use-cases", label: "Use cases" },
-      { href: "/authorities", label: "Authorities" },
-      { href: "/featured-authorities", label: "Featured authorities" },
-      { href: "/usage", label: "How to use" },
-      { href: "/contributing", label: "Contributing" },
-      { href: "/docs", label: "Docs" },
-      { href: "/about", label: "About" },
-    ],
-  },
-]
-
-const drawerGroups: Array<{ label: string; links: NavLink[] }> = [
-  {
-    label: "Try it",
-    links: [
-      { href: "/demo", label: "Live transliteration" },
-      { href: "/compare", label: "Compare" },
-      { href: "/batch", label: "Batch" },
-      { href: "/detect", label: "Detect" },
-      { href: "/diff", label: "Diff" },
-      { href: "/marc", label: "MARC" },
-      { href: "/subtitles", label: "Subtitles" },
-    ],
-  },
-  {
-    label: "Library",
-    links: [
-      { href: "/maps", label: "Map catalogue" },
-      { href: "/ml", label: "Neural models" },
-      { href: "/scripts", label: "Scripts" },
-    ],
-  },
-  {
-    label: "Developers",
-    links: [
-      { href: "/api", label: "API" },
-      { href: "https://api.interscript.org/docs", label: "API reference" },
-      { href: "/benchmarks", label: "Benchmarks" },
-      { href: "/status", label: "Status" },
-    ],
-  },
-  {
-    label: "Project",
-    links: [
-      { href: "/use-cases", label: "Use cases" },
-      { href: "/authorities", label: "Authorities" },
-      { href: "/featured-authorities", label: "Featured authorities" },
-      { href: "/usage", label: "How to use" },
-      { href: "/contributing", label: "Contributing" },
-      { href: "/docs", label: "Docs" },
-      { href: "/about", label: "About" },
-    ],
-  },
-]
+const isExternal = (href: string) => /^https?:\/\//.test(href)
 
 const currentYear = new Date().getFullYear()
 const currentPath = Astro.url.pathname
@@ -208,6 +124,7 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
                       {item.children?.map((child) => (
                         <a
                           href={child.href}
+                          rel={isExternal(child.href) ? "noreferrer" : undefined}
                           class:list={["nav-menu-link", isCurrent(child.href) && "is-active"]}
                           aria-current={child.href === currentPath ? "page" : undefined}
                         >
@@ -260,6 +177,7 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
                 <li>
                   <a
                     href={link.href}
+                    rel={isExternal(link.href) ? "noreferrer" : undefined}
                     class:list={["drawer-link", isCurrent(link.href) && "is-active"]}
                     aria-current={link.href === currentPath ? "page" : undefined}
                   >
@@ -294,59 +212,42 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
         </div>
 
         <nav class="footer-nav" aria-label="Footer">
-          <div class="footer-col">
-            <h4>Explore</h4>
-            <ul>
-              <li><a href="/demo">Live transliteration</a></li>
-              <li><a href="/maps">Map catalogue</a></li>
-              <li><a href="/ml">Model catalogue</a></li>
-              <li><a href="/playground">Playground</a></li>
-              <li><a href="/neural">Neural demo</a></li>
-              <li><a href="/authorities">Authorities</a></li>
-              <li><a href="/docs">Documentation</a></li>
-              <li><a href="/docs/phonological-layer">Phonological layer</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Runtimes</h4>
-            <ul>
-              <li><a href="https://rubygems.org/gems/interscript" rel="noreferrer">Ruby gem</a></li>
-              <li>
-                <a href="https://www.npmjs.com/package/interscript-ts" rel="noreferrer"
-                  >TypeScript package</a
-                >
-              </li>
-              <li><a href="https://github.com/interscript/maps" rel="noreferrer">Map corpus</a></li>
-              <li>
-                <a href="https://github.com/interscript/interscript-ruby" rel="noreferrer"
-                  >Ruby source</a
-                >
-              </li>
-              <li><a href="https://www.secryst.org" rel="noreferrer">secryst crystals</a></li>
-              <li>
-                <a href="https://github.com/interscript/interscript-ml" rel="noreferrer"
-                  >interscript-ml contract</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4>Maintained by</h4>
-            <ul>
-              <li><a href="https://www.ribose.com" rel="noreferrer">Ribose Inc.</a></li>
-              <li><a href="https://github.com/interscript" rel="noreferrer">GitHub org</a></li>
-              <li>
-                <a
-                  href="https://github.com/interscript/interscript.org/blob/main/SECURITY.md"
-                  rel="noreferrer">Security policy</a
-                >
-              </li>
-              <li><a href="/about">About &amp; funding</a></li>
-              <li><a href="/privacy">Privacy policy</a></li>
-              <li><a href="/terms">Terms of use</a></li>
-            </ul>
-          </div>
+          {
+            footerColumns.map((col) => (
+              <div class="footer-col">
+                <h4>{col.label}</h4>
+                <ul>
+                  {col.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        rel={isExternal(link.href) ? "noreferrer" : undefined}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
         </nav>
+      </div>
+
+      <div class="container footer-runtimes">
+        <h4>Runtimes</h4>
+        <ul>
+          {
+            runtimeLinks.map((link) => (
+              <li>
+                <a href={link.href} rel={isExternal(link.href) ? "noreferrer" : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="footer-runtimes-note">{runtimeNote}</p>
       </div>
 
       <div class="container footer-base">
@@ -516,6 +417,20 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
         justify-content: space-between;
         gap: 1.5rem;
         padding-block: 0.875rem;
+      }
+      /* Seven top-level entries need a tighter rhythm at the narrow end
+         of the desktop header (1024–1199px) before the drawer takes over. */
+      @media (min-width: 1024px) and (max-width: 1199px) {
+        .header-inner {
+          gap: 1rem;
+        }
+        .site-nav ul {
+          gap: 0.85rem;
+        }
+        .nav-link,
+        .nav-trigger {
+          font-size: 0.875rem;
+        }
       }
       .brand {
         display: inline-flex;
@@ -866,7 +781,7 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
       }
       .footer-inner {
         display: grid;
-        grid-template-columns: 1fr 2fr;
+        grid-template-columns: 1fr 3fr;
         gap: 4rem;
         padding-bottom: 3rem;
         border-bottom: 1px solid color-mix(in srgb, var(--color-vellum) 15%, transparent);
@@ -899,12 +814,17 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
       }
       .footer-nav {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 2rem;
       }
-      @media (max-width: 768px) {
+      @media (max-width: 1023px) {
         .footer-nav {
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        .footer-nav {
+          grid-template-columns: 1fr;
         }
       }
       .footer-col h4 {
@@ -932,6 +852,47 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
       .footer-col a:hover {
         color: var(--color-brand);
         text-decoration: underline;
+      }
+      .footer-runtimes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.5rem 1.5rem;
+        padding-block: 1.5rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--color-vellum) 15%, transparent);
+      }
+      .footer-runtimes h4 {
+        font-family: var(--font-mono);
+        font-size: var(--text-micro);
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--color-vellum) 55%, transparent);
+        margin: 0;
+        font-weight: 500;
+      }
+      .footer-runtimes ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+      }
+      .footer-runtimes a {
+        color: var(--color-vellum);
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: color 0.15s ease;
+      }
+      .footer-runtimes a:hover {
+        color: var(--color-brand);
+        text-decoration: underline;
+      }
+      .footer-runtimes-note {
+        flex-basis: 100%;
+        margin: 0;
+        font-size: 0.75rem;
+        color: color-mix(in srgb, var(--color-vellum) 60%, transparent);
       }
       .footer-base {
         padding-top: 1.5rem;

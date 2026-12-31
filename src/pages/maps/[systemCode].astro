@@ -80,7 +80,9 @@ const pageDesc =
         <dl class="meta-grid">
           <div>
             <dt>Authority</dt>
-            <dd>{data.authority_id}</dd>
+            <dd>
+              <a href={`/authorities/${data.authority_id}`}>{data.authority_id}</a>
+            </dd>
           </div>
           <div>
             <dt>Year</dt>
@@ -255,6 +257,9 @@ const pageDesc =
           >
             View <code>{systemCode}.isc</code> on GitHub →
           </a>
+        </p>
+        <p class="contribute-note">
+          Missing a rule or found a discrepancy? <a href="/contributing">Learn how to contribute a map →</a>
         </p>
       </section>
     </div>
@@ -433,5 +438,14 @@ const pageDesc =
     background: transparent;
     color: inherit;
     padding: 0;
+  }
+  .contribute-note {
+    margin-top: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-stone);
+  }
+  .contribute-note a {
+    color: var(--color-brand-deep);
   }
 </style>

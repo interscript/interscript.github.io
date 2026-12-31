@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs"
 import { resolve, relative } from "node:path"
+import { PRIMARY_NAV_HREFS } from "./nav-hrefs"
 
 const DIST = resolve(process.cwd(), "dist/client")
 
@@ -62,6 +63,14 @@ describe("site build", () => {
       "blog/2026-12-25-tools-and-api/index.html",
       "docs/Interscript_Map_Format/index.html",
       "docs/Map_Editing_Guide/index.html",
+      "use-cases/index.html",
+      "use-cases/libraries/index.html",
+      "use-cases/geospatial/index.html",
+      "use-cases/newsrooms/index.html",
+      "use-cases/academic/index.html",
+      "use-cases/passports/index.html",
+      "use-cases/genealogy/index.html",
+      "use-cases/vocalization/index.html",
     ]
     for (const p of expected) {
       expect(existsSync(resolve(DIST, p))).toBe(true)
@@ -111,8 +120,7 @@ describe("partners and attribution", () => {
   // meta-refresh pages by design.
   const mainPages = () =>
     allBuiltHtmlFiles().filter(
-      (p) =>
-        !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
+      (p) => !p.includes("/embed") && !p.includes("/offline.html") && !isRedirectPage(p),
     )
 
   it("credits Ribose Inc. on every page footer", () => {
@@ -143,25 +151,7 @@ describe("partners and attribution", () => {
 })
 
 describe("navigation", () => {
-  const navHrefs = [
-    "/demo",
-    "/compare",
-    "/batch",
-    "/detect",
-    "/diff",
-    "/marc",
-    "/subtitles",
-    "/maps",
-    "/scripts",
-    "/use-cases",
-    "/api",
-    "https://api.interscript.org/docs",
-    "/status",
-    "/authorities",
-    "/contributing",
-    "/docs",
-    "/about",
-  ]
+  const navHrefs = PRIMARY_NAV_HREFS
 
   it("every page (except /embed) links to all primary destinations", () => {
     const pages = allBuiltHtmlFiles().filter(
@@ -228,6 +218,44 @@ describe("home page", () => {
   it("shows install command in CTA", () => {
     expect(home).toContain("gem install interscript")
     expect(home).toContain("npm install interscript")
+  })
+
+  it("names all four runtimes", () => {
+    expect(home).toMatch(/Ruby, Rust,\s+Python, and TypeScript/)
+    expect(home).toMatch(/<dt[^>]*>Runtimes<\/dt>\s*<dd[^>]*>4<\/dd>/)
+  })
+
+  it("links the hero CTAs to the demo and use-cases hub", () => {
+    expect(home).toContain('href="/demo"')
+    expect(home).toContain('href="/use-cases"')
+    expect(home).toMatch(/Try it live/)
+    expect(home).toMatch(/Find your use case/)
+  })
+
+  it("has a start-from-your-use-case section linking every landing", () => {
+    expect(home).toContain("Start from your use case")
+    for (const slug of [
+      "libraries",
+      "geospatial",
+      "newsrooms",
+      "academic",
+      "passports",
+      "genealogy",
+      "vocalization",
+    ]) {
+      expect(home).toContain(`href="/use-cases/${slug}"`)
+    }
+  })
+
+  it("has a developer strip with API, SDK, benchmark and OpenAPI links", () => {
+    for (const href of ["/api", "/docs/Libraries", "/benchmarks", "/openapi.json"]) {
+      expect(home).toContain(`href="${href}"`)
+    }
+  })
+
+  it("lists the latest three blog posts", () => {
+    expect(home).toContain("Latest from the blog")
+    expect(home).toMatch(/href="\/blog\/2026-12-2\d-/)
   })
 })
 
@@ -304,6 +332,15 @@ describe("docs", () => {
     expect(docs).toMatch(/Map Editing/i)
     expect(docs).toMatch(/Rababa/i)
     expect(docs).toMatch(/Secryst/i)
+  })
+
+  it("groups all guides including the ISC language and phonological layer", () => {
+    for (const heading of ["Get started", "Write maps", "Neural layer", "Maintainers"]) {
+      expect(docs).toContain(heading)
+    }
+    expect(docs).toContain('href="/docs/isc-language"')
+    expect(docs).toContain('href="/docs/phonological-layer"')
+    expect(docs).toContain('href="/docs/How_we_measure"')
   })
 
   it("renders a doc detail page with sidebar nav", () => {

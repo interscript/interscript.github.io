@@ -8,6 +8,7 @@
 import { describe, it, expect } from "vitest"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
+import { PRIMARY_NAV_HREFS } from "./nav-hrefs"
 
 const DIST = resolve(process.cwd(), "dist/client")
 
@@ -95,7 +96,7 @@ describe("/status page", () => {
 describe("/use-cases page", () => {
   const html = readHtml("use-cases/index.html")
 
-  it("renders all 6 documented use cases", () => {
+  it("renders all 7 documented use cases", () => {
     for (const title of [
       "Library catalogs",
       "Passports",
@@ -103,6 +104,7 @@ describe("/use-cases page", () => {
       "Academic citations",
       "Geographic names",
       "Genealogy",
+      "Voice &amp; language models",
     ]) {
       expect(html).toContain(title)
     }
@@ -123,6 +125,20 @@ describe("/use-cases page", () => {
 
   it("includes a CTA back to the API playground", () => {
     expect(html).toMatch(/Try the API/)
+  })
+
+  it("links every use-case landing from the hub", () => {
+    for (const slug of [
+      "libraries",
+      "geospatial",
+      "newsrooms",
+      "academic",
+      "passports",
+      "genealogy",
+      "vocalization",
+    ]) {
+      expect(html).toContain(`href="/use-cases/${slug}"`)
+    }
   })
 })
 
@@ -154,28 +170,9 @@ describe("navigation across new pages", () => {
   const pages = ["compare", "api", "status", "use-cases"]
 
   it("every new page links to all primary nav destinations", () => {
-    const navHrefs = [
-      "/demo",
-      "/compare",
-      "/batch",
-      "/detect",
-      "/diff",
-      "/marc",
-      "/subtitles",
-      "/maps",
-      "/scripts",
-      "/use-cases",
-      "/api",
-      "https://api.interscript.org/docs",
-      "/status",
-      "/authorities",
-      "/contributing",
-      "/docs",
-      "/about",
-    ]
     for (const p of pages) {
       const html = readHtml(`${p}/index.html`)
-      for (const href of navHrefs) {
+      for (const href of PRIMARY_NAV_HREFS) {
         expect(html, `${p} → ${href}`).toContain(`href="${href}"`)
       }
     }

@@ -81,6 +81,12 @@ const initialRight = systems[2]!.code
           </p>
         </article>
       </div>
+
+      <p class="diff-related">
+        Related use cases: <a href="/use-cases/newsrooms">Newsrooms</a> ·{" "}
+        <a href="/use-cases/academic">Academic citations</a> ·{" "}
+        <a href="/use-cases/libraries">Libraries &amp; archives</a>
+      </p>
     </div>
   </section>
 </Base>
@@ -129,5 +135,14 @@ const initialRight = systems[2]!.code
     color: var(--color-stone);
     line-height: 1.55;
     margin: 0;
+  }
+  .diff-related {
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-stone);
+  }
+  .diff-related a {
+    color: var(--color-brand-deep);
   }
 </style>

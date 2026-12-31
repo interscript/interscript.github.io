@@ -173,14 +173,14 @@ const presets = [
 
       <div class="use-cases">
         <article class="use-case">
-          <h3>Libraries &amp; archives</h3>
+          <h3><a href="/use-cases/libraries">Libraries &amp; archives</a></h3>
           <p>
             Catalogers need consistent romanization across collections. Compare ALA-LC against ISO
             for cross-catalog discovery.
           </p>
         </article>
         <article class="use-case">
-          <h3>Passports &amp; identity</h3>
+          <h3><a href="/use-cases/passports">Passports &amp; identity</a></h3>
           <p>
             ICAO 9303 defines machine-readable travel documents. Compare the ICAO romanization
             against the issuing country's national system to spot where names might surface
@@ -188,14 +188,14 @@ const presets = [
           </p>
         </article>
         <article class="use-case">
-          <h3>Newsrooms &amp; journalism</h3>
+          <h3><a href="/use-cases/newsrooms">Newsrooms &amp; journalism</a></h3>
           <p>
             AP, Reuters, and BBC each have their own style guides. Interscript lets you compare and
             pick the right form for your audience.
           </p>
         </article>
         <article class="use-case">
-          <h3>Academic citations</h3>
+          <h3><a href="/use-cases/academic">Academic citations</a></h3>
           <p>
             Chicago, MLA, APA each prescribe specific systems. Compare them side-by-side to ensure
             citations are consistent.
@@ -244,6 +244,14 @@ const presets = [
   .use-case h3 {
     font-size: 1.125rem;
     margin: 0 0 0.75rem;
+  }
+  .use-case h3 a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .use-case h3 a:hover {
+    color: var(--color-brand-deep);
+    text-decoration: underline;
   }
   .use-case p {
     font-size: 0.9375rem;

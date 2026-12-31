@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro"
 import ScriptMosaic from "../components/ScriptMosaic.vue"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
+import { renderAsciiDocDir } from "../content/loaders/asciidoc"
+import { useCases } from "../data/use-cases"
 
 // Load the catalogue to surface real numbers on the home page.
 const catalogue = JSON.parse(
@@ -19,11 +21,22 @@ for (const code of systemCodes) {
     scriptPairSet.add(`${meta.source_script}→${meta.destination_script}`)
   }
 }
+
+// Same loader as /blog — the three newest posts, newest first.
+const latestPosts = renderAsciiDocDir("src/content/blog")
+  .map((p) => ({
+    slug: p.id,
+    date: p.data.date,
+    title: p.data.title,
+    author: p.data.author,
+    summary: p.data.summary ?? "",
+  }))
+  .slice(0, 3)
 ---
 
 <Base
   title="Interscript — Authority-backed transliteration for every script"
-  description="Open-source transliteration maps for BGN/PCGN, ISO, UN, ALA-LC, ODNI and more. One map format. Ruby, TypeScript, and the browser. Same bytes out."
+  description="Open-source transliteration maps for BGN/PCGN, ISO, UN, ALA-LC, ODNI and more. One map format. Ruby, Rust, Python, and TypeScript. Same bytes out."
 >
   <!-- ════════════════════════════════════════════════════════════════
        HERO — script mosaic signature
@@ -39,15 +52,14 @@ for (const code of systemCodes) {
         </h1>
         <p class="hero-lead">
           Interscript encodes the world's romanization systems — BGN/PCGN, ISO, UN, ALA-LC, ODNI,
-          ICAO, DIN — as machine-readable maps that produce byte-identical output across Ruby,
-          TypeScript, and the browser. {totalSystems} systems, {authoritySet.size} authorities,
+          ICAO, DIN — as machine-readable maps that produce byte-identical output across Ruby, Rust,
+          Python, and TypeScript. {totalSystems} systems, {authoritySet.size} authorities,
           {scriptPairSet.size} script pairs, all checked into git and tested against the published reference
           documents.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-accent" href="/demo">Try live transliteration →</a>
-          <a class="btn btn-ghost" href="/maps">Browse {totalSystems} systems</a>
-          <a class="btn btn-ghost" href="/docs/Libraries">Use it in your code</a>
+          <a class="btn btn-accent" href="/demo">Try it live →</a>
+          <a class="btn btn-ghost" href="/use-cases">Find your use case →</a>
         </div>
         <dl class="hero-stats tnum">
           <div>
@@ -64,7 +76,7 @@ for (const code of systemCodes) {
           </div>
           <div>
             <dt>Runtimes</dt>
-            <dd>3</dd>
+            <dd>4</dd>
           </div>
         </dl>
       </div>
@@ -164,6 +176,38 @@ for (const code of systemCodes) {
 # => "Anton"`} /></pre>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       START FROM YOUR USE CASE — audience entry points
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="section home-use-cases surface-deep" id="use-cases">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Start from your use case</p>
+        <h2>What are you romanizing?</h2>
+        <p class="section-deck">
+          Every job has an authority standard, recommended systems, a byte-exact example, and the
+          tools that do the work. Pick the one closest to yours.
+        </p>
+      </header>
+      <ul class="use-case-grid">
+        {
+          useCases.map((uc) => (
+            <li class="card use-case-card">
+              <a href={`/use-cases/${uc.slug}`}>
+                <span class="uc-card-label">{uc.navLabel}</span>
+                <span class="uc-card-deck">{uc.summary}</span>
+                <span class="uc-card-more">Explore this use case →</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="see-all">
+        <a class="btn btn-ghost" href="/use-cases">All use cases →</a>
+      </p>
     </div>
   </section>
 
@@ -302,8 +346,81 @@ for (const code of systemCodes) {
           <span class="neural-metric tnum">int8/int4 · 246/193 MiB · PER 2.85</span>
         </li>
       </ul>
-      <p class="see-all">
+      <p class="see-all neural-links">
         <a class="btn btn-ghost" href="/ml">The model catalogue →</a>
+        <a class="btn btn-ghost" href="/vocalization">The vocalization suite →</a>
+        <a class="btn btn-ghost" href="/use-cases/vocalization">Voice &amp; language models →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       DEVELOPERS — strip into the API and SDKs
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="section dev-strip surface-ink">
+    <div class="container dev-grid">
+      <div class="dev-text">
+        <p class="eyebrow eyebrow-accent">For developers</p>
+        <h2>One engine, four runtimes.</h2>
+        <p class="dev-deck">
+          Install from RubyGems, npm, crates.io, or the Python GitHub release — or call the hosted
+          REST API. Every runtime runs the same Rust core over the same maps and models.
+        </p>
+      </div>
+      <ul class="dev-links">
+        <li>
+          <a href="/api">
+            <span class="dev-link-label">REST API</span>
+            <span class="dev-link-meta">POST /v1/transliterate · no key</span>
+          </a>
+        </li>
+        <li>
+          <a href="/docs/Libraries">
+            <span class="dev-link-label">Libraries &amp; SDKs</span>
+            <span class="dev-link-meta">Ruby · Rust · Python · TypeScript</span>
+          </a>
+        </li>
+        <li>
+          <a href="/benchmarks">
+            <span class="dev-link-label">Benchmarks</span>
+            <span class="dev-link-meta">Against the field, per runtime</span>
+          </a>
+        </li>
+        <li>
+          <a href="/openapi.json">
+            <span class="dev-link-label">OpenAPI spec</span>
+            <span class="dev-link-meta">Machine-readable contract</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       LATEST FROM THE BLOG — same loader as /blog
+       ════════════════════════════════════════════════════════════════ -->
+  <section class="section home-blog">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Latest from the blog</p>
+        <h2>Release notes and updates.</h2>
+      </header>
+      <ul class="post-list">
+        {
+          latestPosts.map((p) => (
+            <li>
+              <a href={`/blog/${p.slug}`}>
+                <span class="date tnum">{p.date}</span>
+                <span class="title">{p.title}</span>
+                {p.author && <span class="author">by {p.author}</span>}
+                <span class="summary">{p.summary}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="see-all">
+        <a class="btn btn-ghost" href="/blog">All posts →</a>
       </p>
     </div>
   </section>
@@ -317,6 +434,10 @@ for (const code of systemCodes) {
         <p class="eyebrow eyebrow-accent">Get started</p>
         <h2>Install in one line.</h2>
         <p class="cta-deck">Open source under BSD-2-Clause. Maintained by Ribose Inc.</p>
+        <div class="cta-actions">
+          <a class="btn btn-accent" href="/demo">Try it live →</a>
+          <a class="btn btn-ghost" href="/use-cases">Find your use case →</a>
+        </div>
       </div>
       <div class="cta-code">
         <pre><code># Ruby
@@ -651,6 +772,195 @@ curl interscript.org/maps/&lt;system-code&gt;.isc</code></pre>
     margin: 0;
     background: var(--color-ink-soft);
     border-color: var(--color-ink-soft);
+  }
+
+  /* ── Start from your use case ─────────────────────────────────── */
+  .use-case-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 700px) {
+    .use-case-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1080px) {
+    .use-case-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .use-case-card {
+    padding: 0;
+  }
+  .use-case-card a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    height: 100%;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .use-case-card a:hover {
+    color: var(--color-ink);
+  }
+  .uc-card-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-brand-deep);
+  }
+  .uc-card-deck {
+    font-size: 0.9375rem;
+    color: var(--color-stone);
+    line-height: 1.55;
+  }
+  .uc-card-more {
+    margin-top: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-highlight);
+  }
+  .use-case-card a:hover .uc-card-label {
+    color: var(--color-brand);
+  }
+  .neural-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  /* ── Developer strip ──────────────────────────────────────────── */
+  .dev-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .dev-grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+    }
+  }
+  .dev-text h2 {
+    color: var(--color-vellum);
+    margin: 1rem 0 1.25rem;
+  }
+  .dev-deck {
+    color: color-mix(in srgb, var(--color-vellum) 75%, transparent);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 32rem;
+  }
+  .dev-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    border: 1px solid color-mix(in srgb, var(--color-vellum) 20%, transparent);
+    background: color-mix(in srgb, var(--color-vellum) 20%, transparent);
+  }
+  @media (min-width: 600px) {
+    .dev-links {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .dev-links a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1.25rem;
+    background: var(--color-ink);
+    text-decoration: none;
+  }
+  .dev-links a:hover {
+    background: var(--color-ink-soft);
+  }
+  .dev-link-label {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-vellum);
+  }
+  .dev-link-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--color-vellum) 65%, transparent);
+  }
+
+  /* ── Latest from the blog ─────────────────────────────────────── */
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 68ch;
+  }
+  .post-list li {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .post-list li:first-child {
+    border-top: 2px solid var(--color-ink);
+  }
+  .post-list a {
+    display: block;
+    padding: 1.5rem 0.25rem;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .post-list a:hover .title {
+    color: var(--color-highlight);
+  }
+  .post-list .date {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone-light);
+  }
+  .post-list .title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+    margin: 0.375rem 0;
+  }
+  .post-list .author {
+    display: block;
+    color: var(--color-stone);
+    font-size: var(--text-small);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+  }
+  .post-list .summary {
+    display: block;
+    color: var(--color-stone);
+    line-height: 1.6;
+  }
+
+  /* ── CTA actions ──────────────────────────────────────────────── */
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .cta-actions .btn-ghost {
+    color: var(--color-vellum);
+    border-color: color-mix(in srgb, var(--color-vellum) 45%, transparent);
+  }
+  .cta-actions .btn-ghost:hover {
+    background: var(--color-vellum);
+    color: var(--color-ink);
   }
 
   /* ── Responsive ────────────────────────────────────────────────── */
