@@ -1,156 +1,177 @@
-= SOTA-2027: one model for two scripts, both champions beaten, and the engine underneath
+= SOTA-2027: joint Hebrew and Urdu vocalization, Persian register models, and the compiled transliteration engine
 Ronald Tse
-v1.1, 2026-12-31
+v1.2, 2026-12-31
 :doctype: book
 :docinfo:
 
-== What shipped
+== Summary of releases
 
-The launch window (2026-11-27 to 2026-12-02) shipped three vocalization
-models, index-v19, and a core-engine release. Since then a fourth
-model, the Persian poetry-register specialist, has shipped; the index
-has moved to index-v20; and the engine has moved to crate 0.4.8. This
-post records what they are, what they measure, and what is still open,
-as of 2026-12-31.
+The launch window from 2026-11-27 to 2026-12-02 shipped three vocalization
+models, the model index `index-v19`, and a release of the core engine.
+Since that window, a fourth model, the Persian poetry-register
+specialist, has shipped, the model index has moved to `index-v20`, and
+the engine has moved to crate version 0.4.8. This post records what
+these artifacts are, what they measure, and which items remain open as
+of 2026-12-31.
 
-* `multi-vocalized-base-1.0` — a single ByT5-base checkpoint that
-  vocalizes Hebrew and Urdu, selected by a language prefix. Released
-  as two folds: the Hebrew fold under the base id, the Urdu fold
-  under `multi-vocalized-base-1.0-ur`. The index-v20 entries serve the
-  r2 assets, whose zips carry the Schedule D attribution.
-* `fas-vocalized-base-1.0` — the Persian crown, re-baselined on a
-  clean instrument.
-* `fas-vocalized-poetry-1.0` — the Persian poetry-register
-  specialist, released 2026-12-22 beside the crown. Its entry is in
-  `models.yaml` on `main` and rides the next index tag.
-* `index-v20` — the model index of record since 2026-12-03 (42 models,
-  74 resolvable keys), superseding the launch index `index-v19`; both
-  multi-vocalized folds resolve from it. It is live in npm
-  `interscript` 6.1.4, the Ruby gem `interscript` 3.9.10, and the Rust
-  crate `interscript` 0.4.8. The Python runtime pins index-v20 on
-  `main` and in its v0.3.5 GitHub Release wheels; PyPI still serves
-  0.1.0 while the trusted publisher is pending.
-* The Rust matcher rebuilt as a compiled-rule engine, and the same
-  engine shipped as WebAssembly with byte parity across four hosts.
-  It is now the default engine in the TypeScript runtime and runs
+* `multi-vocalized-base-1.0` is a single ByT5-base checkpoint that
+  vocalizes Hebrew and Urdu and selects the target language by a
+  language prefix. It is released as two folds, which are two separately
+  addressed artifacts produced from the same checkpoint: the Hebrew fold
+  is published under the base id, and the Urdu fold is published under
+  `multi-vocalized-base-1.0-ur`. The entries in `index-v20` serve the
+  revision-2 assets, whose zip files carry the CLE attribution schedule,
+  Schedule D.
+* `fas-vocalized-base-1.0` is the Persian crown model, re-baselined on a
+  clean evaluation instrument.
+* `fas-vocalized-poetry-1.0` is the Persian poetry-register specialist,
+  released on 2026-12-22 beside the crown. Its entry is present in
+  `models.yaml` on `main` and will be carried by the next index tag.
+* `index-v20` is the model index of record since 2026-12-03, with 42
+  models and 74 resolvable keys, and it supersedes the launch index
+  `index-v19`; both folds of the joint model resolve from it. It is live
+  in npm `interscript` 6.1.4, in the Ruby gem `interscript` 3.9.10, and
+  in the Rust crate `interscript` 0.4.8. The Python runtime pins
+  `index-v20` on `main` and in its v0.3.5 GitHub Release wheels, while
+  PyPI still serves version 0.1.0 because the trusted publisher is
+  pending registration.
+* The Rust matcher has been rebuilt as a compiled-rule engine, and the
+  same engine has shipped as WebAssembly with byte parity across four
+  hosts. It is now the default engine in the TypeScript runtime and runs
   natively in Ruby and Python.
 
 == The joint model
 
-One checkpoint, trained on the Hebrew gold corpus and the Urdu gold
-corpus together (853,417 pairs, 3 epochs, 80,010 steps from raw
-`google/byt5-base`). The target language is chosen by a prefix token
-folded into the encoder graph, so a runtime loads one artifact and
-routes by id.
+The joint model is one checkpoint trained on the Hebrew gold corpus and
+the Urdu gold corpus together, comprising 853,417 pairs over 3 epochs
+and 80,010 steps from the base `google/byt5-base` checkpoint. A prefix
+token folded into the encoder graph selects the target language, so a
+runtime loads one artifact and routes requests by model id. The table
+below reports each language side against its previous best results and
+against its pre-registered gate; the previous best models are referred
+to in this post as the crown.
 
 [cols="1,2,1,1,1"]
 |===
 |Language |Metric and protocol |Joint model |Previous best |Gate
 
-|Urdu |raw-character CER, row mean, 11,940 rows |3.604% |3.632% (`urd-vocalized-2.1`)
+|Urdu |raw-character character error rate (CER), row mean, 11,940 rows |3.604% |3.632% (`urd-vocalized-2.1`)
 3.641% (`urd-vocalized-2.0`) |≤ 3.77%
 
-|Hebrew |corpus-level DER, crown window protocol, 1,864 rows |5.3075% |6.6078%
+|Hebrew |corpus-level diacritic error rate (DER), crown window protocol, 1,864 rows |5.3075% |6.6078%
 (`heb-vocalized-plane-3.0`) |≤ 6.6078%
 |===
 
-Two readings, stated plainly.
-
-On Urdu the joint model is lower than both previous champions, by
-0.028 and 0.037 points — a small margin on the full test split, not a
-separation claim. On Hebrew the margin is 1.30 points, and the
-Hebrew side is the low-resource sibling (50K gold pairs against
-Urdu's 573K). The Hebrew comparison keeps the metric, test split,
-stitch and aggregation identical, but it is not an
-architecture-controlled trial: the previous crown is a plane
-classifier with a weak-pretrain curriculum, this model is a plain
-generative seq2seq. The interference checks did not fire on either
-language.
+Two observations follow from these measurements. On Urdu, the joint
+model achieves a raw-character CER lower than both previous champions,
+by 0.028 and 0.037 percentage points; this is a small margin on the full
+test split and is not presented as a separation claim. On Hebrew, the
+margin is 1.30 percentage points, and the Hebrew side is the
+lower-resource sibling, with 50,000 gold pairs against 573,000 for
+Urdu. The Hebrew comparison keeps the metric, the test split, the
+stitching method and the aggregation identical, but it is not an
+architecture-controlled trial, because the previous crown is a
+character-plane classifier trained with a two-stage curriculum that
+begins with weak pretraining, while this model is a plain
+sequence-to-sequence (seq2seq) generative model. The interference checks
+did not fire on either language.
 
 The Urdu side passed the calibrated Clause 16(e) matched-split
-memorization gate (calibrated AUC 0.5002 against a reference
-self-control of exactly 0.5; 300 held-in / 300 held-out; zero
-canary, verbatim or vocabulary hits). The Hebrew lineage contains no
-restricted corpus, so there is no held-in plane to probe — recorded
-as not applicable, with that reason.
+memorization gate, with a calibrated area under the curve (AUC) value of
+0.5002 against a reference self-control of exactly 0.5 over 300 held-in
+and 300 held-out rows, and with zero canary, verbatim or vocabulary
+hits. The Hebrew lineage contains no restricted corpus, so no held-in
+set is available to probe, and the gate is recorded as not applicable
+with that reason.
 
-== Export fidelity, and why the gate changed
+== Export fidelity and the revised gate
 
-The Hebrew fold failed its export gate twice before it shipped, and
-the reason is worth publishing.
+The Hebrew fold failed its export gate twice before it shipped, and the
+reason merits publication. The export gate compares the 8-bit quantized
+(int8) artifact with the PyTorch reference on a 600-row slice.
 
-The first attempt decoded whole rows — the wrong unit: the Hebrew
-runtime decodes 230-byte word-boundary windows and stitches them.
-Under the correct protocol, the int8 artifact sat 2.96 CER points
-above the PyTorch reference on the gate's 600-row slice, over the
-2.0-point int8 bar. Diagnostics showed the encoder agreeing to
-2.5 × 10⁻⁷ and a teacher-forced single-step top-1 agreement of
-0.9952 over 17,108 positions: the graphs are right, and the gap is
-the accumulation of half a percent per-step disagreement across a
-long window generation, not an export defect.
+The first attempt decoded whole rows, which is the wrong unit, because
+the Hebrew runtime decodes 230-byte word-boundary windows and stitches
+their outputs. Under the correct protocol, the int8 artifact sat 2.96
+CER points above the PyTorch reference on the gate's 600-row slice,
+above the 2.0-point int8 threshold. Diagnostics showed the encoder
+agreeing to 2.5 × 10⁻⁷ and a teacher-forced single-step top-1 agreement
+of 0.9952 over 17,108 positions; the graphs are correct, and the gap is
+the accumulation of half a percent per-step disagreement across a long
+window generation rather than an export defect.
 
-So the gate was redesigned rather than the bar moved. The shipped
-artifact is gated on two things instead of a torch-relative delta:
+The gate was therefore redesigned rather than the threshold being moved.
+The shipped artifact is gated on two conditions instead of a delta
+relative to PyTorch:
 
-* a defect gate — teacher-forced single-step agreement between
-  PyTorch and the fp32 ONNX graphs, at least 0.99 over 100 stratified
-  windows (measured 0.995207);
-* a quality gate — the int8 artifact's stitched CER against gold, at
-  most the torch reference (3.7398) plus 3.5 points (measured 6.7019
-  against a 7.2398 bar).
+* The defect gate requires teacher-forced single-step agreement between
+  PyTorch and the 32-bit floating-point (fp32) Open Neural Network
+  Exchange (ONNX) graphs to be at least 0.99 over 100 stratified
+  windows, and the measured value is 0.995207.
+* The quality gate requires the stitched CER of the int8 artifact against
+  gold to be at most the PyTorch reference value of 3.7398 plus 3.5
+  points, and the measured value is 6.7019 against a threshold of
+  7.2398.
 
-The 3.5-point limit is written into the artifact's own metadata and
-honoured by the strict validator, so the published index says what
-the gate was rather than leaving a 2.96-point delta to be read
-against the default. The Urdu fold passed the original gate
-unchanged (0.0348 points on 600 samples).
+The 3.5-point limit is written into the artifact's own metadata and is
+honoured by the strict validator, so that the published index states the
+gate that was applied rather than leaving a 2.96-point delta to be read
+against the default 2.0-point threshold. The Urdu fold passed the
+original gate unchanged, with 0.0348 points on 600 samples.
 
-The first-divergence experiment left open at the launch was completed
-on 2026-12-03. With the export gate's own reference decoder on CPU,
-the torch reference scores row-mean CER 0.0385 on the 45-row
-stratified slice (93 windows) and the shipped fp32 graph decodes to
-0.0657 under the job's onnxruntime 1.32.0; free-running greedy, 87 of
-93 windows are token-identical between torch and the shipped fp32
-ONNX. The 6 that diverge never diverge early — the first differing
-token is at step 91 at the earliest (median 132, max 208), none at
-steps 0–1. The residual is accumulated fp32 kernel drift late in long
-window generation, not an export defect — the mechanism gate v2 was
-designed around.
+The first-divergence experiment left open at the launch was completed on
+2026-12-03. With the export gate's own reference decoder running on a
+central processing unit (CPU), the PyTorch reference scores a row-mean
+CER of 0.0385 on the 45-row stratified slice of 93 windows, and the
+shipped fp32 graph decodes to 0.0657 under the job's onnxruntime
+1.32.0. Under free-running greedy decoding, 87 of the 93 windows are
+token-identical between PyTorch and the shipped fp32 ONNX graph. In the
+six windows that diverge, the first differing token appears at step 91
+at the earliest, with a median of 132 and a maximum of 208, and no
+window diverges at steps 0 or 1. The residual therefore consists of
+accumulated fp32 kernel drift late in long-window generation rather
+than an export defect, which is the mechanism that the revised gate
+(gate v2) was designed to accommodate.
 
 == Persian
 
-The crown stays; the curriculum arm closed negative. The clean
-instrument puts `fas-vocalized-base-1.0` at 0.6527% documents CER;
-the historical 0.603% carried a 0.05-point contamination subsidy and
-both numbers are on the artifact. The poetry-curriculum arm
-regressed documents to 0.8526%, and the proportion lever is closed:
-cutting the documents share from 0.330 to 0.150 bought 0.054 points
-of documents at 1.64 points of poetry. No further curriculum runs
-without an owner ruling.
+The general-purpose Persian crown model, `fas-vocalized-base-1.0`,
+remains in place, and the curriculum arm closed as a negative result.
+The clean evaluation instrument places `fas-vocalized-base-1.0` at
+0.6527% documents CER; the historical figure of 0.603% carried a
+0.05-point contamination subsidy, and both numbers are recorded on the
+artifact. The poetry-curriculum arm regressed the documents split to
+0.8526%, and the proportion lever is closed: cutting the documents share
+from 0.330 to 0.150 yielded an improvement of 0.054 points on the
+documents split at a cost of 1.64 points on the poetry split. No further
+curriculum experiment will be run without an owner ruling.
 
-On 2026-12-22 the register work shipped as a specialist beside the
-crown rather than a curriculum replacement: `fas-vocalized-poetry-1.0`,
-initialized from the crown lineage and trained on the vocalized
-Ganjoor poetry corpus (215,067 rows). On the pinned Ganjoor
-poetry eval (3,497 verses, row-mean raw CER) it measures 14.8401%
-against a pre-registered gate of 15.1375% (crown baseline 33.67%);
-the crown stays the general model, and the specialist's clean-documents
-figure (19.9303% on 7,621 rows) is informational. int8 parity is
-0.0184 points over 600 samples. The 1% flip gate failed (45/600
-rows) and was root-caused with gate v2: teacher-forced single-step
-top-1 agreement torch vs fp32 ONNX 1.0 over 38,872 positions, int8
-0.994546 with every flip at a position below the fp32 p10 margin
-(confident flip rate 0.0), and int8 CER 15.4767 against the torch
-reference 15.4951 plus 3.5 points. Per-input routing between crown and
-specialist is a later owner decision.
+On 2026-12-22 the register work shipped as a specialist model beside
+the crown rather than as a curriculum replacement. The model
+`fas-vocalized-poetry-1.0` was initialized from the crown lineage and
+trained on the vocalized Ganjoor poetry corpus of 215,067 rows. On the
+pinned Ganjoor poetry evaluation set of 3,497 verses under row-mean raw
+CER, it measures 14.8401% against a pre-registered gate of 15.1375%,
+with a crown baseline of 33.67%; the crown remains the general model,
+and the specialist's clean-documents figure of 19.9303% on 7,621 rows is
+informational. Its int8 parity difference is 0.0184 points over 600
+samples. The 1% flip gate failed on 45 of 600 rows, and its cause was established
+with gate v2: teacher-forced single-step top-1 agreement between
+PyTorch and the fp32 ONNX graph was 1.0 over 38,872 positions, the int8
+artifact reached 0.994546 with every flip at a position below the fp32
+tenth-percentile margin and a confident flip rate of 0.0, and the int8
+CER was 15.4767 against the PyTorch reference of 15.4951 plus 3.5
+points. Per-input routing between the crown and the specialist remains
+a later owner decision.
 
-== Getting it
+== Obtaining the models
 
-Each fold is a 1.65 GiB int8 IMF zip (encoder, decoder and KV
-decoder graphs, opset 14), resolved from `index-v20` with a sha256
-check before anything is parsed. The poetry specialist is the same
-IMF v1 shape (1.65 GiB int8, opset 14); its entry is in `models.yaml`
-on `main` and rides the next index tag.
+Each fold is a 1.65 GiB Interscript Model Format (IMF) version 1 zip
+containing encoder, decoder and key-value (KV) decoder graphs at opset
+14, resolved from `index-v20` with a sha256 check before any content is
+parsed. The poetry specialist uses the same IMF version 1 shape, namely
+a 1.65 GiB int8 artifact at opset 14; its entry is present in
+`models.yaml` on `main` and will be carried by the next index tag.
 
 [source,typescript]
 ----
@@ -178,100 +199,112 @@ model.translate("לעולם")
 ----
 
 The joint-model quickstart on the https://interscript.org/ml[ML page]
-decodes the Hebrew and Urdu conformance vectors byte-exactly across
-the three runtimes, and the
-https://interscript.org/vocalization[vocalization page]
-carries the full family table, including the poetry specialist.
+decodes the Hebrew and Urdu conformance vectors identically at the byte
+level across the three runtimes, and the
+https://interscript.org/vocalization[vocalization page] carries the full
+family table, including the poetry specialist.
 
 == Data attribution
 
-Linguistic resources provided by the
-https://www.cle.org.pk[Center for Language Engineering (CLE)],
-https://www.kics.edu.pk[Al-Khawarizmi Institute of Computer Science (KICS)],
-University of Engineering and Technology (UET), Lahore, Pakistan — CLE Urdu Digest
-Corpus 1M (International Package), Catalogue No. CLE12T003; CLE Urdu
-WordNet (International Package), Catalogue No. CLE12L001. The released
-Urdu models derive from no CLE content; the credit is carried under the
-license's attribution schedule, as on every Urdu release since the
-agreement. The r2 assets served by index-v20 carry the same Schedule D
+The following linguistic resources were provided by the
+https://www.cle.org.pk[Center for Language Engineering (CLE)], the
+https://www.kics.edu.pk[Al-Khawarizmi Institute of Computer Science
+(KICS)] of the University of Engineering and Technology (UET), Lahore,
+Pakistan: the CLE Urdu Digest Corpus 1M (International Package),
+Catalogue No. CLE12T003, and the CLE Urdu WordNet (International
+Package), Catalogue No. CLE12L001. The released Urdu models derive from
+no CLE content, and the credit is carried under the license's
+attribution schedule, as on every Urdu release since the agreement. The
+revision-2 assets served by `index-v20` carry the same Schedule D
 attribution inside the zip.
 
-The Persian poetry specialist is trained on the vocalized Ganjoor
-poetry corpus (215,067 rows). Ganjoor's vocalized corpus is CC BY-SA
-3.0 as stated by the source; the weights carry the copyleft dependency
-note (the tashkeela lane).
+The Persian poetry specialist is trained on the vocalized Ganjoor poetry
+corpus of 215,067 rows. Ganjoor's vocalized corpus is licensed under CC
+BY-SA 3.0 as stated by the source, and the weights carry the copyleft
+dependency note recorded for the Tashkeela corpus lane.
 
-== The engine underneath
+== The engine
 
-Two engine changes landed alongside the models, both on
-https://github.com/interscript/interscript-rs[pulls #62 and #63].
-
-The Rust matcher used to interpret the rule tree per attempt. It now
-compiles each rule once into a small instruction program and runs it
-on an allocation-free backtracking VM. The full golden capture pass
-went from 57.8 s to 11.4 s of CPU (5.1×), with the compiled programs
-costing 530 MB against a 358 MB interpretive baseline — under the
-TypeScript runtime's 613 MB reference.
+Two engine changes landed alongside the models, both under
+https://github.com/interscript/interscript-rs[pulls #62 and #63]. The
+Rust matcher previously interpreted the rule tree on every attempt. It
+now compiles each rule once into a small instruction program and runs
+the program on an allocation-free backtracking virtual machine. The full
+golden capture pass went from 57.8 s to 11.4 s of CPU, a factor of 5.1,
+with the compiled programs costing 530 MB against a 358 MB interpretive
+baseline, which is below the TypeScript runtime's 613 MB reference.
 
 The same engine compiles to WebAssembly and ships inside the
-`interscript` npm package as the `interscript/engine-wasm` subpath —
-there is no separate package to install. The module runs unchanged in
-Node, Chromium and workerd; the recorded 200-row parity run gives one
-hash (`ad07c5a2…`) on all four hosts, native included. The constraint
-is memory, not speed: the linear-memory reserve runs at roughly
-150–250 bytes per byte of the largest map source parsed in the
-isolate, so a 14-map closure needs 53 MiB. At the measurement's 465
-maps the whole corpus reserved 379.9 MiB and does not fit a 128 MB
-Worker; today's corpus (481 systems) is larger still. Deploy bundles,
-not the corpus.
+`interscript` npm package as the `interscript/engine-wasm` subpath, so
+no separate package needs to be installed. The module runs unchanged in
+Node, Chromium and workerd, and the recorded 200-row parity run reports
+the same module hash (`ad07c5a262f68abc41490e016543b4ddfd60d1c77df531396e2abc87c67eef18`)
+on all four hosts, the native host included. The constraint is memory
+rather than speed: the linear-memory reserve runs at roughly 150–250
+bytes per byte of the largest map source parsed in the isolate, so a
+14-map closure needs 53 MiB. At the measurement's 465 maps the whole
+corpus reserved 379.9 MiB and does not fit inside a 128 MB Worker, and
+the corpus of 481 systems as of 2026-12-31 is larger still. Deployment
+bundles should therefore contain the required map closure rather than
+the whole corpus.
 
-Since the launch, the engine has moved from crate 0.4.2 to crate
-`interscript` 0.4.8 (2026-12-30). That crate is the wasm engine
-inside npm `interscript` 6.1.4 (the TypeScript default since 6.1.0),
-the native extension in the Ruby gem `interscript` 3.9.10 (the
-default since 3.9.0), and the PyO3 extension in the Python runtime's
-v0.3.5 GitHub release, with the wasm host as its fallback. The
-16,322-row golden capture replays byte-exact through both the native
-and wasm engines, and crate 0.4.8 adds opt-in precompiled map bundles
-(`iscrs bundle --compiled`) for cold starts.
+Since the launch, the engine has moved from crate version 0.4.2 to
+crate `interscript` 0.4.8, released on 2026-12-30. The crate is the
+WebAssembly engine inside npm `interscript` 6.1.4, where it has been the
+default in the TypeScript runtime since version 6.1.0; it is the native
+extension in the Ruby gem `interscript` 3.9.10, where it has been the
+default since version 3.9.0; and it is the PyO3 extension in the Python
+runtime's v0.3.5 GitHub Release, with the WebAssembly host as its
+fallback. The 16,322-row golden capture replays identically at the byte
+level through both the native and WebAssembly engines, and crate 0.4.8
+adds opt-in precompiled map bundles (`iscrs bundle --compiled`) for cold
+starts.
 
-== Open
+== Open items
 
 The PyPI trusted publisher is still pending registration; Python
-releases are on GitHub Releases (v0.3.5 wheels, index-v20 pinned)
-while PyPI serves the old 0.1.0. The poetry specialist is in
-`models.yaml` on `main` and rides the next index tag; index-v20 remains
-the index of record. Per-input routing between the Persian crown and
-the poetry specialist is a later owner decision.
+releases are published on GitHub Releases (v0.3.5 wheels, pinned to
+`index-v20`), while PyPI serves the old version 0.1.0. The poetry
+specialist is present in `models.yaml` on `main` and will be carried by
+the next index tag, and `index-v20` remains the index of record.
+Per-input routing between the Persian crown and the poetry specialist is
+a later owner decision.
 
-The SOTA-2027 roadmap as of 2026-12-31:
+The SOTA-2027 roadmap ranks its language campaigns from R1 to R5, and
+its state on 2026-12-31 is as follows:
 
-* Persian (R1) — shipped: the curriculum and proportion arms closed
-  negative, and the poetry-register specialist shipped beside the
-  crown.
-* Ottoman Turkish (R2) — the license-and-availability census
-  (2026-12-21) found no publicly available harakat-annotated Ottoman
-  dataset; every candidate source is an input to the owner's license
-  decision. An annotation guideline and a 378-skeleton seed kit are
-  staged; annotation awaits an owner budget.
-* Jawi / Malay (R3) — the mining probe (2026-12-21) found NO VERIFIED
-  SOURCE; nothing is staged.
-* Pashto (R4) — the eval-slice design (2026-12-21) and a 500-skeleton
-  seed kit are staged; owner approval of the design and annotator
-  budget is next.
-* Sindhi / Punjabi Shahmukhi (R5) — parked, blocked on gold.
+* For Persian (R1), the campaign has shipped, because the curriculum
+  and proportion arms closed as negative results and the
+  poetry-register specialist shipped beside the crown.
+* For Ottoman Turkish (R2), the license-and-availability census of
+  2026-12-21 found no publicly available harakat-annotated Ottoman
+  dataset, and the owner has approved the license decisions and the
+  annotation budget; an annotation guideline, annotation packet tooling
+  and a 378-skeleton seed kit are staged, and the human-vocalized gold
+  evaluation slice is the next step.
+* For Jawi and Malay (R3), the mining probes of 2026-12-21 and
+  2026-12-31 found no verified source, and nothing is staged.
+* For Pashto (R4), the evaluation-slice design of 2026-12-21 and a
+  500-skeleton seed kit are staged, and the owner has approved the
+  design and the annotation budget; the human-vocalized gold evaluation
+  slice is the next step.
+* For Sindhi and Punjabi Shahmukhi (R5), the campaign is parked because
+  no gold data has been identified.
 
-The Thai lexicon lane closed negative on 2026-12-31: both
-pre-registered ByT5 arms missed the gate (PER < 19.29% on the clean
-v1 split). The ByT5-base capacity arm reached 19.34% and the ByT5-small
-8-epoch schedule arm 20.47%. No release; `tha-phonemic-1.0` (19.29%)
-remains the shipped lexicon-lane reference. The December literature
-sweep recorded four zero-GPU feasibility studies (lexicon-constrained
-decoding, automaton-constrained decode, byteified base, int4/q4 CPU
-tier); all four closed without a release or runtime change.
+The Thai lexicon lane closed as a negative result on 2026-12-31,
+because both pre-registered ByT5 arms missed the gate of phoneme error
+rate (PER) below 19.29% on the clean v1 split; the ByT5-base capacity
+arm reached 19.34% and the 8-epoch ByT5-small schedule arm reached
+20.47%. No model was released, and `tha-phonemic-1.0` at 19.29% remains
+the shipped lexicon-lane reference. The December literature sweep
+recorded four zero-GPU feasibility studies, covering lexicon-constrained
+decoding, automaton-constrained decoding, a byteified base model and a
+4-bit integer (int4) or q4 CPU tier, and all four closed without a
+release or a runtime change.
 
-Releases:
+The four release pages are
 https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0[multi-vocalized-base-1.0],
 https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0[fas-vocalized-base-1.0],
-https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-poetry-1.0[fas-vocalized-poetry-1.0],
+https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-poetry-1.0[fas-vocalized-poetry-1.0]
+and
 https://github.com/interscript/interscript-models/releases/tag/index-v20[index-v20].
