@@ -1,27 +1,39 @@
 = SOTA-2027: one model for two scripts, both champions beaten, and the engine underneath
 Ronald Tse
-v1.0, 2026-12-02
+v1.1, 2026-12-31
 :doctype: book
 :docinfo:
 
 == What shipped
 
-Three vocalization models, a new model index, and a core-engine
-release landed this week. This post records what they are, what
-they measure, and what is still open.
+The launch window (2026-11-27 to 2026-12-02) shipped three vocalization
+models, index-v19, and a core-engine release. Since then a fourth
+model, the Persian poetry-register specialist, has shipped; the index
+has moved to index-v20; and the engine has moved to crate 0.4.8. This
+post records what they are, what they measure, and what is still open,
+as of 2026-12-31.
 
 * `multi-vocalized-base-1.0` — a single ByT5-base checkpoint that
   vocalizes Hebrew and Urdu, selected by a language prefix. Released
   as two folds: the Hebrew fold under the base id, the Urdu fold
-  under `multi-vocalized-base-1.0-ur`.
+  under `multi-vocalized-base-1.0-ur`. The index-v20 entries serve the
+  r2 assets, whose zips carry the Schedule D attribution.
 * `fas-vocalized-base-1.0` — the Persian crown, re-baselined on a
   clean instrument.
-* `index-v19` — the model index both folds resolve from, live in
-  the npm package (`interscript` 6.0.4) and the Ruby gem
-  (`interscript` 3.8.4). The Python runtime carries the same pin on
-  `main`; its PyPI release is pending.
+* `fas-vocalized-poetry-1.0` — the Persian poetry-register
+  specialist, released 2026-12-22 beside the crown. Its entry is in
+  `models.yaml` on `main` and rides the next index tag.
+* `index-v20` — the model index of record since 2026-12-03 (42 models,
+  74 resolvable keys), superseding the launch index `index-v19`; both
+  multi-vocalized folds resolve from it. It is live in npm
+  `interscript` 6.1.4, the Ruby gem `interscript` 3.9.10, and the Rust
+  crate `interscript` 0.4.8. The Python runtime pins index-v20 on
+  `main` and in its v0.3.5 GitHub Release wheels; PyPI still serves
+  0.1.0 while the trusted publisher is pending.
 * The Rust matcher rebuilt as a compiled-rule engine, and the same
   engine shipped as WebAssembly with byte parity across four hosts.
+  It is now the default engine in the TypeScript runtime and runs
+  natively in Ruby and Python.
 
 == The joint model
 
@@ -93,6 +105,18 @@ the gate was rather than leaving a 2.96-point delta to be read
 against the default. The Urdu fold passed the original gate
 unchanged (0.0348 points on 600 samples).
 
+The first-divergence experiment left open at the launch was completed
+on 2026-12-03. With the export gate's own reference decoder on CPU,
+the torch reference scores row-mean CER 0.0385 on the 45-row
+stratified slice (93 windows) and the shipped fp32 graph decodes to
+0.0657 under the job's onnxruntime 1.32.0; free-running greedy, 87 of
+93 windows are token-identical between torch and the shipped fp32
+ONNX. The 6 that diverge never diverge early — the first differing
+token is at step 91 at the earliest (median 132, max 208), none at
+steps 0–1. The residual is accumulated fp32 kernel drift late in long
+window generation, not an export defect — the mechanism gate v2 was
+designed around.
+
 == Persian
 
 The crown stays; the curriculum arm closed negative. The clean
@@ -104,11 +128,29 @@ cutting the documents share from 0.330 to 0.150 bought 0.054 points
 of documents at 1.64 points of poetry. No further curriculum runs
 without an owner ruling.
 
+On 2026-12-22 the register work shipped as a specialist beside the
+crown rather than a curriculum replacement: `fas-vocalized-poetry-1.0`,
+initialized from the crown lineage and trained on the vocalized
+Ganjoor poetry corpus (215,067 rows). On the pinned Ganjoor
+poetry eval (3,497 verses, row-mean raw CER) it measures 14.8401%
+against a pre-registered gate of 15.1375% (crown baseline 33.67%);
+the crown stays the general model, and the specialist's clean-documents
+figure (19.9303% on 7,621 rows) is informational. int8 parity is
+0.0184 points over 600 samples. The 1% flip gate failed (45/600
+rows) and was root-caused with gate v2: teacher-forced single-step
+top-1 agreement torch vs fp32 ONNX 1.0 over 38,872 positions, int8
+0.994546 with every flip at a position below the fp32 p10 margin
+(confident flip rate 0.0), and int8 CER 15.4767 against the torch
+reference 15.4951 plus 3.5 points. Per-input routing between crown and
+specialist is a later owner decision.
+
 == Getting it
 
 Each fold is a 1.65 GiB int8 IMF zip (encoder, decoder and KV
-decoder graphs, opset 14), resolved from `index-v19` with a sha256
-check before anything is parsed.
+decoder graphs, opset 14), resolved from `index-v20` with a sha256
+check before anything is parsed. The poetry specialist is the same
+IMF v1 shape (1.65 GiB int8, opset 14); its entry is in `models.yaml`
+on `main` and rides the next index tag.
 
 [source,typescript]
 ----
@@ -124,7 +166,7 @@ await ur.translate("فاسد العقیدہ")
 [source,ruby]
 ----
 require "interscript/ml"
-model = Interscript::ML::Model.load("multi-vocalized-base-1.0")
+model = Interscript::ML::Translator.new(model_file: "multi-vocalized-base-1.0")
 model.translate("לעולם")
 ----
 
@@ -135,10 +177,11 @@ model = Model.load("multi-vocalized-base-1.0")
 model.translate("לעולם")
 ----
 
-The quickstart on the https://interscript.github.io/ml/[ML page]
-decodes all four vectors byte-exactly, and the
-https://interscript.github.io/vocalization/[vocalization page]
-carries the full family table.
+The joint-model quickstart on the https://interscript.org/ml[ML page]
+decodes the Hebrew and Urdu conformance vectors byte-exactly across
+the three runtimes, and the
+https://interscript.org/vocalization[vocalization page]
+carries the full family table, including the poetry specialist.
 
 == Data attribution
 
@@ -150,7 +193,13 @@ Corpus 1M (International Package), Catalogue No. CLE12T003; CLE Urdu
 WordNet (International Package), Catalogue No. CLE12L001. The released
 Urdu models derive from no CLE content; the credit is carried under the
 license's attribution schedule, as on every Urdu release since the
-agreement.
+agreement. The r2 assets served by index-v20 carry the same Schedule D
+attribution inside the zip.
+
+The Persian poetry specialist is trained on the vocalized Ganjoor
+poetry corpus (215,067 rows). Ganjoor's vocalized corpus is CC BY-SA
+3.0 as stated by the source; the weights carry the copyleft dependency
+note (the tashkeela lane).
 
 == The engine underneath
 
@@ -164,24 +213,65 @@ went from 57.8 s to 11.4 s of CPU (5.1×), with the compiled programs
 costing 530 MB against a 358 MB interpretive baseline — under the
 TypeScript runtime's 613 MB reference.
 
-The same engine now compiles to WebAssembly as
-`@interscript/engine-wasm`. The module is one artifact with one hash
-(`ad07c5a2…`), byte-identical running natively, under Node, in
-Chromium and in workerd. The constraint is memory, not speed: a
-compiled map costs roughly 150–250 bytes per byte of map source, so
-a 14-map closure needs 53 MiB while the whole corpus would reserve
-380 MiB and does not fit a 128 MB Worker. Deploy bundles, not the
-corpus.
+The same engine compiles to WebAssembly and ships inside the
+`interscript` npm package as the `interscript/engine-wasm` subpath —
+there is no separate package to install. The module runs unchanged in
+Node, Chromium and workerd; the recorded 200-row parity run gives one
+hash (`ad07c5a2…`) on all four hosts, native included. The constraint
+is memory, not speed: the linear-memory reserve runs at roughly
+150–250 bytes per byte of the largest map source parsed in the
+isolate, so a 14-map closure needs 53 MiB. At the measurement's 465
+maps the whole corpus reserved 379.9 MiB and does not fit a 128 MB
+Worker; today's corpus (481 systems) is larger still. Deploy bundles,
+not the corpus.
+
+Since the launch, the engine has moved from crate 0.4.2 to crate
+`interscript` 0.4.8 (2026-12-30). That crate is the wasm engine
+inside npm `interscript` 6.1.4 (the TypeScript default since 6.1.0),
+the native extension in the Ruby gem `interscript` 3.9.10 (the
+default since 3.9.0), and the PyO3 extension in the Python runtime's
+v0.3.5 GitHub release, with the wasm host as its fallback. The
+16,322-row golden capture replays byte-exact through both the native
+and wasm engines, and crate 0.4.8 adds opt-in precompiled map bundles
+(`iscrs bundle --compiled`) for cold starts.
 
 == Open
 
-The per-step characterization of the Hebrew export drift (where in a
-window the first divergence happens) is an unfinished experiment;
-the gate above does not depend on it. The Python pin is on `main`
-only until the PyPI release. The wasm package is in the repository,
-not yet on npm.
+The PyPI trusted publisher is still pending registration; Python
+releases are on GitHub Releases (v0.3.5 wheels, index-v20 pinned)
+while PyPI serves the old 0.1.0. The poetry specialist is in
+`models.yaml` on `main` and rides the next index tag; index-v20 remains
+the index of record. Per-input routing between the Persian crown and
+the poetry specialist is a later owner decision.
+
+The SOTA-2027 roadmap as of 2026-12-31:
+
+* Persian (R1) — shipped: the curriculum and proportion arms closed
+  negative, and the poetry-register specialist shipped beside the
+  crown.
+* Ottoman Turkish (R2) — the license-and-availability census
+  (2026-12-21) found no publicly available harakat-annotated Ottoman
+  dataset; every candidate source is an input to the owner's license
+  decision. An annotation guideline and a 378-skeleton seed kit are
+  staged; annotation awaits an owner budget.
+* Jawi / Malay (R3) — the mining probe (2026-12-21) found NO VERIFIED
+  SOURCE; nothing is staged.
+* Pashto (R4) — the eval-slice design (2026-12-21) and a 500-skeleton
+  seed kit are staged; owner approval of the design and annotator
+  budget is next.
+* Sindhi / Punjabi Shahmukhi (R5) — parked, blocked on gold.
+
+The Thai lexicon lane closed negative on 2026-12-31: both
+pre-registered ByT5 arms missed the gate (PER < 19.29% on the clean
+v1 split). The ByT5-base capacity arm reached 19.34% and the ByT5-small
+8-epoch schedule arm 20.47%. No release; `tha-phonemic-1.0` (19.29%)
+remains the shipped lexicon-lane reference. The December literature
+sweep recorded four zero-GPU feasibility studies (lexicon-constrained
+decoding, automaton-constrained decode, byteified base, int4/q4 CPU
+tier); all four closed without a release or runtime change.
 
 Releases:
 https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0[multi-vocalized-base-1.0],
 https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0[fas-vocalized-base-1.0],
-https://github.com/interscript/interscript-models/releases/tag/index-v19[index-v19].
+https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-poetry-1.0[fas-vocalized-poetry-1.0],
+https://github.com/interscript/interscript-models/releases/tag/index-v20[index-v20].
