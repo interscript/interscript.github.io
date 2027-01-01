@@ -79,10 +79,9 @@ recorded in the coverage ledger.
 
 == What is not covered yet
 
-The open queue is tracked as work orders in
-https://github.com/interscript/interscript-models/tree/main/TODO.sota[the
-models repository's campaign ledger]. The remaining systems, by
-source:
+The open queue is tracked as work orders in the
+https://github.com/interscript/interscript-models[interscript-models repository].
+The remaining systems, by source:
 
 * *ISO* — ISO 9 non-Russian Cyrillic coverage check, ISO 7089/7098
   Chinese pinyin, and the remaining ISO 15919 Indic scripts. The source
@@ -114,5 +113,5 @@ as owner-held and the line waits.
 * Registry source: https://github.com/interscript/maps[maps repo]
 * Coverage ledger:
   https://github.com/interscript/maps/tree/main/docs/coverage[maps/docs/coverage]
-* Campaign ledger (what is open, what shipped, what is blocked):
-  https://github.com/interscript/interscript-models/tree/main/TODO.sota[interscript-models/TODO.sota]
+* Models repository — the campaign ledger (what is open, what shipped, what is blocked):
+  https://github.com/interscript/interscript-models[interscript-models]
