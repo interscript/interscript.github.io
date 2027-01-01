@@ -4,8 +4,9 @@ import Base from "../layouts/Base.astro"
 // Facts verified 2026-12-22 against the primary sources, not memory:
 // - releases heb-vocalized-plane-3.0 + urd-vocalized-2.0 + urd-vocalized-2.1
 //   + fas-vocalized-poetry-1.0 (github.com/interscript/interscript-models)
-// - index-v21 models-index.yaml (release asset + sha256 sidecar) — the index of
-//   record: 43 models, 75 resolvable keys (the extra 32 are alias_for renames);
+// - index-v22 models-index.yaml (release asset + sha256 sidecar; supersedes
+//   index-v21 with 13 corrected archive URLs) — the index of record: 43 models,
+//   75 resolvable keys (the extra 32 are alias_for renames);
 //   fas-vocalized-poetry-1.0 resolves from the published index
 // - models#488 (2027 Persian poetry vocalization campaign, owner-approved)
 // - urdu-dev#17 + urdu-dev#23-#26 (Clause 16(e) calibrated matched-split instrument)
@@ -32,7 +33,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/multi-vocalized-base-1.0",
     hf: "https://huggingface.co/Interscript/multi-vocalized-base-1.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v22",
   },
   {
     id: "fas-vocalized-base-1.0",
@@ -47,7 +48,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-base-1.0",
     hf: "https://huggingface.co/Interscript/fas-vocalized-base-1.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v22",
   },
   {
     id: "fas-vocalized-poetry-1.0",
@@ -62,7 +63,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/fas-vocalized-poetry-1.0",
     hf: "https://huggingface.co/Interscript/fas-vocalized-poetry-1.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v22",
   },
   {
     id: "heb-vocalized-plane-3.0",
@@ -77,7 +78,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/heb-vocalized-plane-3.0",
     hf: "https://huggingface.co/Interscript/heb-vocalized-plane-3.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v22",
   },
   {
     id: "urd-vocalized-2.1",
@@ -92,7 +93,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.1",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.1",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v22",
   },
   {
     id: "urd-vocalized-2.0",
@@ -107,7 +108,7 @@ const models = [
       "https://github.com/interscript/interscript-models/releases/tag/urd-vocalized-2.0",
     hf: "https://huggingface.co/Interscript/urd-vocalized-2.0",
     index:
-      "https://github.com/interscript/interscript-models/releases/tag/index-v21",
+      "https://github.com/interscript/interscript-models/releases/tag/index-v22",
   },
 ]
 ---
@@ -145,9 +146,9 @@ const models = [
         <p class="eyebrow">The released models</p>
         <h2>Three languages shipped, six gated models.</h2>
         <p class="section-deck">
-          All ids resolve against the models.yaml index — index-v21 is the published index of
+          All ids resolve against the models.yaml index — index-v22 is the published index of
           record (43 models, 75 resolvable keys, including the poetry specialist and the rename
-          aliases) — are mirrored on{" "}
+          aliases; supersedes index-v21 with 13 corrected archive URLs) — are mirrored on{" "}
           <a href="https://huggingface.co/Interscript">the Hugging Face Interscript org</a>, and
           carry BSD-3-Clause code and weights. Numbers below are quoted from the release records
           and the index — decode protocol included.
