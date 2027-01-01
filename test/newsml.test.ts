@@ -6,13 +6,8 @@ import { join, resolve } from "node:path"
 import { load as yamlLoad } from "js-yaml"
 import * as asciidoctor from "@asciidoctor/core"
 import { marked } from "marked"
-import {
-  emitNewsml,
-  loadMarkdownPosts,
-  parseNewsItem,
-  parseNewsMessage,
-  validateOutput,
-} from "newsmlg2"
+import { emitNewsml, parseNewsItem, parseNewsMessage, validateOutput } from "newsmlg2"
+import { loadSpokePosts } from "../scripts/lib/newsml-posts.mjs"
 
 const ROOT = process.cwd()
 const OUT_DIR = resolve(ROOT, "dist/news-data")
@@ -32,7 +27,11 @@ describe("NewsML-G2 spoke feed", () => {
       contentDir: string
       base: string
     }
-    const posts = loadMarkdownPosts({ contentDir: resolve(ROOT, cfg.contentDir) })
+    const posts = loadSpokePosts({
+      contentDir: resolve(ROOT, cfg.contentDir),
+      base: cfg.base,
+      postsPath: "blog",
+    })
     expect(posts.length).toBeGreaterThan(0)
 
     const xml = readFileSync(join(OUT_DIR, "newsml.xml"), "utf8")
@@ -54,10 +53,13 @@ describe("NewsML-G2 spoke feed", () => {
       const expectedCanonical = `https://interscript.org/blog/${slugWithDate}/`
       const indexItem = msg.items.find((i) => i.itemMeta?.canonical === expectedCanonical)
       expect(indexItem).toBeDefined()
+      expect(post.description).toBeTruthy()
+      expect(indexItem?.contentMeta?.description).toBe(post.description)
 
       const articleXml = readFileSync(join(OUT_DIR, "articles", slugWithDate, "newsml.xml"), "utf8")
       const fullItem = parseNewsItem(articleXml)
       expect(fullItem.itemMeta?.canonical).toBe(expectedCanonical)
+      expect(fullItem.contentMeta?.description).toBe(post.description)
 
       expect(existsSync(join(CLIENT_DIR, "blog", slugWithDate, "index.html"))).toBe(true)
       expect(
@@ -74,10 +76,11 @@ describe("NewsML-G2 spoke feed", () => {
       guidPrefix?: string
       contentDir: string
     }
-    const posts = loadMarkdownPosts({ contentDir: resolve(ROOT, cfg.contentDir) }).map((post) => ({
-      ...post,
-      canonical: `${cfg.base}/blog/${post.date}-${post.slug}/`,
-    }))
+    const posts = loadSpokePosts({
+      contentDir: resolve(ROOT, cfg.contentDir),
+      base: cfg.base,
+      postsPath: "blog",
+    })
     const renderedAdoc = new Map(
       await Promise.all(
         posts

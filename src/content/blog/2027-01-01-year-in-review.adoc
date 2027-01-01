@@ -3,6 +3,7 @@ Ronald Tse
 v1.0, 2027-01-01
 :doctype: book
 :docinfo:
+:description: The team reviews the 2026 record and sets out the 2027 programme: language lines, external certification and the engine work ahead.
 
 As 2026 closes and 2027 begins, the Interscript team thanks everyone who
 used the maps, the runtimes and the neural models, reported a rule that did

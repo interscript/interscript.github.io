@@ -3,6 +3,7 @@ Ronald Tse
 v1.0, 2026-09-05
 :doctype: book
 :docinfo:
+:description: Vocalization models for Hebrew, Urdu and Persian now run locally in Ruby, Python and TypeScript, each released against a pre-registered error gate.
 
 Vocalization is writing back in what a keyboard, a printing tradition or a
 scribe left out: the nikud of unpointed Hebrew, the marks of bare Urdu, the

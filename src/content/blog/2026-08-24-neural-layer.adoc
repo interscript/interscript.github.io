@@ -3,6 +3,7 @@ Ronald Tse
 v1.0, 2026-08-24
 :doctype: book
 :docinfo:
+:description: Learned vocalization, phoneme conversion and transliteration models for Arabic, Hebrew, Urdu, Persian, Thai and Khmer now ship in the same package as the maps.
 
 Interscript's 457 authority-backed maps cover every romanization system a
 committee has published. Some conversions have no committee: restoring the
