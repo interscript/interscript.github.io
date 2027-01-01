@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro"
 import { renderAsciiDocDir } from "../../content/loaders/asciidoc"
+import { blogPostingJsonLd, breadcrumbListJsonLd } from "../../lib/jsonld"
 
 export function getStaticPaths() {
   return renderAsciiDocDir("src/content/blog").map((p) => ({
@@ -17,9 +18,29 @@ if (!post) {
 }
 
 const { data, body } = post
+const description = data.description ?? data.summary
+const siteRoot = new URL("/", Astro.site)
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+
+const jsonLd = [
+  blogPostingJsonLd({
+    title: data.title,
+    description,
+    author: data.author,
+    date: data.date,
+    url: canonical,
+    siteUrl: siteRoot.href,
+    imageUrl: new URL("/og-card.png", Astro.site).href,
+  }),
+  breadcrumbListJsonLd([
+    { name: "Home", url: siteRoot.href },
+    { name: "Blog", url: new URL("/blog/", Astro.site).href },
+    { name: data.title, url: canonical },
+  ]),
+]
 ---
 
-<Base title={`${data.title} — Interscript Blog`} description={data.summary}>
+<Base title={`${data.title} — Interscript Blog`} description={description} jsonLd={jsonLd}>
   <article class="post container container-narrow">
     <header>
       <a href="/blog" class="back">← All posts</a>

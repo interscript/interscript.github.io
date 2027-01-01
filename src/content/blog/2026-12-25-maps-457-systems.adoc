@@ -3,6 +3,7 @@ Ronald Tse
 v1.0, 2026-12-25
 :doctype: book
 :docinfo:
+:description: The catalogue adds 23 map ids for standards revised in 2026, including ISO 9:2026 and the ISO 15919:2026 Indic series.
 
 Interscript now ships 457 transliteration systems from 37 authorities —
 BGN/PCGN, ISO, ALA-LC, ODNI, UN, DIN, ICAO, UNGEGN and more — in one map

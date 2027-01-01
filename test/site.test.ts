@@ -320,6 +320,53 @@ describe("blog", () => {
     const stub = readHtml("blog/2026-09-05-frontier-closed/index.html")
     expect(stub).toContain("/blog/2026-09-05-vocalization-suite")
   })
+
+  it("gives every post a meta description, a BlogPosting and a breadcrumb trail", () => {
+    const slugs = [
+      "2026-08-24-neural-layer",
+      "2026-09-05-vocalization-suite",
+      "2026-12-21-one-engine-four-runtimes",
+      "2026-12-25-maps-457-systems",
+      "2026-12-25-tools-and-api",
+      "2027-01-01-year-in-review",
+    ]
+    for (const slug of slugs) {
+      const html = readHtml(`blog/${slug}/index.html`)
+      const meta = html.match(/<meta name="description" content="([^"]+)"/)
+      expect(meta?.[1], slug).toBeTruthy()
+      expect(meta?.[1], slug).not.toContain("…")
+
+      const blocks = [
+        ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+      ].map((m) => JSON.parse(m[1]!))
+
+      const posting = blocks.find((b) => b["@type"] === "BlogPosting")
+      expect(posting, slug).toBeDefined()
+      expect(posting.headline, slug).toBeTruthy()
+      expect(posting.datePublished, slug).toMatch(
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/,
+      )
+      expect(posting.author, slug).toMatchObject({ "@type": "Person", name: "Ronald Tse" })
+      expect(posting.author.url, slug).toMatch(/^https:\/\//)
+      expect(posting.publisher, slug).toMatchObject({
+        "@type": "Organization",
+        name: "Interscript",
+      })
+      expect(posting.publisher.logo.url, slug).toMatch(/^https:\/\//)
+      expect(posting.image.url, slug).toMatch(/^https:\/\//)
+      expect(posting.mainEntityOfPage, slug).toEqual({
+        "@type": "WebPage",
+        "@id": `https://www.interscript.org/blog/${slug}/`,
+      })
+
+      const breadcrumbs = blocks.find((b) => b["@type"] === "BreadcrumbList")
+      expect(breadcrumbs, slug).toBeDefined()
+      expect(
+        breadcrumbs.itemListElement.map((entry: { name: string }) => entry.name),
+        slug,
+      ).toEqual(["Home", "Blog", posting.headline])
+    }
+  })
 })
 
 describe("docs", () => {

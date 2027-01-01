@@ -3,6 +3,7 @@ Ronald Tse
 v1.0, 2026-12-25
 :doctype: book
 :docinfo:
+:description: Transliteration now runs in the browser in a Web Worker, and an open REST API answers transliteration and neural-model calls with no account or key.
 
 interscript.org is no longer only a catalogue. The whole engine runs in the
 browser, document-specific tools handle MARC fields and subtitle files,

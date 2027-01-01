@@ -3,18 +3,13 @@ import { cpSync, existsSync, readFileSync } from "node:fs"
 import * as asciidoctor from "@asciidoctor/core"
 import { load as yamlLoad } from "js-yaml"
 import { marked } from "marked"
-import { emitNewsml, loadMarkdownPosts, validateOutput } from "newsmlg2"
+import { emitNewsml, validateOutput } from "newsmlg2"
+import { loadSpokePosts } from "./lib/newsml-posts.mjs"
 
 const cfg = yamlLoad(readFileSync("spoke.yaml", "utf8"))
-// The canonical must be the page's final URL. Astro builds directory pages
-// (`/blog/<date>-<slug>/`), and newsmlg2's derived canonical has no trailing
-// slash, so the host 301s it — set it explicitly.
 const base = cfg.base.replace(/\/$/, "")
 const postsPath = cfg.postsPath ?? "blog"
-const posts = loadMarkdownPosts({ contentDir: cfg.contentDir }).map((post) => ({
-  ...post,
-  canonical: `${base}/${postsPath}/${post.date}-${post.slug}/`,
-}))
+const posts = loadSpokePosts({ contentDir: cfg.contentDir, base, postsPath })
 const renderedAdoc = new Map(
   await Promise.all(
     posts

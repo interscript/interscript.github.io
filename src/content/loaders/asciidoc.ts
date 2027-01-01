@@ -2,8 +2,8 @@
  * Astro content loader for AsciiDoc files.
  *
  * Reads .adoc files from a directory, parses frontmatter (title, author,
- * date) from the AsciiDoc header manually, and converts the body to HTML
- * via @asciidoctor/core. The Astro page renders the HTML directly.
+ * date, description) from the AsciiDoc header manually, and converts the body
+ * to HTML via @asciidoctor/core. The Astro page renders the HTML directly.
  *
  * Pure function; no global state. Adding new content types doesn't
  * modify the renderer (OCP).
@@ -19,6 +19,7 @@ export interface AsciiDocEntry {
     title: string
     author: string
     date: string
+    description?: string
     summary?: string
   }
   body: string
@@ -29,6 +30,7 @@ interface ParsedHeader {
   title: string
   author: string
   date: string
+  description?: string
   body: string
 }
 
@@ -37,6 +39,7 @@ function parseAsciiDocHeader(raw: string): ParsedHeader {
   let title = ""
   let author = ""
   let date = ""
+  let description: string | undefined
 
   // First non-empty `= ` line is the title
   const titleLine = lines.find((l) => l.startsWith("= "))
@@ -47,11 +50,17 @@ function parseAsciiDocHeader(raw: string): ParsedHeader {
   // Subsequent non-attribute lines, before the first attribute (`:`):
   // - Line 2 (if present) is author(s)
   // - `v1.0, YYYY-MM-DD` line gives date
+  // Attribute entries in the header carry the optional `:description:` excerpt.
   const bodyStartIdx = lines.findIndex((l, i) => i > 0 && l.trim() === "")
   const headerLines = lines.slice(1, bodyStartIdx < 0 ? lines.length : bodyStartIdx)
   for (const l of headerLines) {
     const trimmed = l.trim()
-    if (!trimmed || trimmed.startsWith(":")) continue
+    if (!trimmed) continue
+    if (trimmed.startsWith(":")) {
+      const descriptionMatch = trimmed.match(/^:description:\s*(.+)$/)
+      if (descriptionMatch) description = descriptionMatch[1]!.trim()
+      continue
+    }
     const versionMatch = trimmed.match(/^v[\d.]+,\s*([\d-]+)/)
     if (versionMatch) {
       date = versionMatch[1]!
@@ -60,7 +69,7 @@ function parseAsciiDocHeader(raw: string): ParsedHeader {
     if (!author) author = trimmed
   }
 
-  return { title, author, date, body: raw }
+  return { title, author, date, description, body: raw }
 }
 
 /**
@@ -80,6 +89,7 @@ export function renderAsciiDocFile(path: string): AsciiDocEntry {
       title: header.title || id,
       author: header.author,
       date: header.date,
+      description: header.description,
       summary: extractSummary(raw),
     },
     body,

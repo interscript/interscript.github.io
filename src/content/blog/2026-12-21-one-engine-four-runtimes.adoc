@@ -3,6 +3,7 @@ Ronald Tse
 v1.0, 2026-12-21
 :doctype: book
 :docinfo:
+:description: Ruby, Python, TypeScript and Rust now execute one transliteration engine, so the same input returns the same bytes in all four.
 
 Every Interscript runtime now executes the same transliteration engine. The
 `interscript` Rust crate is linked natively in Ruby (magnus) and Python
@@ -50,10 +51,10 @@ code bases and choosing. With one kernel the question disappears. The
 runtimes execute the same compiled rules, so a difference between them is a
 build failure rather than a judgement call.
 
-What a user gets from that is narrower than "faster" and more useful: the
+What you get from that is narrower than "faster" and more useful: the
 same input yields the same bytes in a Ruby rake task, a Python data pipeline,
 a browser widget and a Rust CLI. A conformance suite written against one
-runtime is evidence about all four, a bug reported against one is a bug in
+runtime is evidence about all four, a bug you report against one is a bug in
 one place, and the documentation stops needing a per-runtime footnote for
 every edge case. The measured version of that claim is public — the
 https://interscript.org/status[/status dashboard] runs every map's test
@@ -129,7 +130,7 @@ let out = rt.transliterate("bgnpcgn-ukr-Cyrl-Latn-2019", "Антон")?;
 
 A map the Ruby native engine cannot load natively is handed to
 `Interscript::Interpreter` automatically — legacy `.imp` maps, ML funcalls,
-reversed map names, enumerating alternatives — so nothing that worked before
+reversed map names, enumerating alternatives — so nothing you already rely on
 stops working.
 
 == Performance

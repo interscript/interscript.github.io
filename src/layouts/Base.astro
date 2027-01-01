@@ -12,16 +12,22 @@ import {
   runtimeNote,
   type NavItem,
 } from "../data/navigation"
+import { serializeJsonLd, type JsonLdDocument } from "../lib/jsonld"
 
 interface Props {
   title?: string
   description?: string
+  /** schema.org JSON-LD documents rendered as `application/ld+json` scripts. */
+  jsonLd?: JsonLdDocument | JsonLdDocument[]
 }
 
 const {
   title = "Interscript — Interoperable Script Conversion",
   description = "Authority-backed transliteration systems for Ruby, Rust, Python, and TypeScript. One map format, many runtimes.",
+  jsonLd,
 } = Astro.props
+
+const jsonLdDocuments = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 
 const isExternal = (href: string) => /^https?:\/\//.test(href)
 
@@ -70,6 +76,9 @@ const slug = (label: string) => label.toLowerCase().replace(/\s+/g, "-")
     <meta property="og:image:alt" content="Interscript — interoperable script conversion systems" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
+    {jsonLdDocuments.map((doc) => (
+      <script is:inline type="application/ld+json" set:html={serializeJsonLd(doc)}></script>
+    ))}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
