@@ -525,29 +525,28 @@ await model.translate("فاسد العقیدہ")
         machine-checked byte-exactly by the runtimes' conformance harnesses.
       </p>
       <p class="env-note">
-        Version note: <code>index-v21</code> is the index of record (43 models, 75 resolvable
-        keys, including <code>fas-vocalized-poetry-1.0</code>), and all four runtimes pin it by
-        default — interscript-rs<a
-          href="https://github.com/interscript/interscript-rs/pull/105"
-          >#105</a
+        Version note: <code>index-v22</code> is the published index of record (43 models, 75
+        resolvable keys, including <code>fas-vocalized-poetry-1.0</code>; it supersedes
+        <code>index-v21</code> with 13 corrected archive URLs and the <code>tha-phonemic-1.0</code>
+        layer metadata). All four runtimes re-pinned to index-v22 on main — interscript-rs<a
+          href="https://github.com/interscript/interscript-rs/pull/107"
+          >#107</a
         >, interscript-ts<a
-          href="https://github.com/interscript/interscript-ts/pull/196"
-          >#196</a
+          href="https://github.com/interscript/interscript-ts/pull/204"
+          >#204</a
         >, interscript-ruby<a
-          href="https://github.com/interscript/interscript-ruby/pull/930"
-          >#930</a
+          href="https://github.com/interscript/interscript-ruby/pull/934"
+          >#934</a
         >, interscript-py<a
-          href="https://github.com/interscript/interscript-py/pull/99"
-          >#99</a
-        >. The pin is live in the published npm package (<code>interscript</code> 6.1.5), the Ruby
-        gem (<code>interscript</code> 3.9.11), the Rust crate (<code>interscript</code> 0.4.9) and
-        the Python runtime's v0.3.6 GitHub Release wheels: the npm and Ruby packages resolve{" "}
-        <code>multi-vocalized-base-1.0</code> and its <code>-ur</code> fold, and the poetry
-        specialist, from index-v21 out of the box. PyPI's latest release (0.1.0) predates the pin,
-        so Python users install the v0.3.6 release or point <code>INTERSCRIPT_ML_INDEX</code> at
-        the index-v21 <code>models-index.yaml</code> URL; the TypeScript, Ruby and Python
-        runtimes read the variable at call time. The Rust runtime serves the map layer; neural inference ships in the TypeScript,
-        Ruby, and Python runtimes.
+          href="https://github.com/interscript/interscript-py/pull/103"
+          >#103</a
+        > — and ship in the next release of each runtime. The currently published packages (<code>interscript</code> 6.1.5 npm, the Ruby gem 3.9.11, the Rust crate 0.4.9 and the Python
+        v0.3.6 GitHub Release wheels) still default to <code>index-v21</code>; both indices
+        resolve the same keys, and <code>INTERSCRIPT_ML_INDEX</code> can point at the
+        <code>models-index.yaml</code> URL of either release. PyPI's latest release (0.1.0)
+        predates the pin, so Python users install the v0.3.6 release or set the variable; the
+        TypeScript, Ruby and Python runtimes read it at call time. The Rust runtime serves the map
+        layer; neural inference ships in the TypeScript, Ruby, and Python runtimes.
       </p>
     </div>
   </section>
