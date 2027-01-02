@@ -38,6 +38,26 @@
       {
         "name": "per",
         "value": 19.29
+      },
+      {
+        "name": "per_disjoint",
+        "value": 22.22
+      },
+      {
+        "name": "tone_accuracy",
+        "value": 0.9769
+      },
+      {
+        "name": "tone_accuracy_gold_toned",
+        "value": 0.9379
+      },
+      {
+        "name": "computed_tone_rule_agreement",
+        "value": 0.9595
+      },
+      {
+        "name": "toneless_ipa_per",
+        "value": 0.1961
       }
     ],
     "license": "BSD-3-Clause",
@@ -115,6 +135,10 @@
       {
         "name": "cer",
         "value": 3.74
+      },
+      {
+        "name": "cer_disjoint",
+        "value": 3.6872
       }
     ],
     "license": "BSD-3-Clause",
@@ -138,6 +162,10 @@
       {
         "name": "cer",
         "value": 3.641
+      },
+      {
+        "name": "cer_disjoint",
+        "value": 3.5409
       }
     ],
     "license": "BSD-3-Clause",
@@ -161,6 +189,10 @@
       {
         "name": "cer",
         "value": 3.632
+      },
+      {
+        "name": "cer_disjoint",
+        "value": 3.5154
       }
     ],
     "license": "BSD-3-Clause",
@@ -188,6 +220,10 @@
       {
         "name": "der_beam4",
         "value": 17.46
+      },
+      {
+        "name": "der_beam4_clean",
+        "value": 22.72
       }
     ],
     "license": "BSD-3-Clause",
@@ -329,6 +365,14 @@
         "value": 1.6
       },
       {
+        "name": "cer_disjoint",
+        "value": 1.5
+      },
+      {
+        "name": "cer_overlap_free",
+        "value": 1.5
+      },
+      {
         "name": "sb_homograph_ezafe_norm",
         "value": 77.34
       }
@@ -366,6 +410,10 @@
       {
         "name": "der_student_fullset",
         "value": 8.259
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 8.5155
       }
     ],
     "license": "BSD-3-Clause",
@@ -393,6 +441,10 @@
       {
         "name": "der_beam4",
         "value": 16.43
+      },
+      {
+        "name": "der_greedy_clean",
+        "value": 21.4513
       }
     ],
     "license": "BSD-3-Clause",
@@ -420,6 +472,14 @@
       {
         "name": "der_morph_greedy",
         "value": 1.5317
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 2.6739
+      },
+      {
+        "name": "der_morph_clean_subset",
+        "value": 1.6014
       }
     ],
     "license": "BSD-3-Clause",
@@ -455,6 +515,10 @@
       {
         "name": "der_student_fullset",
         "value": 8.259
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 8.5155
       }
     ],
     "license": "BSD-3-Clause",
@@ -482,6 +546,10 @@
       {
         "name": "der_student_fullset",
         "value": 5.0821
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 5.2336
       }
     ],
     "license": "BSD-3-Clause",
@@ -508,7 +576,11 @@
       },
       {
         "name": "der_student_fullset",
-        "value": 4.8218
+        "value": 5.0821
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 5.2336
       }
     ],
     "license": "BSD-3-Clause",
@@ -544,6 +616,14 @@
       {
         "name": "der_wikinews_multiref",
         "value": 11.8273
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 2.3925
+      },
+      {
+        "name": "der_morph_clean_subset",
+        "value": 1.4091
       }
     ],
     "license": "BSD-3-Clause",
@@ -579,6 +659,14 @@
       {
         "name": "der_wikinews_multiref",
         "value": 11.8273
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 2.3925
+      },
+      {
+        "name": "der_morph_clean_subset",
+        "value": 1.4091
       }
     ],
     "license": "BSD-3-Clause",
@@ -606,6 +694,10 @@
       {
         "name": "der_student_fullset",
         "value": 4.5701
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 4.7094
       }
     ],
     "license": "",
@@ -633,6 +725,10 @@
       {
         "name": "der_student_fullset",
         "value": 4.5701
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 4.7094
       }
     ],
     "license": "BSD-3-Clause",
@@ -660,6 +756,10 @@
       {
         "name": "der_student_fullset",
         "value": 5.784
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 5.9313
       }
     ],
     "license": "BSD-3-Clause",
@@ -687,6 +787,10 @@
       {
         "name": "der_student_fullset",
         "value": 5.784
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 5.9313
       }
     ],
     "license": "BSD-3-Clause",
@@ -714,6 +818,10 @@
       {
         "name": "der_student_fullset",
         "value": 5.784
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 5.9313
       }
     ],
     "license": "BSD-3-Clause",
@@ -741,6 +849,10 @@
       {
         "name": "der_student_fullset",
         "value": 4.5701
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 4.7094
       }
     ],
     "license": "BSD-3-Clause",
@@ -768,6 +880,10 @@
       {
         "name": "der_student_fullset",
         "value": 4.5701
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 4.7094
       }
     ],
     "license": "BSD-3-Clause",
@@ -795,6 +911,14 @@
       {
         "name": "der_morph_greedy",
         "value": 2.2149
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 3.7032
+      },
+      {
+        "name": "der_morph_clean_subset",
+        "value": 2.2935
       }
     ],
     "license": "BSD-3-Clause",
@@ -826,6 +950,18 @@
       {
         "name": "wer_total_greedy",
         "value": 8.6083
+      },
+      {
+        "name": "der_clean_subset",
+        "value": 2.8666
+      },
+      {
+        "name": "der_morph_clean_subset",
+        "value": 1.7575
+      },
+      {
+        "name": "wer_total_clean_subset",
+        "value": 8.9291
       }
     ],
     "license": "BSD-3-Clause",
@@ -880,6 +1016,10 @@
       {
         "name": "der_total_greedy",
         "value": 12.48
+      },
+      {
+        "name": "der_total_greedy_clean",
+        "value": 12.5464
       }
     ],
     "license": "BSD-3-Clause",
@@ -903,6 +1043,10 @@
       {
         "name": "der_total_greedy",
         "value": 8.18
+      },
+      {
+        "name": "der_total_greedy_clean",
+        "value": 8.3225
       }
     ],
     "license": "BSD-3-Clause",
@@ -930,6 +1074,10 @@
       {
         "name": "der_crown_baseline",
         "value": 8.18
+      },
+      {
+        "name": "der_total_greedy_clean",
+        "value": 6.7185
       }
     ],
     "license": "BSD-3-Clause",
@@ -1007,6 +1155,10 @@
       {
         "name": "cer",
         "value": 3.57
+      },
+      {
+        "name": "cer_disjoint",
+        "value": 3.4175
       }
     ],
     "license": "BSD-3-Clause",
@@ -1057,6 +1209,10 @@
       {
         "name": "cer",
         "value": 3.74
+      },
+      {
+        "name": "cer_disjoint",
+        "value": 3.7427
       }
     ],
     "license": "BSD-3-Clause",
@@ -1111,6 +1267,10 @@
       {
         "name": "he_der_corpus",
         "value": 5.3075
+      },
+      {
+        "name": "ur_cer_row_mean_disjoint",
+        "value": 0.034491
       }
     ],
     "license": "BSD-3-Clause",
@@ -1138,6 +1298,14 @@
       {
         "name": "he_der_corpus",
         "value": 5.3075
+      },
+      {
+        "name": "ur_cer_row_mean_disjoint",
+        "value": 0.034491
+      },
+      {
+        "name": "he_der_corpus_clean",
+        "value": 5.4206
       }
     ],
     "license": "BSD-3-Clause",

@@ -16,6 +16,7 @@ const OUT_PATH = join(ROOT, "src", "data", "models-catalogue.json")
 const METRIC_ORDER = [
   "der_total_greedy", "der_morph_greedy", "der_teacher_greedy",
   "der_teacher_fullset", "wer_wikinews2024_multiref", "wer_wikinews_multiref",
+  "ur_cer_row_mean", "he_der_corpus",
   "cer", "per", "em",
 ]
 
